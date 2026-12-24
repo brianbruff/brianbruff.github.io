@@ -41,15 +41,15 @@ I did that for the customers, but much of the SEO improvement came from it too. 
 
 ### On a phone
 
-The gap is widest on a phone, where the original struggles most.
+The gap is widest on a phone, where the original struggles most. (The phone is a mock-up, but the screenshots are real.)
 
 ![The two home pages on a phone. The original shows a Christmas banner and an introduction. The redesign shows a phone number, a search box and a list of farm machinery](/images/shop-redesign-mobile-home.jpg)
 
-On the original, the first screen is a banner and an introduction, and the page slides sideways because it's slightly too wide. On the redesign, the first screen has the phone number, a search box and the start of the stock list.
+The original opens with a banner and an introduction, the stock doesn't start until near the bottom of the screen, and the page slides sideways because it's slightly too wide. The redesign opens with the phone number, a search box and the full list of farm machinery.
 
 ![Slurry tanks on a phone. The original shows a photo partway down a long page with no menu. The redesign has its own slurry tanks page, with a menu at the top and buttons along the bottom](/images/shop-redesign-mobile-slurry-tanks.jpg)
 
-This is the stranded problem at its worst. On the original, slurry tanks are about six screens down the farm machinery page, and the menu is long gone by the time you reach them. On the redesign they have their own page, and Browse, Search, Call and Directions stay at the bottom of the screen.
+This is the stranded problem at its worst. On the original, slurry tanks are about five screens down the farm machinery page, and the menu is long gone by the time you reach them. On the redesign they have their own page, and Browse, Search, Call and Directions stay at the bottom of the screen.
 
 ## Looking better wasn't enough
 
