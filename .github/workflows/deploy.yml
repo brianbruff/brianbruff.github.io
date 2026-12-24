@@ -4,6 +4,10 @@ on:
   push:
     branches:
       - master
+  # Pull requests run the build only; the Deploy step is skipped.
+  pull_request:
+    branches:
+      - master
 
 # One deploy at a time, in push order. Without this, two merges close together
 # build in parallel and whichever finishes last overwrites gh-pages, even if it
@@ -11,7 +15,7 @@ on:
 # push replaces an older one that is still waiting, which is fine because the
 # newer commit contains it.
 concurrency:
-  group: pages-deploy
+  group: pages-deploy-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -21,19 +25,24 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # Version comes from packageManager in package.json
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '18'
-          cache: 'npm'
+          node-version: '22'
+          cache: 'pnpm'
 
       - name: Install dependencies
-        run: npm ci
+        run: pnpm install --frozen-lockfile
 
       - name: Build
-        run: npm run build
+        run: pnpm build
 
       - name: Deploy
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
         uses: peaceiris/actions-gh-pages@v4
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}

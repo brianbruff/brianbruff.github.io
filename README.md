@@ -19,11 +19,11 @@ Posts live as Markdown files in `src/posts/`, named `YYYY-MM-DD-title-slug.md`.
 ## Running locally
 
 ```shell
-npm install
-npm start
+pnpm install
+pnpm start
 ```
 
-The site runs at `http://localhost:8000`. `npm run build` produces the
+The site runs at `http://localhost:8000`. `pnpm build` produces the
 production output in `public/`.
 
 ## Stack

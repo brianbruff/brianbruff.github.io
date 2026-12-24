@@ -19,7 +19,7 @@ module.exports = defineConfig({
     { name: "chromium", use: { ...devices["Desktop Chrome"] } },
   ],
   webServer: {
-    command: "npm run develop",
+    command: "pnpm develop",
     url: "http://localhost:8000",
     reuseExistingServer: true,
     timeout: 180 * 1000,
