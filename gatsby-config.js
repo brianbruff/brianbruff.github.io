@@ -56,6 +56,53 @@ module.exports = {
       },
     },
     {
+      resolve: `gatsby-plugin-sitemap`,
+      options: {
+        query: `
+          {
+            site {
+              siteMetadata {
+                siteUrl
+              }
+            }
+            allSitePage {
+              nodes {
+                path
+              }
+            }
+            allMarkdownRemark {
+              nodes {
+                fields {
+                  slug
+                }
+                frontmatter {
+                  date
+                }
+              }
+            }
+          }
+        `,
+        resolvePages: ({ allSitePage, allMarkdownRemark }) => {
+          const postDates = new Map(
+            allMarkdownRemark.nodes.map((post) => [
+              post.fields.slug,
+              post.frontmatter.date,
+            ])
+          );
+          return allSitePage.nodes.map(({ path }) => ({
+            path,
+            date: postDates.get(path),
+          }));
+        },
+        // Only posts have a trustworthy date. Falling back to build time would
+        // mark every page as changed on each deploy.
+        serialize: ({ path, date }) => ({
+          url: path,
+          ...(date && { lastmod: date }),
+        }),
+      },
+    },
+    {
       resolve: `gatsby-plugin-manifest`,
       options: {
         name: `Brian Keating — AI Systems Architect`,

@@ -8,11 +8,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ## Commands
 
 ### Development
-- `npm start` or `npm run develop` - Start development server at http://localhost:8000
-- `npm run build` - Build the site for production
-- `npm run serve` - Serve the production build locally
-- `npm run clean` - Clean Gatsby cache and public directory
-- `npm run format` - Format code using Prettier
+- `pnpm start` or `pnpm develop` - Start development server at http://localhost:8000
+- `pnpm build` - Build the site for production
+- `pnpm serve` - Serve the production build locally
+- `pnpm clean` - Clean Gatsby cache and public directory
+- `pnpm format` - Format code using Prettier
 
 ### Deployment
 - The site automatically deploys to GitHub Pages when changes are pushed to the `master` branch via GitHub Actions

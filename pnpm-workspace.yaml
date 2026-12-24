@@ -1,0 +1,18 @@
+# Which dependencies may run install scripts. pnpm fails the install if any
+# are left undecided. sharp needs its script to fetch its native binary; the
+# rest work without theirs.
+allowBuilds:
+  sharp: true
+  "@parcel/watcher": false
+  core-js: false
+  core-js-pure: false
+  es5-ext: false
+  gatsby: false
+  gatsby-cli: false
+  lmdb: false
+  msgpackr-extract: false
+
+# Gatsby's generated .cache code imports packages this project doesn't list
+# itself, which only resolve in a flat, npm-style node_modules. Without this
+# the production build fails on a clean install.
+nodeLinker: hoisted
