@@ -40,7 +40,11 @@ const Commodity = () => (
         </ul>
       </div>
 
-      <Media name="commodity" className="plate__frame stage__media" />
+      <Media
+        name="commodity"
+        alt="Brian Keating standing in a dark room between large screens of market charts"
+        className="plate__frame stage__media"
+      />
     </div>
   </Chapter>
 )

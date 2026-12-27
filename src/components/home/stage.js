@@ -25,12 +25,17 @@ export const Chapter = ({ id, pin, children, labelledBy }) => (
  * The poster stays behind the video, so a slow or failed load leaves a
  * composed still rather than black.
  */
-export const Media = ({ name, eager = false, className = "stage__media" }) => (
+export const Media = ({
+  name,
+  alt,
+  eager = false,
+  className = "stage__media",
+}) => (
   <div className={className}>
     <img
       className="stage__poster"
       src={`/assets/poster/${name}.jpg`}
-      alt=""
+      alt={alt}
       loading={eager ? "eager" : "lazy"}
       decoding="async"
     />

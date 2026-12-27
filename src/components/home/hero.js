@@ -10,7 +10,11 @@ const taglines = [
 
 const Hero = () => (
   <Chapter id="hero" pin="hero" labelledBy="hero-title">
-    <Media name="intro" eager />
+    <Media
+      name="intro"
+      alt="Brian Keating standing with his arms folded under warm light in a dark room"
+      eager
+    />
     <Scrim variant="top" />
     <Scrim variant="bottom" />
 
