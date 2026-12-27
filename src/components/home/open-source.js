@@ -14,7 +14,11 @@ const OpenSource = () => (
     <Scrim variant="top" />
 
     <div className="stage__overlay plate__overlay">
-      <Media name="zeus" className="plate__frame stage__media" />
+      <Media
+        name="zeus"
+        alt="Brian Keating adjusting the controls on a rack of radio equipment"
+        className="plate__frame stage__media"
+      />
 
       <div className="plate__copy">
         <p className="eyebrow">Open source / Signal</p>

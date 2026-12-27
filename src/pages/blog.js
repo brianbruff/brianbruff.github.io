@@ -239,7 +239,7 @@ const BlogPage = ({ data, location }) => {
             <img
               className="masthead__plate"
               src="/images/writing-hero.jpg"
-              alt=""
+              alt="Lamplit wooden desk with notebooks, loose pages and a pen"
               loading="eager"
               decoding="async"
             />

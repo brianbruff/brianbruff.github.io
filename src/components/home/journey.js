@@ -31,7 +31,10 @@ const stack = [
 
 const Journey = () => (
   <Chapter id="journey" pin="journey" labelledBy="journey-heading">
-    <Media name="walk" />
+    <Media
+      name="walk"
+      alt="Brian Keating walking towards the camera between rows of server racks"
+    />
     <Scrim variant="top" />
     <div className="scrim scrim--left scrim--soft" aria-hidden="true" />
     <Scrim variant="right" />

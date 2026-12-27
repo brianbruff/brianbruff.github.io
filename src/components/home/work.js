@@ -3,7 +3,10 @@ import { Chapter, Media, Scrim } from "./stage"
 
 const Work = () => (
   <Chapter id="work" pin="work" labelledBy="work-heading">
-    <Media name="coding" />
+    <Media
+      name="coding"
+      alt="Brian Keating at a desk with two monitors showing code and charts"
+    />
     <Scrim variant="top" />
     <Scrim variant="left" />
     <Scrim variant="bottom" />

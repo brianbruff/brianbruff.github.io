@@ -91,7 +91,7 @@ const ResumePage = () => {
             <img
               className="masthead__plate"
               src="/images/resume-hero.jpg"
-              alt=""
+              alt="Wall of technical drawings lit in amber above a wooden workbench"
               loading="eager"
               decoding="async"
             />

@@ -74,3 +74,12 @@ for (const slug of [
     ).toHaveCount(0)
   })
 }
+
+/* Bing counts an empty alt as a missing one, decorative or not. */
+for (const path of ["/", "/blog/", "/resume/"]) {
+  test(`${path} describes every image`, async ({ page }) => {
+    await page.goto(path)
+    expect(await page.locator("img").count()).toBeGreaterThan(0)
+    await expect(page.locator('img:not([alt]), img[alt=""]')).toHaveCount(0)
+  })
+}
