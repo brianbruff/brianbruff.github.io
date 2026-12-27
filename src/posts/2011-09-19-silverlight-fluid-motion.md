@@ -15,7 +15,7 @@ However tonight for you dear reader I’ve got an enterprise application (below)
 
 (because every enterprise had an application that shows pictures; yes really this was a requirement honest)
 
-# Blend
+## Blend
 
 So you are writing a Silverlight app, of course you could code it all by hand.
 
@@ -23,13 +23,13 @@ In the last year, I’ve even met Silverlight/WPF programmers, let's call them X
 
 For me Blend is a blessing in disguise, I’m not sure the mythical devigner that is both an amazing designer AND an amazing coder (term coined by Scott Hanselman I think) exists, but Blend does really help.
 
-# Overview
+## Overview
 
 The application is simple, it selects some pictures in a folder and displays them in a list. When an item is selected in the list the picture should zoom out from the listbox item and scale to its full size.
 
 Simple ey… yes of course (when you know how).
 
-# Steps
+## Steps
 
 ### 1\. Create a new Expression Blend Silverlight project
 

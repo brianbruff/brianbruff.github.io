@@ -7,9 +7,9 @@ tags: ["web api", "asp.net mvc", "azure"]
 
 At lunch today I created a little fun website and it only took about 15 minutes (as you can plainly see from the styling).
 
-# Technologies
+## Technologies
 
-## The technologies involved were
+### The technologies involved were
 
   * ### Azure (website)
 

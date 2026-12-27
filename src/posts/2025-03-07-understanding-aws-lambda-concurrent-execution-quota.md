@@ -6,8 +6,6 @@ tags: ["aws", "serverless", "performance"]
 description: "A comprehensive guide on AWS Lambda concurrent execution quota, how to increase it, and best practices for managing reserved capacity."
 ---
 
-# Understanding AWS Lambda Concurrent Execution Quota
-
 AWS Lambda is a powerful serverless computing service that allows you to run code without provisioning or managing servers. One of the key aspects of using AWS Lambda effectively is understanding and managing the concurrent execution quota.
 
 ## What is Concurrent Execution Quota?

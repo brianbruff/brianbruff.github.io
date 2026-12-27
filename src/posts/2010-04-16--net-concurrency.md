@@ -5,7 +5,7 @@ category: "Data & Persistence"
 tags: ["concurrency", "performance"]
 ---
 
-# Optimistic Concurrency
+## Optimistic Concurrency
 
 In a multiuser environment, there are two models for updating data in a database: optimistic concurrency, and pessimistic concurrency. The **DataSet** object is designed to encourage the use of optimistic concurrency for long-running activities such as when you are remoting data and when users are interacting with data.
 

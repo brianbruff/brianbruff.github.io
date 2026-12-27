@@ -7,7 +7,7 @@ tags: ["terminal", "security"]
 
 
 
-# How to SSH into a Linux Machine from macOS Without Typing Everything Every Time
+## How to SSH into a Linux Machine from macOS Without Typing Everything Every Time
 
 If you're tired of repeatedly typing `ssh user@host` and entering your password every time you connect to a Linux machine from macOS, there's a much better and more secure way to streamline your workflow.
 

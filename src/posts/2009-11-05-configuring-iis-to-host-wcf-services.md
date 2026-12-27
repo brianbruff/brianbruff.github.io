@@ -12,7 +12,7 @@ Like tonight while trying to host a WCF service on my Windows 7 machine I came a
 
 ##### **The page you are requesting cannot be served because of the extension configuration. If the page is a script, add a handler. If the file should be downloaded, add a MIME map.**
 
-# The solution.
+## The solution.
 
 Control Panel/Programs and Features/Add or Remove components/Microsoft .NET Framework 3.5.1 section.
 

@@ -16,13 +16,13 @@ I did consider a few options before proceeding down this route:
 
 However I found the following method really simple.
 
-# Where we are going
+## Where we are going
 
 Here we see a picture of the iPhone simulator showing my button with an image, this is what we are going to produce.
 
 ![](/images/blog/Screen_Shot_2012-11-28_at_22.49.00_thumb.png)
 
-# How we got there
+## How we got there
 
 I fired up photoshop and created a 32x32 png8 for this image, don’t try to figure out what it’s supposed to be, it’s just random drawing…
 
@@ -44,7 +44,7 @@ Now we’re nearly there, just one line of code to set the image for the normal 
 
 That’s pretty much it… I could subclass all this into a UIImageButton but it’s probably overkill unless I go to the hassle of plugging into the XCode designer for image selection etc… something for another day perhaps...
 
-## Edit
+### Edit
 
 I did say I was a noob yes? Well I quickly came across a problem with the above method in that designing the application became a little difficult setting the coordinates given I had to run the app to see where my button was, not ideal when I'm slicing in parts of my UX.
 

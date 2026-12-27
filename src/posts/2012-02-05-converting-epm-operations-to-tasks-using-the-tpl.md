@@ -7,7 +7,7 @@ tags: ["async", "concurrency"]
 
 Previous post
 
-# Overview
+## Overview
 
 The Event Programming Model (EPM from here on in) was introduced in .NET 2.0, its purpose was to serve as a simpler pattern for asynchronous operations than the Asynchronous Programming Model (APM / IAsyncResult, see my previous post on APM) where possible, mostly in UX code. Methods that use this pattern typically end in Async and have a Completion event.
 

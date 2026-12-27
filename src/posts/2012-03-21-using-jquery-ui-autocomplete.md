@@ -9,7 +9,7 @@ Hi all, here’s an example of how to use jQuery UI Autocomplete in ASP MVC3.
 
 The sample app I will show actually connects to a work related webservice, but you could use any repository you so wish.
 
-# Steps
+## Steps
 
 ### Create a MVC3 application
 

@@ -6,7 +6,7 @@ tags: ["blogging", "gatsby"]
 description: "After many years of BlogEngine.NET, it's time for a change"
 ---
 
-# Welcome to My Technical Blog
+## Welcome to My Technical Blog
 
 As a Software Architect, Developer, and Engineer, I've spent years working with various technologies and solving complex problems. This blog will be a platform where I share my experiences, insights, and technical knowledge.
 

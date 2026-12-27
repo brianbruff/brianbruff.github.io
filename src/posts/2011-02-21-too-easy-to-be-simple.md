@@ -17,7 +17,7 @@ At some stage in our developer life, we’ve all watched an MSDN how to video et
 
 The problem is only to know what combination of the above to apply, i.e. it’s too easy to be simple. Below I outline the easy and simple way of creating a master/details page with no lines of code.
 
-# Demo
+## Demo
 
 ##### 1) Open Visual Studio and create a new ASP.NET web application (I’m using .NET 4.0)
 

@@ -11,7 +11,7 @@ One of the features of this so called killer app will be to upload pictures (not
 
 Let me first present the server that will be used for all these clients, I’ll then follow up with what I consider to be the simplest client an HTML5 browser!
 
-# Server
+## Server
 
 So I fired up VS11 and created a new MVC4 application using .NET 4.5 / C# and the WebApi template.
 
@@ -50,7 +50,7 @@ namespace MvcApplication16.Controllers
 ```
 You can see from line 12 that I’ve made this operation async, you’ve really got to admire the simplicity of async/await construct in .NET 4.5! In line 22 you can see that the compiler and some state machine magic allow the freeing up of the asp worker thread... (If you have read my previous posts you may be a little confused now... didn’t I say that Tasks will use the same threadpool!? [have a look at this link for someone that pondered the very same concerns](http://stackoverflow.com/questions/9772998/mvc-4-web-api-returning-tasks-from-actions))
 
-# HTML5 Client
+## HTML5 Client
 
 The client couldn’t have been easier, first a look at it in the browser:
 

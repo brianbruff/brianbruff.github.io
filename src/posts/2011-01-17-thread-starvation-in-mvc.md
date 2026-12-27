@@ -19,7 +19,7 @@ The ASP.NET solution is to use async pages, <%@ Page Async=”true” …> / Pag
 
 So what about MVC?
 
-# MVC – Async Actions
+## MVC – Async Actions
 
 ![](/images/blog/clip_image001_thumb.png)
 
