@@ -9,7 +9,7 @@ Ok so you’ve been using ASP MVC3+ and using Ninject as your Dependency Injecti
 
 I was surprised to find it wouldn’t work out of the box! Ok I’m using the “out of the box” term a little lightly here as you have to (one approach) use Nuget to install some assemblies and generate some code.
 
-![](/images/blog/image_thumb_191.png)
+![Installed Ninject packages, including Ninject.MVC3 and Ninject.Web.Common](/images/blog/image_thumb_191.png)
 
 ### A little extra effort
 
@@ -19,6 +19,6 @@ Brad Wilson has provided an implementation of the IDependencyResolver for Web AP
 
 What you need to do is copy that code into a file and then call it from your current NinjectWebCommon.cs by adding the highlighted line below:
 
-![](/images/blog/image_thumb_192.png)
+![NinjectWebCommon Start method with the line setting the Web API DependencyResolver highlighted](/images/blog/image_thumb_192.png)
 
 Brian.

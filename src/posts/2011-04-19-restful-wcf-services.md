@@ -58,6 +58,6 @@ Here’s a sample:
 ```
 Host this service in IIS for example and you’ll be able to get the following results.
 
-![](/images/blog/image_thumb_38.png)
+![Two browser windows showing the XML returned by the Details and Person REST calls](/images/blog/image_thumb_38.png)
 
 As REST support only arrived in WCF 3.5 there is still a lack of support in certain areas, e.g. error handling, caching etc; what I’ve seen done in practice is people continue to use the REST Starter kit from codeplex.

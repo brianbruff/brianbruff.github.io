@@ -17,4 +17,4 @@ Just an interesting one to keep in mind... If you're like me, you couldn't switc
 
 Maybe it will save you some time if you come across it.
 
-![](/images/blog/2010/12/screenie1.jpg)
+![WPF window in the Visual Studio designer with its XAML and debug output below](/images/blog/2010/12/screenie1.jpg)

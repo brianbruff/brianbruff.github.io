@@ -11,7 +11,7 @@ I encourage you to read the above article to appreciate the little intricacies o
 
 However: If you just want the easiest lazy evaluation solution in .NET 4+, then you’ve come to the right place.
 
-![](/images/blog/image_thumb_230.png)
+![C# LazySingleton class that holds its instance in a static Lazy field](/images/blog/image_thumb_230.png)
 
 Lazy guarantees thread-safe lazy construction.
 

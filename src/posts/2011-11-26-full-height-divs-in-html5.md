@@ -50,7 +50,7 @@ BODY {
 ```
 This is what the rendered webpage looks like in IE9.
 
-![](/images/blog/image_thumb_116.png)
+![IE9 page where the green section is only one line high and the rest is red](/images/blog/image_thumb_116.png)
 
 I was expecting the green section to be full height, I mean this always worked fine before.
 
@@ -62,6 +62,6 @@ HTML5 `<!DOCTYPE html>` requires a height on the html element too…and for what
 
 Add html to the first style.
 
-![](/images/blog/image_thumb_117.png)
+![CSS rule setting height 100% on both body and html](/images/blog/image_thumb_117.png)
 
-![](/images/blog/image_thumb_118.png)
+![Page with the green section now filling the full height](/images/blog/image_thumb_118.png)

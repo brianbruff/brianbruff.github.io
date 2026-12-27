@@ -54,7 +54,7 @@ You can see from line 12 that I’ve made this operation async, you’ve really 
 
 The client couldn’t have been easier, first a look at it in the browser:
 
-![](/images/blog/image_thumb_173.png)
+![Upload page in a browser with a Choose Files button and a Submit button](/images/blog/image_thumb_173.png)
 
 ```html
 <!DOCTYPE html>
@@ -84,11 +84,11 @@ Don’t believe me? Then try VS11’s awesome new feature – page inspector
 
 Right click on the HTML and choose view in page inspector.
 
-![](/images/blog/image_thumb_175.png)
+![Editor context menu with View in Page Inspector highlighted](/images/blog/image_thumb_175.png)
 
 And we’re done! Of course in the real world we’ll use ajax with a few tricks re sandbox, but here’s the response in the browser with xml.
 
-![](/images/blog/image_thumb_174.png)
+![XML response in the browser containing the path of the uploaded file](/images/blog/image_thumb_174.png)
 
 I’ll hopefully follow up with the samples for the client list below when I get to the respective development machines.
 

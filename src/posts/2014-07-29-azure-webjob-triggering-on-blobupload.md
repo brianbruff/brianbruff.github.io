@@ -13,43 +13,43 @@ Let’s get started by creating a console application.
 
 ## Nuget
 
-![](/images/image_thumb_329.png)  
+![NuGet prerelease search with the Microsoft.Azure.Jobs package selected](/images/image_thumb_329.png)  
 
 ## Code
 
 In this code you can see that I’m just appending worked… to the input file, the important parts to consider are the BlobTrigger and Blob attributes, the trigger is the item that will start to process when a blob updates on the reuters-input container, the BlobAttribute is the output and the reuters-gdmx is the identified container for same.
 
-![](/images/image_thumb_336.png)  
+![WebJob code with a BlobTrigger input and a Blob output that appends "worked..."](/images/image_thumb_336.png)  
 
 There are a few options with the job, schedule/on demand/continuous...
 
-![](/images/image_thumb_337.png)  
+![Azure Define a Schedule page with the recurrence unit list open](/images/image_thumb_337.png)  
 
 For the automatic trigger I’m setting the job to be On Demand, however I know in the current version of webjobs, that on demand for blobs are polled every 10 minutes (I hope this can be more real-time once WebJobs exit preview).
 
-![](/images/image_thumb_332.png)  
+![Basic WebJob settings with the name reuters-transform, set to run on demand](/images/image_thumb_332.png)  
 
-![](/images/image_thumb_333.png)  
+![Azure WebJobs tab listing reuters-transform as enabled and on demand](/images/image_thumb_333.png)  
 
 ## Connection Strings
 
 You need to add two connection strings to your blob storage account (get the connection string with Visual Studio Azure explorer), I’ve set both to the same storage account. _The last two are from v0-3-0._
 
-![](/images/image_thumb_342.png)  
+![Azure connection strings page listing the AzureJobs settings with their values hidden](/images/image_thumb_342.png)  
 
 ## Test
 
 I’m going to use the AzureStorage explorer to upload a file, once this file gets uploaded the WebJob will run and create the associated blob in reuters-gdmx.
 
-![](/images/image_thumb_335.png)  
+![Azure Storage Explorer with the empty reuters-gdmx container selected](/images/image_thumb_335.png)  
 
-![](/images/image_thumb_339.png)  
+![WebJob run details listing two successful function calls](/images/image_thumb_339.png)  
 
-![](/images/image_thumb_340.png)  
+![WebJob invocation details showing the input blob read and the output blob written](/images/image_thumb_340.png)  
 
 ## Output
 
 Here you can see the result of the WebJob (appending worked...).
 
-![](/images/image_thumb_341.png)  
+![Output blob opened in Azure Storage Explorer, showing the appended text "worked..."](/images/image_thumb_341.png)  
 

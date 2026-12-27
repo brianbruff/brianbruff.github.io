@@ -13,7 +13,7 @@ Fast forward two years and Azure was born at least in public, I was immediately 
 
 Fast forward another two years and I found myself while heavily swallowing the PAAS cool-aid recommending AWS over Azure to a client, why? Simply because AWS have a managed offering for Oracle and that particular client did not have the knowledge or appetite to manage their own Oracle server.
 
-This did open my eye that there might be a bit more to AWS than an ugly console, an opportunity presented itself to become AWS certified and I jumped at it, now as I write this article I can put this lovely logo ![](/images/blog/Solutions-Architect-Associate_thumb.png) on my business card.
+This did open my eye that there might be a bit more to AWS than an ugly console, an opportunity presented itself to become AWS certified and I jumped at it, now as I write this article I can put this lovely logo ![AWS Certified Solutions Architect - Associate logo](/images/blog/Solutions-Architect-Associate_thumb.png) on my business card.
 
 ## Learnings
 

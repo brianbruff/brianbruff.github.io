@@ -11,12 +11,12 @@ Here’s how you can specify HTML attributes with your HTML helpers.
 
 ### _Button sample:_
 
-![](/images/blog/image_thumb_71.png)
+![Html.ActionLink submit button with its id and @class set through an anonymous object](/images/blog/image_thumb_71.png)
 
 ### _Form sample:_
 
-![](/images/blog/image_thumb_70.png)
+![Html.BeginForm call with its @class and id set through an anonymous object](/images/blog/image_thumb_70.png)
 
 ##### Note @ is used to escape the C# keyword class.
 
-![](/images/blog/image_thumb_72.png)
+![The Camera Fly contact page with a map and a contact form](/images/blog/image_thumb_72.png)

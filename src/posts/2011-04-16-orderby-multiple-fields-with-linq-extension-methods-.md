@@ -9,4 +9,4 @@ Not many comments needed I imagine.
 
 The “ThenBy” extension method is what you’re looking for.
 
-![](/images/blog/image_thumb_37.png)
+![C# code chaining OrderBy company, ThenBy business and ThenBy book](/images/blog/image_thumb_37.png)

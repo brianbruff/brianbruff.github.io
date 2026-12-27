@@ -31,16 +31,16 @@ A service is often used when you have a 3rd party constructor function and want 
 
 First let’s show the view in all its glory, it’s quite simple, it just will display whatever x is.
 
-![](/images/blog/image_thumb_301.png)  
+![HTML page using ng-app and ng-controller that displays the value of x](/images/blog/image_thumb_301.png)  
 
 [](./image.axd?picture=image_300.png)   
 Then the Angular code
 
-![](/images/blog/image_thumb_302.png)  
+![AngularJS service that sets a doSomething function on this](/images/blog/image_thumb_302.png)  
 
 You can see that we don’t return anything! So think of this as a constructor function, so effectively Angular will give us a new TestService and we can call the doSomething method on it, the output looks like this.
 
-![](/images/blog/image_thumb_303.png)  
+![Browser output reading testing and Brian](/images/blog/image_thumb_303.png)  
 
 [](./image.axd?picture=image_303.png)
 
@@ -48,7 +48,7 @@ You can see that we don’t return anything! So think of this as a constructor f
 
 Now let’s look at the same thing as a factory.
 
-![](/images/blog/image_thumb_304.png)  
+![AngularJS factory that returns an object exposing a speak function](/images/blog/image_thumb_304.png)  
 
 What’s the difference? Well in this instance we are returning something! Angular will call new on the returned object and return it.
 
@@ -58,17 +58,17 @@ What’s the difference? Well in this instance we are returning something! Angul
 
 Factories on the other hand we get to return what we want! So we can return a function! Let’s look at some code to make this easier to see.
 
-![](/images/blog/image_thumb_305.png)  
+![AngularJS factory that returns a constructor function taking an argument](/images/blog/image_thumb_305.png)  
 
 So now if we don’t change our controller we have a problem, because Angular has just created **f** for us! Let’s see this in a debugger, we can clearly see that TestService is not an object but rather a function.   
 
-![](/images/blog/image_thumb_306.png)  
+![Debugger showing that TestService is a function rather than an object](/images/blog/image_thumb_306.png)  
 
 Now we need to modify our code to work, let’s do that.
 
-![](/images/blog/image_thumb_307.png) | [](./image.axd?picture=image_308.png)  
+![Controller code creating new TestService("Harry ") and calling doSomething("Brian")](/images/blog/image_thumb_307.png) | [](./image.axd?picture=image_308.png)  
 ---|---  
-![](/images/blog/image_thumb_308.png)  
+![Browser output reading Brian - Harry](/images/blog/image_thumb_308.png)  
 
 So hopefully that’s helped you a little to understand the difference.
 
@@ -76,13 +76,13 @@ So hopefully that’s helped you a little to understand the difference.
 
 I’m working on a project at the moment and I’ve just created a backend REST webservice to manage user properties.
 
-![](/images/blog/image_thumb_309.png)  
+![Java REST resource for user properties, with its delete, get, post and put methods listed](/images/blog/image_thumb_309.png)  
 
 As you can see I've got the basic REST HTTP verbs, GET, POST, PUT, DELETE, it’s done in Java, but could just as well be in .NET, Node, PHP etc, it doesn’t matter, the basic premise of REST is that it just uses what HTTP already gives us.
 
 Now I want to be able to use this information in JavaScript, Angular itself exposes a $resource exactly for this scenario (read the docs there’s one or two simple steps needed to use it).
 
-![](/images/blog/image_thumb_310.png)  
+![AngularJS userProperties factory returning a $resource with a custom PUT update action](/images/blog/image_thumb_310.png)  
 
 The important thing to notice is that we are returning something from our function, and we are passing parameters, therefore we cannot use a service in this scenario. 
 

@@ -21,11 +21,11 @@ The problem is only to know what combination of the above to apply, i.e. it’s 
 
 ##### 1) Open Visual Studio and create a new ASP.NET web application (I’m using .NET 4.0)
 
-![](/images/blog/image_thumb_23.png)
+![Visual Studio New Project dialog with ASP.NET Web Application selected](/images/blog/image_thumb_23.png)
 
 ##### 2) Drag a SqlDataSource onto the default.aspx webpage and configure it, I’ve chosen a database I have lying around, (note for membership please consider the ASP.NET Membership API/Providers and associated schemas)
 
-![](/images/blog/image_thumb_18.png)
+![SqlDataSource wizard selecting the ID and NAME columns from the SEC_USER table](/images/blog/image_thumb_18.png)
 
 ##### 3) Drag a DropDownList from the toolbox and set its DataSourceID to be the ID you provided in the step above.   
 also set the DataTextField and DataTextValue to something that makes sense for your application. Here’s my generated code
@@ -37,16 +37,16 @@ If you view your webpage now you’ll see the dropdown list populated with a lis
 
 ##### 4) Create another datasource and set this to the details table you wish considered.
 
-![](/images/blog/image_thumb_19.png)
+![SqlDataSource wizard selecting distinct WORKGROUP values from the SEC_USER_WORKGROUP table](/images/blog/image_thumb_19.png)
 
 ##### 5) Add a where clause setting the restriction to the selected value of the DropDownList you just created.
 
-![](/images/blog/image_thumb_20.png)
+![Add WHERE Clause dialog matching USER_ID to the selected value of the lstUsers control](/images/blog/image_thumb_20.png)
 
-![](/images/blog/image_thumb_21.png)
+![Add WHERE Clause dialog with the USER_ID condition added to the list](/images/blog/image_thumb_21.png)
 
 ##### 6) Now drag a GridView onto your page and set its datasource to the Datasource in step 5.
 
 And ceca! Open your webpage in a browser now and you’ll be able to view all the workgroup IDs associated with each user.
 
-![](/images/blog/image_thumb_22.png)
+![Web page with a user drop-down and a grid of that user's workgroup IDs](/images/blog/image_thumb_22.png)

@@ -13,17 +13,17 @@ Sometimes, your VM’s are not being used for production and what invariably hap
 
 ## AWS
 
-For AWS the easiest way of scheduling a single standalone VM to shut down is to use the AWS Data Pipeline service.  ![](/images/blog/image_thumb_395.png)  
+For AWS the easiest way of scheduling a single standalone VM to shut down is to use the AWS Data Pipeline service.  ![AWS Data Pipeline: Orchestration for Data-Driven Workflows](/images/blog/image_thumb_395.png)  
 
 Let’s quickly show the workflow:
 
 1) Create new Pipeline with CLI Command
 
-![](/images/blog/image_thumb_396.png)  
+![Create Pipeline page with the Run AWS CLI command template selected](/images/blog/image_thumb_396.png)  
 
 2) Enter the Stop EC2 CLI commands
 
-![](/images/blog/image_thumb_397.png)  
+![AWS CLI command parameter with two ec2 stop-instances commands for different regions](/images/blog/image_thumb_397.png)  
 
 Note: This field only shows as one line of text vertically in Chrome so I modified the styles to show the full command.
 
@@ -31,42 +31,42 @@ You can see that I have two different stop commands, I could combine these into 
 
 3) Schedule
 
-![](/images/blog/image_thumb_398.png)  
+![Pipeline schedule set to run every day from activation and never end](/images/blog/image_thumb_398.png)  
 
 4) Set log file bucket
 
-![](/images/blog/image_thumb_399.png)  
+![Pipeline logging enabled with an S3 location for the logs](/images/blog/image_thumb_399.png)  
 
 5) Select role
 
-![](/images/blog/image_thumb_400.png)  
+![Custom IAM roles selected for the pipeline and its EC2 instance](/images/blog/image_thumb_400.png)  
 
 Choose custom and then select the two defaults.   
 _Security Note:_ Roles need to be configured to allow Data Pipeline access to your VM’s, please see here: <https://aws.amazon.com/premiumsupport/knowledge-center/stop-start-ec2-instances/>
 
 6) Done
 
-![](/images/blog/image_thumb_401.png)  
+![Data Pipeline list showing the scheduled pipeline as healthy](/images/blog/image_thumb_401.png)  
 
 That’s it, you now have a scheduled task that will switch off your vm’s nightly. It should be noted that this will start a micro data pipeline ec2 instance VM with a default run time of 50 minutes, so you need to ensure the end justifies the means, better yet reduce the run time by editing the workflow to e.g. 15 minutes.
 
-![](/images/blog/image_thumb_402.png)  
+![Pipeline editor with the EC2 resource set to terminate after 15 minutes](/images/blog/image_thumb_402.png)  
 
 ## Azure
 
-In order to achieve the same results with Azure we are going to select Azure Automation.  ![](/images/blog/image_thumb_403.png)  
+In order to achieve the same results with Azure we are going to select Azure Automation.  ![Azure Automation icon](/images/blog/image_thumb_403.png)  
 
 If you’re familiar with Azure you will know that there are currently two ways of creating VM’s, the classic approach and the RM (resource manager approach). In this post I’ll show you the RM approach, but feel free to substitute classic in its place with a nearly identical approach. 
 
 1) Open or create an Azure Automation account.
 
-![](/images/blog/image_thumb_404.png)  
+![Azure Automation account overview with its runbooks, assets and job statistics](/images/blog/image_thumb_404.png)  
 
 2) Edit Assets
 
-![](/images/blog/image_95__thumb.png)  
+![Automation assets with the AzureSubscriptionId variable listed](/images/blog/image_95__thumb.png)  
 
-![](/images/blog/image_thumb_405.png)  
+![Automation assets with the AzureCredential credential listed](/images/blog/image_thumb_405.png)  
   
 Add a variable for the AzureSubscriptionId you’ll be using.   
 Select your service principal account, you’ll have to search for it to appear.
@@ -75,31 +75,31 @@ Select your service principal account, you’ll have to search for it to appear.
 
 We have two options now, we can either use some PowerShell or some graphically defined workflows, let’s do this with a graphical version, we don’t need to create this, we simply import from the gallery.
 
-![](/images/blog/image_thumb_406.png)  
+![Runbooks toolbar with Browse gallery highlighted](/images/blog/image_thumb_406.png)  
 
-![](/images/blog/image_thumb_407.png)  
+![Runbook gallery search for stop, with Stop Azure ARM VMs selected](/images/blog/image_thumb_407.png)  
 
 After importing choose Edit on the runbook.
 
-![](/images/blog/image_thumb_408.png)  
+![StopAzureRMVM runbook toolbar with Start, View and Edit buttons](/images/blog/image_thumb_408.png)  
 
-![](/images/blog/image_thumb_409.png)  
+![Graphical runbook editor showing the stop VM workflow](/images/blog/image_thumb_409.png)  
 
 4) Set inputs
 
-![](/images/blog/image_thumb_410.png)  
+![Runbook input parameters: resource group, subscription ID asset, credential asset and VM name](/images/blog/image_thumb_410.png)  
 
 Then we set the two Assets we provided earlier and optionally a ResourceGroupName (to stop all vm’s in a resource group) or a VMName. The “Auto” you see above isn’t a keyword, it’s my badly named ResourceGroup.
 
 5) Publish
 
-![](/images/blog/image_thumb_411.png)  
+![Graphical runbook toolbar with the Publish button highlighted](/images/blog/image_thumb_411.png)  
 
 6) Set schedule
 
 Go back to the Runbook and choose schedule.
 
-![](/images/blog/image_thumb_412.png)  
+![New Schedule page set to run daily at 19:00](/images/blog/image_thumb_412.png)  
 
 With the schedule you can specify any of the input parameters and override the defaults if you so wish.
 
@@ -111,6 +111,6 @@ While it does look like the Azure approach is much more convoluted it is much mo
 
 Pricing is much of a much-ness between each, with Azure you can run for free (to a limit).
 
-![](/images/blog/image_thumb_413.png)  
+![Azure Automation pricing: the Free tier includes 500 job minutes a month, and Basic is unlimited at a cost per minute](/images/blog/image_thumb_413.png)  
 
 AWS the 15 mins with a micro instance is not even worth worrying about.

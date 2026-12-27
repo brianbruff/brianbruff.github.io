@@ -16,7 +16,7 @@ However this can lead to having a lot of experience, but _experience is cheap_ (
 For these types of people:
 
   * Learning becomes easier – The more one learns the easier new information takes root, it’s simple, you’re training your brain, you’ll find that you will develop an insatiable appetite for yet even more information, for tips, tricks, patterns, practices, anti patterns, frameworks… you name it…
-  * Value identification – Because Netflix, Amazon, Microsoft [insert big name brand here] says it is shiny is no longer good enough! We’ve all been through this technology **hype cycle** where, something new comes out, everyone is really excited then one starts using it only to fall into the trough of disillusionment.  ![](/images/image_thumb_439.png)  
+  * Value identification – Because Netflix, Amazon, Microsoft [insert big name brand here] says it is shiny is no longer good enough! We’ve all been through this technology **hype cycle** where, something new comes out, everyone is really excited then one starts using it only to fall into the trough of disillusionment.  ![Hype cycle graph: technology trigger, peak of inflated expectations, trough of disillusionment, slope of enlightenment, plateau of productivity](/images/image_thumb_439.png)  
 
 Once you’ve been through this cycle a few times you know what to expect and you will better qualify where you lie on this trend line when evaluating for example a new technology stack.  
 

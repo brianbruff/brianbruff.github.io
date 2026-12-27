@@ -5,7 +5,7 @@ category: "Web & APIs"
 tags: ["entity framework", "asp.net mvc"]
 ---
 
-![](/images/blog/image_thumb_30.png)
+![Feed create form showing the validation message "Please enter a valid name for this feed"](/images/blog/image_thumb_30.png)
 
 When you create a MVC view for data entry it already has the scaffolding in place to handle client side validation (and server).   
 However you need to specify the data annotations you need.
@@ -41,6 +41,6 @@ Here’s how.
 
 Go to the NuGet Extension Manager (right click on references and select add Library Package Reference) and search for “DataAnnotationsExtensions.” You should see the following two packages, choose the second (includes client side validation, first is server side only.)
 
-![](/images/image_1642CC06.png)
+![NuGet search for data annotations with DataAnnotationsExtensions.MVC3 selected](/images/image_1642CC06.png)
 
 Btw: If NuGet is alien to you, then don’t worry, it’s basically a package manager to make your life a little easier… a post for another day!

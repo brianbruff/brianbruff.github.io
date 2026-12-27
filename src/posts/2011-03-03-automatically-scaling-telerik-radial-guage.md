@@ -9,13 +9,13 @@ Took a little time out tonight from the web application I’m working on as I wa
 
 I’ve got a server JBPM (Java business process management... pretty similar to WF4) component that is writing log files, these log files are divided into subdirectories for each JBPM workflow that gets executed.
 
-![](/images/blog/image_thumb_31.png)
+![Folder tree of executionLogs with EchoLoader, LOGGERTST and SnapshotLoader subfolders](/images/blog/image_thumb_31.png)
 
 The idea is to provide a quick view for the counts of server logs at a glance with a gauge (I'll be putting this gauge into a template for use in a listbox, but as a first step I’ve just displayed the details of the files in the first workflow folder).
 
 Here’s what it looks like.
 
-![](/images/blog/image_thumb_32.png)
+![WPF radial gauge labelled EchoLoader with its needle near 800 on a scale to 1300](/images/blog/image_thumb_32.png)
 
 The text is bound to the directory name, the yellow/orange radial bar is the count of all the log files in all subdirectories, and the needle is the count of files in the EchoLoader directory.
 

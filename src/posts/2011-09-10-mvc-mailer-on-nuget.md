@@ -7,7 +7,7 @@ tags: ["asp.net mvc", "nuget"]
 
 So have you ever found yourself doing this?
 
-![](/images/blog/image_thumb_89.png)
+![C# code building an HTML email by hand with StringBuilder.AppendLine](/images/blog/image_thumb_89.png)
 
 Well no there’s a nicer alternative whereby you can build up your mail in HTML.   
 Check out the MVCMailer package on NuGet.

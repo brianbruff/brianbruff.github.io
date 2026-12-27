@@ -29,7 +29,7 @@ In my case there were some more compelling reasons, see for the last year I was 
 
 ### Sample app
 
-![](/images/blog/image_thumb2_thumb_1.png) | Taking the application on the left as an example,   
+![Mobile dashboard with a doughnut chart, four totals and a bar chart of built and failed items](/images/blog/image_thumb2_thumb_1.png) | Taking the application on the left as an example,   
 I was able to create this screen in a few hours, sure it’s not the prettiest and contrasts are high, but the point is that from a blank canvas it only took a few hours to design and implement this screen using Ionic2 and web technologies. I’m a little spoiled as I can somewhat ignore the stubborn elephant in the room *CSS*. I’m targeting the latest devices so I’m getting to use flexbox for layout, CSS3 transitions etc.   
   
 I’m seriously convinced that when it comes to writing general purpose mobile applications Ionic2 will be hard to beat.   

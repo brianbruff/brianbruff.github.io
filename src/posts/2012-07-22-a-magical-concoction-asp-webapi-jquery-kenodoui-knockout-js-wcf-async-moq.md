@@ -16,11 +16,11 @@ There are many new frameworks out these days, and to be honest it’s impossible
 
 I’m using WCF in the application to talk to some back end Java webservices, these webservices will supply the business objects that my web application is dealing with. I’m not sure I need to explain how I get a service reference but I’ll do so all the same, just right click on project References (or service references if that already exists) and choose the Add Service Reference Option.
 
-![](/images/blog/image_thumb_196.png)
+![Service References context menu with Add Service Reference](/images/blog/image_thumb_196.png)
 
 Type in the location of the webservice (a Soap webservice in my case) and press Go.
 
-![](/images/blog/image_thumb_197.png)
+![Add Service Reference dialog showing the operations found at the WSDL address](/images/blog/image_thumb_197.png)
 
 Give your service a meaningful namespace and click OK. That’s pretty much it, in my case I needed to perform additional Kerberos security configuration in the web.config but you’ll have to figure out what configuration you need for your own webservices yourself.
 
@@ -34,13 +34,13 @@ I love this tech, _(btw: Microsoft if you’re listening please don’t break to
 
 Confused? Look at this diagram.
 
-![](/images/blog/image_thumb_198.png)
+![Sequence diagram: the browser loads the view from the MVC controller, then calls the ApiController by Ajax, which calls the Java SOAP service and returns JSON](/images/blog/image_thumb_198.png)
 
   * Here the browser makes a request, it gets routed to the MVC controller, this controller generates the HTML with whatever context is needed.
   * Once the browser loads the page we make an ajax request to the Web API, the Web API in turn makes an Async request to the Java webservice thereby freeing up the ASP thread pool to service other requests and providing better scalability.   
 How?: .NET 4.5 **async/await**   
   
-![](/images/blog/image_thumb_199.png)
+![Async Get action that awaits the repository and returns the content as a queryable](/images/blog/image_thumb_199.png)
   * When the response arrives back to the await the state machine restores the context and a (possibly) new thread picks up from where the first thread left off and returns the data to the browser. 
 
 To sum up, the advantages of the above approach are:
@@ -53,7 +53,7 @@ To sum up, the advantages of the above approach are:
 
 The data returned is in JSON format as we query data via jQuery $.getJson() that sets the appropriate header (content negotiation is handled via ASP MVC4 for us).   
   
-![](/images/blog/image_thumb_200.png)
+![jQuery getJSON call that maps the response to SupplierDetail objects](/images/blog/image_thumb_200.png)
 
 ## Knockout.js
 
@@ -61,11 +61,11 @@ So this is one of the frameworks I knew about but had not used before. Those of 
 
 ### Markup
 
-![](/images/blog/image_thumb_201.png)
+![List markup bound with the Knockout foreach, text, click and attr bindings](/images/blog/image_thumb_201.png)
 
 ### JavaScript
 
-![](/images/blog/image_thumb_202.png)
+![Knockout view model with an observable array of suppliers and a click handler](/images/blog/image_thumb_202.png)
 
 Above you can see that I’ve got a DataFeedsViewModel, this is the top level view model ($root) that my html is databound to, looking at it with the markup you can see that I’m rendering an unordered list of suppliers IFF there are items in my array. The observable array is used so that the UX/GUI can update should the underlying list of array items change. Each list item has a click handler that is bound to the contentClick function in the $root view model, the beauty of this is the variable ‘e’ is just the single SupplierDetail object that was clicked!! Nothing to do with any DOM elements... nice...
 
@@ -75,11 +75,11 @@ I’ve used Telerik many times, Silverlight/WPF/ASP ajax etc, I also listen to l
 
 ### Markup
 
-![](/images/blog/image_thumb_203.png)
+![HTML table with data-field attributes for the Name and Details columns](/images/blog/image_thumb_203.png)
 
 ### JavaScript
 
-![](/images/blog/image_thumb_204.png)
+![JavaScript module that creates a Kendo data source and grid for the suppliers](/images/blog/image_thumb_204.png)
 
 I’m using the revealing module pattern above to initialize my grid, you can see it’s using a kendoDataSource object to talk to the Web API, the url parameter would be the url of my api,   
 /DataFeedApi for all records   
@@ -91,7 +91,7 @@ As I mentioned above I’m using WCF, WCF is composed of three concerns, the ABC
 
 The beauty of this is that in my Unit tests I can mock this interface so I don’t need a real connection to the webservice to test my concerns. For those of you that don’t use mocking frameworks, you should, it saves you creating endless dummy classes that implement interfaces just for testing.
 
-![](/images/blog/image_thumb_205.png)
+![C# method that mocks the content service with Moq and returns two sample suppliers](/images/blog/image_thumb_205.png)
 
 Above you can see I’m mocking the interface DataContentActionsServiceType so that when I call the (It’s Java hence the non standard .NET naming convention IXxx)
 

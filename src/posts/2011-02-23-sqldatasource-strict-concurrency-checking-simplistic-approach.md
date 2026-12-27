@@ -21,7 +21,7 @@ So how can we solve this problem assuming we are using a SqlDataSource?
 
 #### Here’s how:
 
-![](/images/blog/image_thumb_24.png)
+![SqlDataSource properties with ConflictDetection set to CompareAllValues](/images/blog/image_thumb_24.png)
 
   * Set the ConflictDetection property to CompareAllValues 
   * Set the OldValuesParameterFormatString to xxxx_{0}

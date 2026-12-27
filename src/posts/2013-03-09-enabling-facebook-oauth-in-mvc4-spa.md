@@ -21,14 +21,14 @@ Note If you are running a site on your local computer with a URL like [http://lo
      * Choose the Save Changes button. 
      * Choose the Apps tab again, and then view the start page for your application. 
      * Copy the App ID and App Secret values for your application, here is what it looks like, I’ve blurred my app id and secret.
-     * ![](/images/blog/image_thumb_249.png)
+     * ![Facebook app settings page with the app ID and secret blurred and a localhost site URL](/images/blog/image_thumb_249.png)
      * Exit the Facebook developer site
 
 ## Step 2.
 
 Edit your App_Start/AuthConfig.cs with these new settings
 
-![](/images/blog/image_thumb_250.png)
+![AuthConfig.cs with RegisterFacebookClient uncommented and placeholder values for the app ID and secret](/images/blog/image_thumb_250.png)
 
-That’s it, you can now log in with Facebook, see the placeholder template below. ![](/images/blog/image_thumb_251.png) 
+That’s it, you can now log in with Facebook, see the placeholder template below. ![Todo List login page with a Facebook button beside the user name form](/images/blog/image_thumb_251.png) 
 

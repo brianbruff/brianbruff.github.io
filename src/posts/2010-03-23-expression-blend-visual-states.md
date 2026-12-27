@@ -22,4 +22,4 @@ else
     VisualStateManager.GoToState(this, "LoggedOut", true);
 }
 ```
-![](/images/blog/2010/3/sitedocs.jpg)
+![Expression Blend with the SiteDocs Management System page open in the designer and its XAML below](/images/blog/2010/3/sitedocs.jpg)

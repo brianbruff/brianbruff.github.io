@@ -19,6 +19,6 @@ Here is some code to show a popup in WPF, I've nothing in the popup at the momen
  <ctrls:PopupContent />
 </Popup>
 ```
-![](/images/blog/2010/3/popdown.jpg)
+![Jobs calendar in day view with a Loading ECB job at 11:00](/images/blog/2010/3/popdown.jpg)
 
-![](/images/blog/2010/3/popup.jpg)
+![Jobs calendar with an empty popup open above the Loading ECB job](/images/blog/2010/3/popup.jpg)

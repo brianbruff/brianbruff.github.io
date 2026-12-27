@@ -13,19 +13,19 @@ How do you go about it?
 
 There are a few approaches, many people are familiar with Json.NET and using it like this:
 
-![](/images/blog/image_thumb_181.png)
+![JsonConvert.DeserializeObject call that turns JSON into a Product](/images/blog/image_thumb_181.png)
 
 or 
 
-![](/images/blog/image_thumb_182.png)
+![JObject.Parse call followed by reading the Name value](/images/blog/image_thumb_182.png)
 
 Some people may have done it the hard way
 
-![](/images/blog/image_thumb_183.png)
+![GetUsers method that reads the response stream with DataContractJsonSerializer](/images/blog/image_thumb_183.png)
 
 But if you add assembly System.Net.Http.Formatting.dll you’ll get a nice little extension ReadAsAsync   
 <http://msdn.microsoft.com/en-us/library/hh836073(v=vs.108).aspx>
 
-![](/images/blog/image_thumb_184.png)
+![Shorter GetUsers method that uses ReadAsAsync to get the list of users](/images/blog/image_thumb_184.png)
 
 Enjoy!

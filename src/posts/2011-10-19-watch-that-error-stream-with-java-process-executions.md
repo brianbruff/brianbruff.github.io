@@ -14,6 +14,6 @@ I don’t really care about the error stream or even the input stream myself as 
 
 The solution was as follows: I used a StreamGobbler class to purge the input and error streams. Hope this helps someone.
 
-![](/images/blog/image_thumb_107.png)
+![Java program that runs an external process and reads its output and error streams with two StreamGobbler threads](/images/blog/image_thumb_107.png)
 
-![](/images/blog/image_thumb_108.png)
+![StreamGobbler class that reads an input stream line by line on its own thread](/images/blog/image_thumb_108.png)

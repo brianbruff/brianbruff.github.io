@@ -9,7 +9,7 @@ tags: ["web api", "asp.net mvc", "iis"]
 
 To support DELETE verbs in MVC4 the webconfig should have runAllManagedModulesForAllRequests defined.
 
-![](/images/blog/image_thumb_214.png)
+![web.config with runAllManagedModulesForAllRequests set to true](/images/blog/image_thumb_214.png)
 
 If you have an older project (like my project that I started in VS2012 RC) you may need to add this setting or else you’ll get 404 errors.
 

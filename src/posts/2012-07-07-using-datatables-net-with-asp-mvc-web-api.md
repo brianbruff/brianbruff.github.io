@@ -11,7 +11,7 @@ Now I’ve never used DataTables before so I’m trialling it as my client side 
 
 If you are familiar with the various .NET JSON serializers you’ll get some JSON back with Key value pairs.
 
-![](/images/blog/image_thumb_193.png)
+![DataTables setup with sAjaxSource set to /api/Values/ and an empty sAjaxDataProp](/images/blog/image_thumb_193.png)
 
 e.g. {[“Name” : “Brian”, “Age” : “35”], [“Name” : “Brian1”, “Age” : “36”]}
 
@@ -25,7 +25,7 @@ So where can I plug into the pipeline and map this data? fnServerData! This func
 
 Here’s how I’ve implemented it.
 
-![](/images/blog/image_thumb_194.png)
+![DataTables setup with an fnServerData function that converts the returned objects to arrays](/images/blog/image_thumb_194.png)
 
 I’m not saying it’s the best solution! May even have a few bugs, but it appears to do the trick for me for now. 
 
@@ -33,7 +33,7 @@ I’m not saying it’s the best solution! May even have a few bugs, but it appe
 
 I’ve now read the documentation: and it’s oh so simple to handle the ASP MVC JSON array.
 
-![](/images/blog/image_thumb_195.png)
+![DataTables setup using aoColumns with mDataProp to map the Name and Description fields](/images/blog/image_thumb_195.png)
 
 ### Moral of the story
 

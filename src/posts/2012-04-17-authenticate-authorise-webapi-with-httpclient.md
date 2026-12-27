@@ -16,21 +16,21 @@ It’s been a long day, up at 4am for a flight and then a long day at work, so l
 
 For setup, create a new MVC4 internet application
 
-![](/images/blog/image_thumb_185.png)
+![New ASP.NET MVC 4 Project dialog with the Internet Application template selected](/images/blog/image_thumb_185.png)
 
 Why? Because it gives me an AccountController with a JsonLogin action.
 
-![](/images/blog/image_thumb_186.png)
+![AccountController with the JsonLogin action marked AllowAnonymous and HttpPost](/images/blog/image_thumb_186.png)
 
 Add a new ApiController
 
-![](/images/blog/image_thumb_187.png)
+![Controllers folder context menu with Add and then Controller](/images/blog/image_thumb_187.png)
 
-![](/images/blog/image_thumb_188.png)
+![Add Controller dialog using the API controller with empty read/write actions template](/images/blog/image_thumb_188.png)
 
 Add the Authorize attribute
 
-![](/images/blog/image_thumb_189.png)
+![ValuesController API class marked with the Authorize attribute](/images/blog/image_thumb_189.png)
 
 Now we have a simple server setup for testing (no https etc, but let’s not overcomplicate this just now).
 

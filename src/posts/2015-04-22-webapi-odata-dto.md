@@ -14,7 +14,7 @@ The following error is encountered when trying to access the exposed entity by k
 ```text
 No routing convention was found to select an action for the OData path with template '~/entityset/key'.","type":""
 ```
-![](/images/image_thumb_371.png)  
+![Browser showing the OData error that no HTTP resource matches TimeSheets(1007)](/images/image_thumb_371.png)  
 
 ## Cause Code
 
@@ -22,27 +22,27 @@ No routing convention was found to select an action for the OData path with temp
 
 Here I show the simple entity I’m exposing.
 
-![](/images/image_thumb_372.png)  
+![OData configuration exposing TimeSheetDto as the TimeSheets entity set](/images/image_thumb_372.png)  
 
 ### Timesheet Controller
 
 Here you can see that the underlying timesheets are just projected using Automapper to their DTO counterparts.
 
-![](/images/image_thumb_373.png)  
+![Timesheet controller with a GetTimeSheets action and a GetTimeSheet action that takes a key](/images/image_thumb_373.png)  
 
 ### Automapper config
 
 Here I show the automapper configuration (not that it makes any difference to the problem encountered).
 
-![](/images/image_thumb_374.png)  
+![Automapper mapping from TimeSheet to TimeSheetDto that sets UserName from the user](/images/image_thumb_374.png)  
 
 ## Solution
 
 To fix this problem I needed to set the EntityType.Name property on my OData entity type.
 
-![](/images/image_thumb_375.png)  
+![OData configuration with EntityType.Name set to TimeSheet highlighted](/images/image_thumb_375.png)  
 
 And thereafter, success!
 
-![](/images/image_thumb_376.png)  
+![Browser showing a single timesheet returned as OData JSON](/images/image_thumb_376.png)  
 

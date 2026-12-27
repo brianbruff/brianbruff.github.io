@@ -18,7 +18,7 @@ How do we know when we should consider the strategy pattern?
 
 ## UML – Strategy model
 
-![](/images/blog/image_thumb_147.png)
+![UML diagram of the strategy pattern: Context uses IStrategy, implemented by ConcreteStrategyA and ConcreteStrategyB](/images/blog/image_thumb_147.png)
 
 ## Consequences:
 
@@ -38,15 +38,15 @@ How do we know when we should consider the strategy pattern?
 
 ### Context class
 
-![](/images/blog/image_thumb_148.png)
+![TravelCalculatorContext class that takes an ITravelStrategy in its constructor and uses it to calculate the cost](/images/blog/image_thumb_148.png)
 
 Here we see the strategy is getting passed to the context in the constructor, this class should be closed to modification, Trip is just an empty class for my demo and it’s not actually used in the calculation sample. 
 
-###  Strategy interface ![](/images/blog/image_thumb_149.png)
+###  Strategy interface ![ITravelStrategy interface with a single CalculateCost method](/images/blog/image_thumb_149.png)
 
 ### Sample Strategy
 
-![](/images/blog/image_thumb_150.png)
+![PlaneStrategy class implementing ITravelStrategy with a fixed cost of 20](/images/blog/image_thumb_150.png)
 
 So, what is the strategy pattern again? It’s something you possibly do on a day to day basis and you don’t even realise it.
 

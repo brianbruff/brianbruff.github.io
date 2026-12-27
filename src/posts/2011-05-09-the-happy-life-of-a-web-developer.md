@@ -21,7 +21,7 @@ Dusted off the old Photoshop shortcut, to modify a template and apply it to our 
 
 Site coming to an internet near you soon (if we manage to get some free time).
 
-![](/images/blog/image_thumb_52.png)
+![Farm website home page with cows, milk churns and a grass-green header](/images/blog/image_thumb_52.png)
 
 Now the techie bit, a sample how to slide in a panel/div.
 

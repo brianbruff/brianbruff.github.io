@@ -21,14 +21,14 @@ I could find no documentation...
 ## The Solution
 
   * Create my own entity class   
-![](/images/blog/image_thumb_271.png)
+![Simple Test entity class with Id and Name properties](/images/blog/image_thumb_271.png)
 
   * Create my own DBContext and IdentityStoreContext (the secret sauce) 
 
-![](/images/blog/image_thumb_272.png) The SiteCertDbContext derives from the IdentityDbContext used by default in MVC5 Update1.
+![SiteCertDbContext class deriving from IdentityDbContext, with a DbSet of Test records](/images/blog/image_thumb_272.png) The SiteCertDbContext derives from the IdentityDbContext used by default in MVC5 Update1.
 
   * Tell the account controller to use this new DbContext
 
-![](/images/blog/image_thumb_273.png)
+![AccountController constructor creating its identity store from the new SiteCertDbContext](/images/blog/image_thumb_273.png)
 
 That’s pretty much it, hope it helps someone else out. You can now open the Nuget package manager and Enable-Migrations.

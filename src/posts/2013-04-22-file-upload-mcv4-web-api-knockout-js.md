@@ -16,7 +16,7 @@ First some background, I’m working on an expense tracking system at the moment
   * Knockout.js 
 
 A fundamental part of this system is the ability to upload receipts.   
-![](/images/blog/image_thumb_255.png)
+![Expense form with date, amount and type fields, a receipt image preview and a Choose File button](/images/blog/image_thumb_255.png)
 
 When the user browses to an image file, it gets converted to base64 and uploaded via an MVC4 API controller.
 
@@ -24,7 +24,7 @@ Here are the important parts:
 
 ## HTML
 
-![](/images/blog/image_thumb_256.png)
+![HTML for the expense image and the file input, both bound with Knockout](/images/blog/image_thumb_256.png)
 
 First we create an image where we can display either the previously selected image or the newly selected image.   
 We only display this image if it’s in the JavaScript model.
@@ -35,7 +35,7 @@ Secondly we bind the HTML5 input file with a knockout binding.
 
 ### Model
 
-![](/images/blog/image_thumb_257.png)
+![Knockout model with image observables and a computed imageSrc that joins the type and the data](/images/blog/image_thumb_257.png)
 
 The important parts are the image and imageType properties, there also exists a computed property that joins these two so it can be displayed in an image tag. The reason I keep these separated is that I can’t post the source as is without further encoding.
 
@@ -44,14 +44,14 @@ The important parts are the image and imageType properties, there also exists a 
 In Knockout.js you are not limited to the built in bindings like, click and value, you can create your own,   
 I’ve taken <https://github.com/khayrov/khayrov.github.com/blob/master/jsfiddle/knockout-fileapi/ko_file.js> as my start point, this pretty much does what I want, however I made a slight tweak in that I wanted base64. (basically because I’ve written some of the Objective-C iOS app already and didn’t fancy changing it).
 
-![](/images/blog/image_thumb_258.png)
+![Custom Knockout file binding that reads the chosen file with FileReader and splits out the base64 data](/images/blog/image_thumb_258.png)
 
 ## Web API
 
-![](/images/blog/image_thumb_259.png)
+![PutExpenseImage Web API action that checks ownership and then saves the image](/images/blog/image_thumb_259.png)
 
 #### ExpenseDto
 
-![](/images/blog/image_thumb_260.png)
+![ExpenseDto properties: ImageType as a string and Image as a byte array](/images/blog/image_thumb_260.png)
 
 All source can be viewed @ <https://github.com/brianbruff/Expenses>

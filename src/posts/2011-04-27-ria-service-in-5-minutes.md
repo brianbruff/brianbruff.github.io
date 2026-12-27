@@ -13,7 +13,7 @@ This week I found myself working with RIA Services again and this time I’ve go
 
 So, fire up VS2010 and create a new Silverlight Business Application.
 
-![](/images/blog/image_thumb_49.png)
+![Visual Studio New Project dialog with Silverlight Business Application selected](/images/blog/image_thumb_49.png)
 
 Two projects will be created for you, the Web project is where your DataAccess and Business logic lies, the other project is your Silverlight application.
 
@@ -21,9 +21,9 @@ Create an entity framework model ORM for your data (you know how to do this righ
 
 Next create a new Domain Service Class in the Web/Services folder.
 
-![](/images/blog/image_thumb_50.png)
+![Add New Item dialog with Domain Service Class selected](/images/blog/image_thumb_50.png)
 
-![](/images/blog/image_thumb_51.png)
+![Add New Domain Service Class dialog using the FarmEntities context with the Padock entity ticked](/images/blog/image_thumb_51.png)
 
 Compile... that’s your server ready to serve up your data.
 

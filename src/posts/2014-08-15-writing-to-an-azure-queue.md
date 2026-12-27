@@ -11,7 +11,7 @@ If you've seen my [previous post](https://briankeating.net/post/Uploading-a-Blob
 
 First of all you need an Azure storage account as before, but once this is set up, consider the following code…
 
-![](/images/image_thumb_346.png)   
+![C# code that creates a storage queue and adds a JSON message to it](/images/image_thumb_346.png)   
 
 What I’m doing in the code above is 
 
@@ -23,11 +23,11 @@ What I’m doing in the code above is
 
 Let’s use VS2013 U3 to check!
 
-![](/images/image_thumb_347.png)  
+![Server Explorer with dispatcher-input-queue selected under the storage account](/images/image_thumb_347.png)  
 
 Open your server explorer and select the queue under the storage account you’ve chosen in your connection string, double click.
 
-![](/images/image_thumb_348.png)  
+![Queue window in Visual Studio showing one JSON message](/images/image_thumb_348.png)  
 
 Above you see the message added to the queue, you can see how many times it was de-queued and when it’s set to expire. If we use a [competing consumer pattern](http://msdn.microsoft.com/en-us/library/dn568101.aspx) that count may be more than 1!
 

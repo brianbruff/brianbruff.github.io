@@ -7,4 +7,4 @@ tags: ["wpf", "3d"]
 
 Pretty cool app to pass a minute or so <http://chriscavanagh.wordpress.com/>.
 
-![](/images/blog/2010/1/coolWpf.jpg)
+![Web pages mapped onto the faces of a rotating 3D cube in a WPF browser](/images/blog/2010/1/coolWpf.jpg)

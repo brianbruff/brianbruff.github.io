@@ -7,7 +7,7 @@ tags: ["html5", "asp.net mvc"]
 
 So how hard is it to draw on an HTML5 canvas? Well if you ever lived in a GDI+ world like I once did, then it’s pretty simple. In fact it’s somewhat familiar to Silverlight/WPF people too, the parameters passed to draw a rectangle for example are left, top, width, height. (GDI/Windows API people would be more familiar with using left,top,right,bottom (the RECT struct)). Nonetheless, IMO drawing with the HTML5 canvas couldn’t be easier.
 
-![](/images/blog/image_thumb_75.png)
+![MVC page with a red rectangle drawn on an HTML5 canvas](/images/blog/image_thumb_75.png)
 
 Here’s the code:
 

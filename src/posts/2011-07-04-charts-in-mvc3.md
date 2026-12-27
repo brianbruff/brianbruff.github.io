@@ -11,17 +11,17 @@ Step 1) Create a new MVC3 project
 
 Step 2) Open NuGet and add a library reference to “microsoft-web-helpers”
 
-![](/images/blog/image_thumb_64.png)
+![References context menu with Add Library Package Reference highlighted](/images/blog/image_thumb_64.png)
 
-![](/images/blog/image_thumb_65.png)
+![NuGet package list with microsoft-web-helpers selected](/images/blog/image_thumb_65.png)
 
 Step 3) Change your action method to create a new chart and write it to the response stream
 
-![](/images/blog/image_thumb_66.png)
+![Index action creating a pie chart of ages with the Chart helper and writing it to the response](/images/blog/image_thumb_66.png)
 
 Result)
 
-![](/images/blog/image_thumb_67.png)
+![Browser showing the pie chart of ages, with Brian and Dee the largest slices](/images/blog/image_thumb_67.png)
 
 Step Additional)
 

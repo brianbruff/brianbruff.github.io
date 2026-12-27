@@ -11,16 +11,16 @@ You can either use the Dictionary approach that exists since 3.0 or you can use 
 
 These screenshots show a simple workflow with an input string UserName and an output string Greeting.
 
-![](/images/blog/2010/9/1.png)
+![SayHello workflow in the Visual Studio designer with an Assign activity and its UserName and Greeting arguments](/images/blog/2010/9/1.png)
 
 I added an assignment activity and set the "To" to be the output Argument "Greeting".
 
 And set the Value as follows.
 
-![](/images/blog/2010/9/3.png)
+![Expression Editor with the value String.Format("Hello {0} from Workflow 4", UserName)](/images/blog/2010/9/3.png)
 
 To prove this works I've added a test fixture and implemented it as follows.
 
-![](/images/blog/2010/9/2.png)
+![Unit test that invokes the SayHello workflow and asserts the greeting text](/images/blog/2010/9/2.png)
 
 So there you go. The quickie for today.

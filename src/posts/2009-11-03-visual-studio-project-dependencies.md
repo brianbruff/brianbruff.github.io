@@ -13,4 +13,4 @@ Right click on your solution, choose properties and choose the project dependenc
 
 ## Screenshot
 
-![](/images/blog/2009/11/projdepends.jpg)
+![Visual Studio solution property pages with Project Dependencies selected and GenicWorkflow ticked as a dependency](/images/blog/2009/11/projdepends.jpg)

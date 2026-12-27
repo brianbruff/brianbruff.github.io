@@ -13,6 +13,6 @@ My first instinct was to use Nuget to bring down jQuery for me, but alas no Nuge
 
 So I go to jQuery.com, download it, and then add the local script, now it all works.
 
-![](/images/blog/image_thumb_158.png)
+![WinRT app HTML with the jQuery CDN script commented out and a local copy referenced instead](/images/blog/image_thumb_158.png)
 
 Hopefully this post might save someone a few minutes of head scratching.

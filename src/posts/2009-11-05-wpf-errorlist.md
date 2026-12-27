@@ -17,4 +17,4 @@ I'm hosting a sample here. [Update August 2012: My host has stopped xbap applica
 
 ### Screenshot
 
-![](/images/blog/2009/11/sampleerrorlist.jpeg)
+![WPF error list control in a browser showing four errors, with tabs for errors, warnings and information](/images/blog/2009/11/sampleerrorlist.jpeg)

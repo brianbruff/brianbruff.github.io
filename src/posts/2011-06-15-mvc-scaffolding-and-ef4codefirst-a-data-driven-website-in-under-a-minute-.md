@@ -11,17 +11,17 @@ Let's get started:
 
 1) Install MVC Scaffolding if you’ve not done so before, go to the package console and type Install-Package MvcScaffolding
 
-![](/images/blog/image_thumb_54.png)
+![Package Manager Console with the command Install-Package MvcScaffolding](/images/blog/image_thumb_54.png)
 
   * Create a class for the part 
 
-![](/images/blog/image_thumb_55.png)
+![PartModel class in Visual Studio with Id, FastLadPartReference and Description properties](/images/blog/image_thumb_55.png)
 
-![](/images/blog/image_thumb_56.png)
+![Package Manager Console confirming that MvcScaffolding was added to PartsTracker](/images/blog/image_thumb_56.png)
 
 Now type Scaffold Controller PartModel
 
-![](/images/blog/image_thumb_57.png)
+![Output of Scaffold Controller PartModel listing the context, controller and views it added](/images/blog/image_thumb_57.png)
 
 Here you see that all the views get created, hey and they are even [DRY](/blog/post/2011/02/09/DRY-out-your-MVC-Views.aspx).
 
@@ -35,6 +35,6 @@ Drop back into the Package Manager Console and
 ```text
 Install-Package EFCodeFirst.SqlServerCompact
 ```
-![](/images/blog/image_thumb_58.png)
+![Package Manager Console output from installing EFCodeFirst.SqlServerCompact](/images/blog/image_thumb_58.png)
 
 That’s it, Q.E.D.
