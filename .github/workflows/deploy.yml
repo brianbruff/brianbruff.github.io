@@ -49,3 +49,15 @@ jobs:
           publish_dir: ./public
           user_name: 'github-actions[bot]'
           user_email: 'github-actions[bot]@users.noreply.github.com'
+
+      # The site is already published by now, so a failure here is reported
+      # but does not fail the deploy.
+      - name: Notify IndexNow
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        continue-on-error: true
+        env:
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BEFORE"
+          node scripts/indexnow.js "$BEFORE" "$AFTER"
