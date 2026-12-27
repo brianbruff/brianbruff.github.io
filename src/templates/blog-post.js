@@ -93,8 +93,9 @@ export const query = graphql`
    back to the site card. The blurb is the post's own description when it has
    one, and otherwise the opening prose — see summarise() for why that comes
    from the HTML excerpt rather than the plain one. */
-export const Head = ({ data }) => (
+export const Head = ({ data, location }) => (
   <Seo
+    pathname={location.pathname}
     title={data.markdownRemark.frontmatter.title}
     description={
       data.markdownRemark.frontmatter.description ||

@@ -506,8 +506,9 @@ export const query = graphql`
   }
 `
 
-export const Head = () => (
+export const Head = ({ location }) => (
   <Seo
+    pathname={location.pathname}
     title="Writing"
     description="Notes on software architecture, distributed systems and AI systems delivery, by Brian Keating."
   />

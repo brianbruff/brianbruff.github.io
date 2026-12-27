@@ -44,8 +44,9 @@ const IndexPage = () => {
   )
 }
 
-export const Head = () => (
+export const Head = ({ location }) => (
   <Seo
+    pathname={location.pathname}
     title="Brian Keating — AI Systems Architect"
     absolute
     description="Designing multi-agent, multi-modal systems for complex, high-consequence work. Independent consultant, Ireland."
