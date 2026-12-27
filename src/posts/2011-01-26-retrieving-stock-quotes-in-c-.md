@@ -11,4 +11,4 @@ So I got a little diverted and wrote a little app to get stock quotes from googl
 
 Here’s how, enjoy… (Using a default ticker of vodafone (.NET 4.0))
 
-![](/images/blog/image_thumb_5.png)
+![C# Broker class that loads a stock quote from the Google finance API with XDocument](/images/blog/image_thumb_5.png)

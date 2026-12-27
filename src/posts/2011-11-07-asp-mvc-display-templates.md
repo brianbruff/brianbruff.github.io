@@ -11,18 +11,18 @@ Of course every resume needs a section on work experience and associated start a
 
 Here’s how to format a date using a data template.
 
-![](/images/blog/image_thumb_112.png)
+![Razor markup using Html.DisplayFor with the MonthYearDate template for the start and end dates](/images/blog/image_thumb_112.png)
 
 Here we see that I’m passing a template to the Html.DisplayFor<> extension.
 
 Now I added a DisplayTemplates folder to my shared views (you could keep this folder local to your current view if you wish, but I wish to have it used throughout the project). Add a Partial view.
 
-![](/images/blog/image_thumb_113.png)
+![MonthYearDate.cshtml in the Views/Shared/DisplayTemplates folder](/images/blog/image_thumb_113.png)
 
 Here’s the content of my Partial view.
 
-![](/images/blog/image_thumb_114.png)
+![Partial view with a DateTime model printed using the format MMMM yyyy](/images/blog/image_thumb_114.png)
 
 Here’s the result.
 
-![](/images/blog/image_thumb_115.png)
+![Start and end dates displayed as September 1994 and June 1998](/images/blog/image_thumb_115.png)

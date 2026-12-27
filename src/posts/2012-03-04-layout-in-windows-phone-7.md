@@ -17,7 +17,7 @@ I guess I may the possibility of writing them in C++/C# as a library and using t
 
 So for a bit of fresh air I started writing the WP7 app, at least this is more familiar ground to me having written quite a few of them already, and I just took my resource dictionaries from the WinRT app. To start with I just used some sample data in Expression Blend, dropped on a list box and bound my sample data to it.
 
-![](/images/blog/image_thumb_162.png)
+![Windows Phone app with sample items in a single vertical column](/images/blog/image_thumb_162.png)
 
 But the layout wasn’t really what I wanted. I’m hoping that the API for the real data may provide me with a list of categories, one wouldn’t really want to have to release a new app every time a new section was added would they.   
 So my approach would be just to bind the data to a list for now (it may well turn out to be an ordered list in the API). The problem as you can see above was that I was getting a single row for each item... not what I wanted.
@@ -28,17 +28,17 @@ Would you believe this was the first time I’ve not wanted this default layout 
 
 A quick Google indicated that the WP7 toolkit had the WrapPanel I was looking for, I fired up the Nuget package manager and added it to my project.
 
-![](/images/blog/image_thumb_163.png)
+![NuGet search for the WP7 toolkit listing Silverlight for Windows Phone Toolkit](/images/blog/image_thumb_163.png)
 
 ### Items Panel
 
 One more change was needed in my XAML, I needed to specify where to use this wrap panel.   
 This I specified in the ItemsPanelTemplate of the listbox in question.
 
-![](/images/blog/image_thumb_164.png)
+![XAML for a ListBox whose ItemsPanelTemplate contains a WrapPanel](/images/blog/image_thumb_164.png)
 
 The final result!
 
-![](/images/blog/image_thumb_165.png)
+![Windows Phone app with the items now wrapped into rows of four](/images/blog/image_thumb_165.png)
 
 Hopefully this helps someone else out.

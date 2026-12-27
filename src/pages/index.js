@@ -3,6 +3,7 @@ import { Link } from "gatsby"
 
 import Layout from "../components/layout"
 import Seo from "../components/seo"
+import { siteData } from "../site/structured-data"
 import OutboundLink from "../components/outbound-link"
 import Hero from "../components/home/hero"
 import Journey from "../components/home/journey"
@@ -44,8 +45,10 @@ const IndexPage = () => {
   )
 }
 
-export const Head = () => (
+export const Head = ({ location }) => (
   <Seo
+    pathname={location.pathname}
+    structuredData={siteData}
     title="Brian Keating — AI Systems Architect"
     absolute
     description="Designing multi-agent, multi-modal systems for complex, high-consequence work. Independent consultant, Ireland."

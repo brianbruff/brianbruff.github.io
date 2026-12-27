@@ -7,7 +7,7 @@ tags: ["azure", "storage"]
 
 When creating an Azure queue, you specify a lock duration, once a message is read from the queue it’s marked as invisible for other readers for a period of time, e.g. one minute.
 
-![](/images/blog/image_thumb_145.png)
+![Lock Duration setting of one minute](/images/blog/image_thumb_145.png)
 
 Choosing the invisibility time is a trade-off between expected processing time and application recovery time.
 

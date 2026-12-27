@@ -19,13 +19,13 @@ Now let’s ignore the CORS part for starters (have banged my head against the w
 
 The author posts the following code.
 
-![](/images/image_thumb_353.png)  
+![The author's userAccountService code with the serverBaseUrl line highlighted](/images/image_thumb_353.png)  
 
 You’ll need to change the baseUrl to an empty string, if you leave it this way (even when correcting the port) you’ll end up in a CORS situation and you’ll see the browser send an OPTIONS request which you don’t want. (In fairness the author was showing CORS working so there is nothing wrong with his/her post).
 
 ### 2) Token Payload
 
-![](/images/image_thumb_354.png)  
+![loginUser function with the line converting the login data to a query string highlighted](/images/image_thumb_354.png)  
 
 The important part is that I create a new object ‘data’ and this contains the querystring for the POST body, in the $http call, I then pass data rather than userData like the codeproject article shows. 
 

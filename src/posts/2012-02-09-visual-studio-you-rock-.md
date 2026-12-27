@@ -7,13 +7,13 @@ tags: ["visual studio", "regex"]
 
 I was not sure what I’d installed but tonight I needed to create a few regular expressions, and as I started typing this appeared in VS2010.
 
-![](/images/blog/image_thumb_156.png)
+![Regex Editor in Visual Studio 2010 testing an expression against M12 and listing its groups](/images/blog/image_thumb_156.png)
 
 Pretty cool if I say so myself.
 
 A quick look at my extension manager and I see
 
-![](/images/blog/image_thumb_157.png)
+![Visual Studio Extension Manager with the Regex Editor extension selected](/images/blog/image_thumb_157.png)
 
 Visual Studio you rock!
 

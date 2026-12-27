@@ -41,7 +41,7 @@ The Hotspot JDK is broken into the following generations.
   * Old 
   * Permanent 
 
-![](/images/blog/image_thumb_284.png)
+![Sun Hotspot JVM memory model: permanent space, young generation with Eden and two survivor spaces, and the tenured generation](/images/blog/image_thumb_284.png)
 
 Note not all JDK’s have the same structure. ![image](/images/blog/image_thumb_285.png)
 
@@ -75,22 +75,22 @@ When you run it for the first time it will ask you to click OK to calibrate so d
 
 You will need to go to Tools/Plugins/Available Plugins and choose VisualGC (I’ve it already installed hence you see it in a different tab).
 
-![](/images/blog/image_thumb_275.png)
+![VisualVM Plugins window with Visual GC installed](/images/blog/image_thumb_275.png)
 
 You can then double click on the java application you wish to profile (I chose Weblogic Application Server) and you can see the GC minor collections in progress.
 
-Shows the WLS server starting up and the Eden space starting to fill. ![](/images/blog/image_thumb_276.png)
+Shows the WLS server starting up and the Eden space starting to fill. ![Visual GC showing WebLogic starting up, with the Eden space beginning to fill](/images/blog/image_thumb_276.png)
 
-Shows the Survivor 1 getting the first aged references. ![](/images/blog/image_thumb_277.png)
+Shows the Survivor 1 getting the first aged references. ![Visual GC after the first minor collection, with objects now in Survivor 1](/images/blog/image_thumb_277.png)
 
-Shows the minor GC’s and the alternating between S0 and S1. ![](/images/blog/image_thumb_278.png)
+Shows the minor GC’s and the alternating between S0 and S1. ![Visual GC after six collections, showing Eden's sawtooth pattern and the two survivor spaces alternating](/images/blog/image_thumb_278.png)
 
-Shows aged survivors getting their old age pension. ![](/images/blog/image_thumb_283.png)
+Shows aged survivors getting their old age pension. ![Visual GC showing the first objects promoted to the old generation](/images/blog/image_thumb_283.png)
 
 You can look at the monitor tab to get some more diagnostics,   
 Number of threads / Classes etc
 
-![](/images/blog/image_thumb_280.png) You can see what types of objects are holding memory. ![](/images/blog/image_thumb_281.png)
+![VisualVM Monitor tab with CPU, heap, classes and threads graphs](/images/blog/image_thumb_280.png) You can see what types of objects are holding memory. ![VisualVM memory sampler listing classes by bytes used, with char arrays at the top](/images/blog/image_thumb_281.png)
 
 ## NewRelic
 

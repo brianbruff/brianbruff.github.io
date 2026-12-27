@@ -13,21 +13,21 @@ If you are debugging with VS2017/9 and want to pass environment variables to you
 
 Create a new text file, the name doesn’t matter, but I called mine Dockerfile.env.
 
-![](/images/image_thumb_441.png)  
+![Dockerfile.env nested under the Dockerfile in Solution Explorer](/images/image_thumb_441.png)  
 
-![](/images/image_thumb_442.png)  
+![Dockerfile.env containing a MONGODB_URL variable](/images/image_thumb_442.png)  
   
 ### Step 2
 
 Add this file to your .csproj file.
 
-![](/images/image_thumb_443.png)  
+![Project file with the DockerfileRunEnvironmentFiles property set to Dockerfile.env](/images/image_thumb_443.png)  
 
 ### Step 3
 
 Not really a step but you can simply query your Environment variable in the usual fashion (_Environment.GetEnvironmentVariable()_).
 
-![](/images/image_thumb_444.png)  
+![Debugger showing the value read from the MONGODB_URL environment variable](/images/image_thumb_444.png)  
 
 ## Note:
 

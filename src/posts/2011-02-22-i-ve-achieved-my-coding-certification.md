@@ -9,7 +9,7 @@ tags: ["blogging", "unit testing"]
 
 Joseph Cooney had a brilliant idea for a new [application certification program](http://jcooney.net/archive/2007/02/01/42999.aspx). But Vista's bland white-on-gray badge, in my opinion, doesn't properly communicate the... authoritative... nature of said program. With the help of [Jon Galloway](http://weblogs.asp.net/jgalloway/), we zazzed things up a bit:
 
-![](/images/blog/WOMM.png)
+![Yellow "works on my machine" badge](/images/blog/WOMM.png)
 
 You might think attaining such a prestigious, rigorous level of certification would be far too challenging. But fear not! Participating in this innovative new application certification program is as simple as pressing the F5 key on your keyboard. Just follow the [four easy steps Joseph outlined](http://jcooney.net/archive/2007/02/01/42999.aspx):
 

@@ -19,7 +19,7 @@ While everything with LINQ to SQL can be done with ADO.NET, there are a few adva
 
 Add a new LINQ to SQL item to your project.
 
-![](/images/blog/2010/2/addLinq.png)
+![Visual Studio Add New Item dialog with LINQ to SQL Classes selected](/images/blog/2010/2/addLinq.png)
 
 ## Sample usage
 

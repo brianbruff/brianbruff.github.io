@@ -17,9 +17,9 @@ ASP is alive and strong and Microsoft are actively working on it, what’s more 
 
 I’m a bit partial to Telerik controls and tonight I wanted to use the RadScheduler in a webportal I’m working on, and here it is in action.
 
-![](/images/blog/image_thumb_25.png)
+![RadScheduler month view for January 2011 showing three feed appointments](/images/blog/image_thumb_25.png)
 
-![](/images/blog/image_thumb_26.png)
+![RadScheduler week view with a prompt to edit one occurrence or the whole series](/images/blog/image_thumb_26.png)
 
 So how did I manage to do this?
 

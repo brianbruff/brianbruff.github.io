@@ -17,15 +17,15 @@ Create a new Web API project.
 
 Add the following class.
 
-![](/images/blog/image_thumb_235.png)
+![Person class with Name and Age properties](/images/blog/image_thumb_235.png)
 
 Modify the ValuesController as follows:
 
-![](/images/blog/image_thumb_236.png)
+![Get action returning an array with two people, Brian and Harry](/images/blog/image_thumb_236.png)
 
 We now should be able to run the project and see the following in the browser.
 
-![](/images/blog/image_thumb_237.png)
+![Browser showing the two people returned as XML](/images/blog/image_thumb_237.png)
 
 So by default we get back an XML formatted response, of course we could request JSON, but what if we just don’t want XML?
 
@@ -33,26 +33,26 @@ So by default we get back an XML formatted response, of course we could request 
 
 Add the following line to your Global.asax.cs.
 
-![](/images/blog/image_thumb_238.png)
+![Application_Start with the GlobalConfig.CustomizeConfig call highlighted](/images/blog/image_thumb_238.png)
 
 Now add this new GlobalConfig static class as follows:
 
-![](/images/blog/image_thumb_239.png)
+![GlobalConfig class that removes the XML formatter](/images/blog/image_thumb_239.png)
 
 Run your application again.
 
-![](/images/blog/image_thumb_240.png)
+![Browser showing the two people returned as JSON with capitalised property names](/images/blog/image_thumb_240.png)
 
 Now we get JSON by default, yah! 
 
 But wait a second, what if I know that I have some JavaScript developers that want to use this content, wouldn’t it be nicer to offer camel casing to these guys?
 
-![](/images/blog/image_thumb_241.png)
+![GlobalConfig with the CamelCasePropertyNamesContractResolver line highlighted](/images/blog/image_thumb_241.png)
 
 Run project again.
 
-![](/images/blog/image_thumb_242.png)
+![Browser showing the JSON with camel case property names](/images/blog/image_thumb_242.png)
 
 e.g. some simple jQuery.
 
-![](/images/blog/image_thumb_243.png)
+![jQuery getJSON call with the camel case response shown in the watch window](/images/blog/image_thumb_243.png)

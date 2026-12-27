@@ -48,7 +48,17 @@ export function summarise(html, limit = 200) {
   return `${text.slice(0, cut > 0 ? cut : limit).trimEnd()}…`
 }
 
-function Seo({ description, title, absolute = false, image, children }) {
+/* `pathname` comes from the Head API's location prop. Leave it out on pages
+   with no address of their own, such as the 404. */
+function Seo({
+  description,
+  title,
+  absolute = false,
+  image,
+  pathname,
+  structuredData,
+  children,
+}) {
   const { site } = useStaticQuery(
     graphql`
       query {
@@ -68,11 +78,14 @@ function Seo({ description, title, absolute = false, image, children }) {
   const metaDescription = description || meta.description
   const fullTitle = absolute || !meta.title ? title : `${title} — ${meta.title}`
   const card = new URL(image || SOCIAL_CARD, meta.siteUrl).href
+  const canonical = pathname && new URL(pathname, meta.siteUrl).href
 
   return (
     <>
       <title>{fullTitle}</title>
       <meta name="description" content={metaDescription} />
+      {canonical && <link rel="canonical" href={canonical} />}
+      {canonical && <meta property="og:url" content={canonical} />}
       <meta property="og:title" content={fullTitle} />
       <meta property="og:description" content={metaDescription} />
       <meta property="og:type" content="website" />
@@ -82,6 +95,15 @@ function Seo({ description, title, absolute = false, image, children }) {
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={metaDescription} />
       <meta name="twitter:image" content={card} />
+      {structuredData && (
+        <script
+          type="application/ld+json"
+          // A "<" in a title must not be able to close the script element.
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
       {children}
     </>
   )

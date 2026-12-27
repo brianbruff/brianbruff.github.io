@@ -7,7 +7,7 @@ tags: ["jquery", "json"]
 
 Straight to screenshot.
 
-![](/images/blog/image_thumb_53.png)
+![Razor page that renders a list of helicopters through a jQuery template](/images/blog/image_thumb_53.png)
 
 Ok so I’m here in a hotel in Germany, been stuck in Java all day so I needed .NET like a drug this evening.
 

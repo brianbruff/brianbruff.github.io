@@ -7,7 +7,7 @@ tags: ["javascript", "design patterns"]
 
 To the uninitiated **this** can be really confusing in JavaScript. Consider the following:
 
-![](/images/blog/image_thumb_319.png)  
+![JavaScript file that logs this from a plain function, a constructor and a returned log method](/images/blog/image_thumb_319.png)  
 
 The code above logs **this** three times, but what is _this?_
 
@@ -32,7 +32,7 @@ I’ve covered the first 3 above in my example.
 
 ### Method
 
-![](/images/blog/image_thumb_320.png) In the method invocation pattern, the method is called bare. JavaScript assigns the global variable to **this** in this instance.
+![Plain function call: test()](/images/blog/image_thumb_320.png) In the method invocation pattern, the method is called bare. JavaScript assigns the global variable to **this** in this instance.
 
 ### Constructor
 
@@ -40,7 +40,7 @@ I’ve covered the first 3 above in my example.
 
 ### Function
 
-![](/images/blog/image_thumb_322.png) In the function invocation pattern this is the enclosing type also, however this is just object in this case i.e. the object literal returned from ATest constructor.
+![Method call: a.log()](/images/blog/image_thumb_322.png) In the function invocation pattern this is the enclosing type also, however this is just object in this case i.e. the object literal returned from ATest constructor.
 
 ### Apply
 
@@ -49,5 +49,5 @@ I’m not covering this here but the Apply (and the call) invocation patterns ba
 **Note** : Object Literal can be avoided in this example above as follows.   
 What we do is set the methods on **this** explicitly.
 
-![](/images/blog/image_thumb_323.png)
+![ATest constructor that assigns the log function to this](/images/blog/image_thumb_323.png)
 

@@ -12,7 +12,7 @@ Apparently I got associated with it, haha, yes at one time I used to shoot down 
 
 ## [Programming in C# after using Java](http://whyjavasucks.com/Blog/2/Java_Feel_of_the_Day/2088/Programming_in_CSharp_after_using_Java)
 
-![](/images/blog/image_thumb_311.png)  
+![Bare-chested man with his arms outstretched among clouds of smoke in a road tunnel](/images/blog/image_thumb_311.png)  
 
 Enjoy the website! I did ;-)
 

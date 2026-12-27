@@ -5,8 +5,6 @@ category: "Tooling & Craft"
 tags: ["blogging", "blogengine"]
 ---
 
-![](/image.axd?picture=/blogengine.png)
-
 If you see this post it means that BlogEngine.NET is running and the hard part of creating your own blog is done. There are only a few things left to do.
 
 [Download Themes](https://blogengine.io/themes/)

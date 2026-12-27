@@ -17,9 +17,9 @@ Now for some background: I came to iOS development after the fact and so far I h
 
 So I was a little stumped when I encountered the following problem:
 
-![](/images/blog/image_thumb_206.png)
+![Xcode showing a build that failed with many ARC errors in AFHTTPClient.m](/images/blog/image_thumb_206.png)
 
-![](/images/blog/image_thumb_207.png)
+![Xcode error: ARC forbids explicit message send of autorelease](/images/blog/image_thumb_207.png)
 
 Basically this is telling me that the ARC doesn’t allow this pre-ARC code!
 
@@ -27,4 +27,4 @@ Basically this is telling me that the ARC doesn’t allow this pre-ARC code!
 
 Well the solution is somewhat simple, you just need to bring up the project properties Targets -> Build Phases -> Compile Sources and add the -fno-objc-arc compiler flag for those particular files.
 
-![](/images/blog/image_thumb_208.png)
+![Xcode Compile Sources list with -fno-objc-arc set on the AFNetworking files](/images/blog/image_thumb_208.png)

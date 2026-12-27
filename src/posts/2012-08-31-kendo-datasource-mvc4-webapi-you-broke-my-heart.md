@@ -28,25 +28,25 @@ So here is my current solution.
 
 My return values now have a Total and the Data, I used the following class to help me out here.
 
-![](/images/blog/image_thumb_215.png)
+![PageableResult class with Data and Total properties](/images/blog/image_thumb_215.png)
 
 ### Parameters
 
 I added some new classes for Pagable parameters, note the Take, Skip, Page, PageSize are sent with the Kendo UI datasource (from fiddler).
 
-![](/images/blog/image_thumb_216.png)
+![PagableSearchOptionsFilters class with Take, Skip, Page and PageSize properties](/images/blog/image_thumb_216.png)
 
 ### ApiCall
 
 Here is a sample API call, as previously mentioned I don’t like that I’ve cluttered it up with pagination, (maybe I should consider ModelBinders or MediaFormatters...)
 
-![](/images/blog/image_thumb_217.png)
+![GetValues action signature returning a PageableResult and binding the filters from the URI](/images/blog/image_thumb_217.png)
 
 ## Client
 
 Now for the Kendo JavaScript side:
 
-![](/images/blog/image_thumb_218.png)
+![Kendo DataSource with a parameterMap that adds paging values and a schema that reads the data and total](/images/blog/image_thumb_218.png)
 
 The first important part I had was I had to map the parameters, the reason is that I’m updating the datasource via ajax and I call it like this:   
   

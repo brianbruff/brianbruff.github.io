@@ -10,7 +10,7 @@ tags: ["c++", "linq"]
 > 
 > So where’s the sample?
 
-![](/images/blog/image_thumb_76.png)
+![C++ OnPaint method using auto to declare the pDc pointer](/images/blog/image_thumb_76.png)
 
 The pDc has local scope and is of type CPaintDC*.
 

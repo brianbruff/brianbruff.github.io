@@ -17,30 +17,30 @@ Adding the SDKs was a seamless process, for .NET NuGet was used and for Java Mav
 
 **.NET** | **Java**  
 ---|---  
-| ![](/images/blog/image_thumb_424.png)  
+| ![WindowsAzure.Storage NuGet package](/images/blog/image_thumb_424.png)  
 
-![](/images/blog/image_thumb_425.png)  
-![](/images/blog/image_thumb_426.png)  
+![AWSSDK NuGet package, version 2.3.55](/images/blog/image_thumb_425.png)  
+![Maven dependencies for azure-storage and aws-java-sdk-s3](/images/blog/image_thumb_426.png)  
   
 ### Write
 
 #### Azure
 
-![](/images/blog/image_thumb_420.png)  
+![Java method that uploads text to an Azure block blob](/images/blog/image_thumb_420.png)  
 
 #### AWS
 
-![](/images/blog/image_thumb_421.png)  
+![Java method that creates an S3 bucket if needed and uploads a text file to it](/images/blog/image_thumb_421.png)  
 
 ### Read
 
 #### Azure
 
-![](/images/blog/image_thumb_422.png)  
+![C# method that downloads the blob text from Azure storage](/images/blog/image_thumb_422.png)  
 
 #### AWS
 
-![](/images/blog/image_thumb_423.png)  
+![C# method that reads the object from S3 through a StreamReader](/images/blog/image_thumb_423.png)  
 
 ## Conclusions
 

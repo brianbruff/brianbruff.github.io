@@ -11,28 +11,28 @@ Here’s how (pardon the screenshot file sizes as usual...)
 
 1) Create an application
 
-![](/images/blog/image_thumb_42.png)
+![New ASP.NET MVC 3 Project dialog with the Internet Application template and Razor engine](/images/blog/image_thumb_42.png)
 
 2) Add a package
 
-![](/images/blog/image_thumb_43.png)
+![Project context menu with Add Library Package Reference highlighted](/images/blog/image_thumb_43.png)
 
 3) Search online for glimpse and install
 
-![](/images/blog/image_thumb_44.png)
+![NuGet search results showing the Glimpse package](/images/blog/image_thumb_44.png)
 
 4) Add at least one Trace to demo an additional Glimpse feature
 
-![](/images/blog/image_thumb_45.png)
+![HomeController Index action writing a message with Trace.TraceInformation](/images/blog/image_thumb_45.png)
 
 5) Fire up your app and go to /Glimpse/Config, and Turn Glimpse On
 
-![](/images/blog/image_thumb_46.png)
+![Glimpse configuration page with the Turn Glimpse On button](/images/blog/image_thumb_46.png)
 
 6) Click on the beady little eye on the bottom right corner of your webpage
 
-![](/images/blog/image_thumb_47.png)
+![MVC home page with the Glimpse eye icon in the bottom right corner](/images/blog/image_thumb_47.png)
 
 7) Voilà
 
-![](/images/blog/image_thumb_48.png)
+![Glimpse panel open below the MVC home page, with the Trace tab showing the home controller message](/images/blog/image_thumb_48.png)

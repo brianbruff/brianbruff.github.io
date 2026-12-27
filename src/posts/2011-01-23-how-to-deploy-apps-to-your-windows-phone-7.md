@@ -9,8 +9,8 @@ tags: ["windows phone", "deployment"]
 
 2) Select the registration in the start menu
 
-![](/images/blog/image_thumb_3.png)
+![Windows Start menu with Windows Phone Developer Registration highlighted](/images/blog/image_thumb_3.png)
 
 3) Enter your live id (ensure you’re registered at the developer portal to create wp7/xbox apps <http://create.msdn.com/en-US/>) (remember to have your phone connected).
 
-![](/images/blog/image_thumb_4.png)
+![Developer Phone Registration dialog asking for a Windows Live ID and password](/images/blog/image_thumb_4.png)

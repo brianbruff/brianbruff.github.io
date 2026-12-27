@@ -16,4 +16,4 @@ This is problematic for us as programmers because our standard single-threaded c
   
 Spend some time investigating the new Tasks in .NET 4.0.
 
-![](/images/blog/2010/10/Parallel.png)
+![Visual Studio debugging a Parallel.For loop, with the Parallel Stacks window showing its threads](/images/blog/2010/10/Parallel.png)

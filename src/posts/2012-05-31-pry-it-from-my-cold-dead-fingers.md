@@ -8,7 +8,7 @@ tags: ["windows 8", "blogging"]
 _I usually try to avoid getting into the OS / Browser etc drama, yawn..._  
 But I found [this blog post](http://blog.pluralsight.com/2012/05/31/if-windows-8-is-too-radical-for-your-desktop-which-os-would-you-switch-to/) on Pluralsight tonight, and I can’t help but laugh, I’m with the 72% it turns out, I am asking myself did I pick that option because it was just funny however.
 
-![](/images/blog/image_thumb_190.png)
+![Poll results with 72% voting that they would give up the Windows 7 Start menu only from their cold dead fingers](/images/blog/image_thumb_190.png)
 
 ## A little drama
 

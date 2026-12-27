@@ -21,68 +21,68 @@ So what is JAX-WS? The Java API for XML Web Services (JAX-WS) is a Java programm
 
 Start the standalone shell script and check you can see <http://localhost:8080> page below in your browser
 
-![](/images/blog/clip_image001_1.png)
+![JBoss Application Server 7 welcome page](/images/blog/clip_image001_1.png)
 
 **Choose JavaEE perspective in Eclipse**
 
-![](/images/blog/clip_image002.png)
+![Eclipse perspective list with Java EE (default) selected](/images/blog/clip_image002.png)
 
 **Create a new project in Eclipse (dynamic web)**
 
-![](/images/blog/clip_image003.png)
+![Eclipse New Project wizard with Dynamic Web Project selected](/images/blog/clip_image003.png)
 
 **Add the following webservice class**
 
 Complete with annotations
 
-![](/images/blog/clip_image004.png)
+![TestWs Java class in Eclipse with WebService, SOAPBinding and WebMethod annotations](/images/blog/clip_image004.png)
 
 **Modify web.xml**
 
 Add the highlighted section
 
-![](/images/blog/clip_image005.png)
+![web.xml in Eclipse with the servlet and servlet-mapping section highlighted](/images/blog/clip_image005.png)
 
 **Configure the Local JBoss server in Eclipse**
 
 Right click on the server you added and choose Add/Remove
 
-![](/images/blog/clip_image006.png)
+![Eclipse Servers tab listing a stopped JBoss 7.1 server](/images/blog/clip_image006.png)
 
 **Add your deployment**
 
-![](/images/blog/clip_image007.png)
+![JBoss server context menu with Add and Remove highlighted](/images/blog/clip_image007.png)
 
 Add your current deployment   
-![](/images/blog/clip_image008.png)
+![Add and Remove dialog with DynamicTest moved to the configured list](/images/blog/clip_image008.png)
 
 **Start Application Server**
 
 Click on the Play button in the server tab toolbar, you should be automatically switched to the Console pane in Eclipse. Take note that your DynamicTest war file is deployed.
 
-![](/images/blog/clip_image009.png)
+![Eclipse console showing JBoss starting and DynamicTest.war being deployed](/images/blog/clip_image009.png)
 
 **Review the JBoss Admin Console**
 
 Specifically the Webservice Endpoints, you should see your webservice deployed here.
 
-![](/images/blog/clip_image010.png)
+![JBoss admin console listing the TestWs web service endpoint](/images/blog/clip_image010.png)
 
 You can also browse to the wsdl
 
-![](/images/blog/clip_image011.png)
+![WSDL for the TestWs service shown in a browser](/images/blog/clip_image011.png)
 
 **Create your client**
 
 I used C# with the Mono Develop IDE to create a simple Console Application
 
-![](/images/blog/clip_image012.png)
+![MonoDevelop client code calling the service, with the Add Web Reference dialog open](/images/blog/clip_image012.png)
 
 Just add a Webservice the way you would in Visual Studio (I went for .NET 2.0 WS because the WCF version didn’t create an app.config for me (Visual Studio you spoil me)).
 
 **Run**
 
-![](/images/blog/clip_image013.png)
+![Console output reading Hello World! and HelloBrian](/images/blog/clip_image013.png)
 
 And that’s it, your first JAX-WS! (and not a Windows machine in sight... I feel dirty but I like it :-) )
 
@@ -92,8 +92,8 @@ Ok after reading a lot of blogs and a few weeks later I've found a nicer way of 
 
 Instead of editing the XML you can choose to add a new webservice and select your webservice class (note screens below are not for the same project but are functionally the same).
 
-![](/images/blog/2013/3/Screen_Shot_2013-03-22_at_22.08.37.png)
+![Eclipse New wizard with Web Service selected](/images/blog/2013/3/Screen_Shot_2013-03-22_at_22.08.37.png)
 
-![](/images/blog/2013/3/Screen_Shot_2013-03-22_at_22.09.12.png)
+![Eclipse Web Service wizard with net.bk.PersonInfo as the service implementation](/images/blog/2013/3/Screen_Shot_2013-03-22_at_22.09.12.png)
 
-![](/images/blog/2013/3/Screen_Shot_2013-03-22_at_22.15.45.png)
+![PersonInfo class with the WebService annotation, and the generated service in the Project Explorer](/images/blog/2013/3/Screen_Shot_2013-03-22_at_22.15.45.png)

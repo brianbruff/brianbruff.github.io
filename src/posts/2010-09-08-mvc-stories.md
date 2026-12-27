@@ -21,4 +21,4 @@ By default the first matching case insensitive value will be applied to both var
 
 Usually this will be avoided by good naming conventions but be careful nonetheless :-)
 
-![](/images/blog/2010/9/mvc1.png)
+![MVC controller code in Visual Studio beside a browser showing the text it returns](/images/blog/2010/9/mvc1.png)

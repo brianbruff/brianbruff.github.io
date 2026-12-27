@@ -22,11 +22,11 @@ So let’s get started. We want to follow what’s advised in this article: <htt
 
 Fire up Visual Studio and create a new MVC4 project
 
-![](/images/blog/1.png)
+![Visual Studio 11 New Project dialog with an ASP.NET MVC 4 project selected](/images/blog/1.png)
 
 ## Add the RavenDB package
 
-![](/images/blog/2.png)
+![NuGet package manager with the RavenDB package selected](/images/blog/2.png)
 
 ## Global.asax.cs
 
@@ -114,8 +114,8 @@ I’ll post my final solution possibly using Ninject DI after I’ve used RavenD
 
 ## Raven Studio
 
-![](/images/blog/3.png)
+![RavenDB Studio listing recent documents](/images/blog/3.png)
 
 ## Check results in browser
 
-![](/images/blog/4.png)
+![Browser showing XML with the names returned by api/users](/images/blog/4.png)

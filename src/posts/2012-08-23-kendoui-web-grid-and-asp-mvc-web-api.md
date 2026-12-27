@@ -29,17 +29,17 @@ If you use Kendo UI you know that the datasource has v.good support of OData, bu
 
 Let’s first have a look at my MVC Action.
 
-![](/images/blog/image_thumb_211.png)
+![Web API HttpPost action taking an id and a SearchOptionsFilters object](/images/blog/image_thumb_211.png)
 
 Don’t get hooked up on the implementation or where I’ve put it for now, the important part is to notice the HttpPostAttribute aspect. The endpoint url would be something like localhost/MyApp/api/Data/MyId where MyId would be the first parameter, the second parameter SearchOptionsFilters on the other hand are posted; here’s how:
 
-![](/images/blog/image_thumb_212.png)
+![getData function setting the Kendo read type to POST and passing the filters to read](/images/blog/image_thumb_212.png)
 
 Here we see we’re passing the sf object (that the model binder parses into its .NET counterpart) to the read function of the dataset, AND we are explicitly setting the transport.options.read.type to “POST”.
 
 Now I found a good few posts demonstrating how to do this but they mostly showed JavaScript object literals with the “POST” set on the transport which wouldn’t work for me, i.e. 
 
-![](/images/blog/image_thumb_213.png)
+![Kendo DataSource object literal with POST set on the transport](/images/blog/image_thumb_213.png)
 
 #### Getting the grid to refresh once the data becomes available
 

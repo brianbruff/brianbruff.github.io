@@ -15,4 +15,4 @@ Here's my first attempt this evening that took all of 10 minutes.
 
 Make sure to download the training kit even if you are an experienced developer, it's got some gems in it.
 
-![](/images/blog/2010/12/wfrehost.jpg)
+![Workflow designer hosted in a custom WPF app, with an activity toolbox on the left and a flowchart in the centre](/images/blog/2010/12/wfrehost.jpg)

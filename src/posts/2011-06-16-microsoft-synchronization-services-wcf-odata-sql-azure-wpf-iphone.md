@@ -31,22 +31,22 @@ We have 3 clients, (well 4 actually but our Silverlight version has lagged behin
   1. Create your database schema in SSMS (SQL Server Management Studio)
   2. Now that your database has been created you’ll need to provision it, think of this much in the same way that you would provision an existing SQL Server database for asp membership tables and stored procedures. The synchronization framework will provide you with a tool called **SyncSvcUtilHelper.exe**. This basically is a GUI for the command line version.
 
-![](/images/blog/image_thumb_59.png)   
+![Sync Service Utility menu: generate a sync configuration, provision a database, and generate code](/images/blog/image_thumb_59.png)   
 
 Before provisioning you’ll need to create a Sync configuration, so choose option one, select a filename in step 1 and select your database in step 2.
 
-![](/images/blog/image_thumb_60.png)
+![Sync Configuration Wizard step 2 with the DemoConfig database added](/images/blog/image_thumb_60.png)
 
-![](/images/blog/image_thumb_61.png)
+![Sync Configuration Wizard step 3 with a sync scope named TestScope](/images/blog/image_thumb_61.png)
 
 Select the list of tables that you are interested in syncing.
 
-![](/images/blog/image_thumb_62.png)
+![Choosing the LIB_CALENDAR_TYPE table and its columns to sync](/images/blog/image_thumb_62.png)
 
 That’s pretty much it. Now you’ll need to choose option 2 to provision the database.   
 Select the configuration file you created as part of step 1 and choose the provisioning option.
 
-![](/images/blog/image_thumb_63.png)
+![Sync Configuration Wizard settings with Provision mode selected for TestScope](/images/blog/image_thumb_63.png)
 
 That’s all that’s involved, your Database is now ready to be synchronized, of course there are some considerations, unique id’s etc, but you’ll find all this in the documentation.
 

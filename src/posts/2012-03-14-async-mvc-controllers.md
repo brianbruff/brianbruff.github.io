@@ -15,11 +15,11 @@ So let’s take a look at the app we’re trying to build.
 
 Client is a simple web form (yes it’s webforms but I’m trying to catch the non MVC microsofties too), the instruments are entered in the text box, fetch button is clicked and the result is output.
 
-![](/images/blog/image_thumb1_thumb.png)
+![Async web page with two instrument boxes, a Fetch Last Close Price button and the returned prices](/images/blog/image_thumb1_thumb.png)
 
 Now the workflow, for the purpose of this test I won’t be connecting to any database webservice etc, I’ve just added a delay of 10 seconds and assign LastClose to RIC & " " & New Random().NextDouble()
 
-![](/images/blog/image_thumb4_thumb.png)
+![GetPrices workflow with a Delay activity followed by an Assign to LastClose](/images/blog/image_thumb4_thumb.png)
 
 Here’s the code behind for the **non-async** button event handler
 
@@ -85,7 +85,7 @@ The response to this question has been discussed many times in both books and ma
 
 Often to solve the problem of horizontal scalability more servers are added to the webfarm, however this only provided temporary relief to what in fact is an underlying design problem, it’s not a case of adding more processors (threads) but a case of using the threads more efficiently, as you can see from the diagram below, if you are CPU bound, there is little more you can do but add some more servers.
 
-![](/images/blog/image_thumb2_thumb.png)
+![Flowchart for choosing async or parallelism based on I/O-bound work, CPU-bound work and the request rate](/images/blog/image_thumb2_thumb.png)
 
 So what is this telling us? Basically, if your app is I/O bound then you should use parallelism, if requests are computationally cheap to process, then parallelism is probably an unnecessary overhead. 
 

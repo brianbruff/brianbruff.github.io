@@ -19,9 +19,9 @@ The ASP.NET solution is to use async pages, <%@ Page Async=”true” …> / Pag
 
 So what about MVC?
 
-# MVC – Async Actions
+## MVC – Async Actions
 
-![](/images/blog/clip_image001_thumb.png)
+![Diagram of an MVC async action: the action method starts on thread A, and its completion and the result run on thread B](/images/blog/clip_image001_thumb.png)
 
   1. The Web server gets a thread from the thread pool (the worker thread) and schedules it to handle an incoming request. This worker thread initiates an asynchronous operation. 
 

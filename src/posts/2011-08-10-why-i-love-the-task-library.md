@@ -7,7 +7,7 @@ tags: ["async", "concurrency", "wpf"]
 
 Ok, forget about mvvm, that’s not the point of this quick post…
 
-![](/images/blog/image_thumb_78.png)
+![WPF click handler that builds a list on a background task and binds it in ContinueWith on the UI thread](/images/blog/image_thumb_78.png)
 
 Have a look at that, ain’t it a thing of beauty!?
 

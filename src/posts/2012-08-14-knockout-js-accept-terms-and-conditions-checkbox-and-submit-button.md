@@ -9,13 +9,13 @@ Here’s a nice way of enabling a button on a form IFF the Accept T&C checkbox h
 
 ## Knockout script
 
-![](/images/blog/image_thumb_209.png)
+![Knockout view model with an acceptTerms observable that starts as false](/images/blog/image_thumb_209.png)
 
 So we have a simple acceptTerms variable that is observable.
 
 ## Markup
 
-![](/images/blog/image_thumb_210.png)
+![Checkbox bound to acceptTerms and a submit button enabled by the same value](/images/blog/image_thumb_210.png)
 
 In the markup above you can see that the input of id “agree” has bound its checked state to the observable, we also see that the submit button has bound its enable state.
 

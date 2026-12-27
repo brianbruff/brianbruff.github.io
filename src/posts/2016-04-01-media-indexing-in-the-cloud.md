@@ -21,7 +21,7 @@ The code uploads a file then starts an indexing job, then downloads the results:
 **Note:** The source code seen above has a typo, I’ve submitted a pull request so hopefully this will be fixed, but easy to spot.   
 Also the download part failed with an exception for me so I just pulled it down with a little bit of code on a second pass.
 
-![](/images/blog/image_thumb_414.png)  
+![C# code that downloads the indexing output files from Azure Media Services](/images/blog/image_thumb_414.png)  
 
 The above code is possibly all you need if you wish to upload content and start the indexing job manually with the old portal.
 
@@ -29,15 +29,15 @@ The above code is possibly all you need if you wish to upload content and start 
 
 On your media account upload some content.
 
-![](/images/blog/image_thumb_415.png)  
+![Upload button in the Azure Media Services toolbar](/images/blog/image_thumb_415.png)  
 
-![](/images/blog/image_thumb_416.png)  
+![Upload content dialog with file and content name fields](/images/blog/image_thumb_416.png)  
   
 Once the content is uploaded, start the indexer process, set a good title as Azure will reach out to the interweb and use it to seed the language extraction.
 
-![](/images/blog/image_thumb_417.png)  
+![Process button in the Azure Media Services toolbar](/images/blog/image_thumb_417.png)  
 
-![](/images/blog/image_thumb_418.png)  
+![Process dialog with Azure Media Indexer selected and the title "dot net rocks"](/images/blog/image_thumb_418.png)  
   
 There is no way to download the output from the portal so use the code I shared above to download the content.
 
@@ -54,7 +54,7 @@ With a bit of editing this can be thrown into Azure Search / SQL Server etc for 
 
 See for yourself:
 
-![](/images/blog/image_thumb_419.png)  
+![Generated caption file with a start time, an end time and the recognised speech on each line](/images/blog/image_thumb_419.png)  
 
 For sure it needs some editing, e.g.   
 I release the eleventh music decode by   

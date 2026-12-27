@@ -5,9 +5,9 @@ category: ".NET & C#"
 tags: ["linq", "xml"]
 ---
 
-## A quick example of inline XML and LINQ
+### A quick example of inline XML and LINQ
 
-# Code
+## Code
 
 ```csharp
 void LinqToXmlSample()
@@ -44,7 +44,7 @@ void LinqToXmlSample()
   Console.WriteLine("{0} : Finish", new StackTrace(0, true).GetFrame(0).GetMethod().Name);
 }
 ```
-# Output
+## Output
 
 LinqToXmlSample : Start  
 Source element: FirstName : value = Brian  

@@ -7,7 +7,7 @@ tags: ["silverlight", "blogengine"]
 
 I've had a few people asking me how did I host Silverlight 3 in blog engine.
 
-# Silverlight Usercontrol
+## Silverlight Usercontrol
 
 It was pretty simple really (when you know how).
 

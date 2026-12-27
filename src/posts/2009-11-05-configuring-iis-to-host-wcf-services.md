@@ -12,10 +12,10 @@ Like tonight while trying to host a WCF service on my Windows 7 machine I came a
 
 ##### **The page you are requesting cannot be served because of the extension configuration. If the page is a script, add a handler. If the file should be downloaded, add a MIME map.**
 
-# The solution.
+## The solution.
 
 Control Panel/Programs and Features/Add or Remove components/Microsoft .NET Framework 3.5.1 section.
 
 I checked the two Windows Communication Foundation checkboxes shown below (the second box enables Windows Activation Service - WAS so that IIS can host WCF services that can be called using non-HTTP bindings such as TCP) (nice!).
 
-![](/images/blog/2009/11/iisWcf.png)
+![Windows Features dialog with the WCF HTTP and Non-HTTP Activation options ticked under .NET Framework 3.5.1](/images/blog/2009/11/iisWcf.png)

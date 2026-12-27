@@ -15,9 +15,9 @@ My previous post covers C++ and C#, this one covers JavaScript.
 
 ## JavaScript / HTML
 
-![](/images/blog/image_thumb_159.png)
+![HTML page with a button and a content div for the chosen file](/images/blog/image_thumb_159.png)
 
-![](/images/blog/image_thumb_160.png)
+![JavaScript that opens a file picker, reads the chosen file with a DataReader and shows its contents](/images/blog/image_thumb_160.png)
 
 I have to admit, this really took me by surprise! It was pretty painless. I had it written off before I even tried it, but this task proved somewhat simplistic. I’d one little obstacle trying to use a CDN, but other than that it was trivial.
 
@@ -35,6 +35,6 @@ I think each option would have to be considered on an application per applicatio
 
 btw: on a non related note: my wife has just switched on the bedroom networked TV and Windows 8 on the laptop here in the sitting room started installing stuff
 
-![](/images/blog/image_thumb_161.png)
+![Windows 8 Device Setup installing a Sony Bravia television](/images/blog/image_thumb_161.png)
 
 I’m sure it’s got to be cool, if only I knew what for.

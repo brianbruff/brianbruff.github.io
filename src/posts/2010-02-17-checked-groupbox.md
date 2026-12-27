@@ -7,7 +7,7 @@ tags: ["wpf", "data binding"]
 
 Here's a bit of code that I'm using in an application to give this result (Checked GroupBox).
 
-![](/images/blog/2010/2/Wizard1.jpg)
+![Timer details form with a checkbox in the Validity group box header that enables the date fields](/images/blog/2010/2/Wizard1.jpg)
 
 ```xml
 <GroupBox Grid.Row="3" Grid.Column="1" BorderBrush="Black" Margin="0,0,116,0">

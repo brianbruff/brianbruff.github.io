@@ -199,8 +199,9 @@ const ResumePage = () => {
   )
 }
 
-export const Head = () => (
+export const Head = ({ location }) => (
   <Seo
+    pathname={location.pathname}
     title="Résumé"
     description="Brian Keating — AI Systems Architect. Cloud, distributed systems, and multi-agent AI delivery."
   />

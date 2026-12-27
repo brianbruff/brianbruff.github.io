@@ -9,7 +9,7 @@ In this screencast I show you how to prevent a click event on a table cell conte
 
 ## Screenshots
 
-![](/images/image_thumb_359.png)  
+![removeClient function calling event.stopPropagation after removing the client](/images/image_thumb_359.png)  
 
-![](/images/image_thumb_360.png)  
+![Table row template with a row click handler and separate edit and remove icons that pass $event](/images/image_thumb_360.png)  
 

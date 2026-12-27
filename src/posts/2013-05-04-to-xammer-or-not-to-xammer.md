@@ -24,19 +24,19 @@ My next option was to write the native clients, when I arrived back home I quick
 
 ### XCode Version
 
-![](/images/blog/image_thumb_261.png)
+![Objective-C viewDidLoad creating an NSURLConnection request with the view controller as delegate](/images/blog/image_thumb_261.png)
 
 Make the initial request and delegate to the view class.
 
-![](/images/blog/image_thumb_262.png)
+![Objective-C authentication challenge handler supplying a user name and password](/images/blog/image_thumb_262.png)
 
 Here I set the username and password for the request when/if challenged.
 
-![](/images/blog/Screen_Shot_2013-05-04_at_22.15.41_thumb.png)
+![Objective-C methods that check for status 200 and append the received data to urlData](/images/blog/Screen_Shot_2013-05-04_at_22.15.41_thumb.png)
 
 Here I allocate a place to store the response if it was a success and save the data into urlData.
 
-![](/images/blog/image_thumb_263.png)
+![Objective-C connectionDidFinishLoading method parsing the JSON and logging each key and value](/images/blog/image_thumb_263.png)
 
 Here I list all the key value pairs in the JSON returned (something I don’t actually show in the C# version).
 
@@ -46,7 +46,7 @@ The attraction of XCode/Objective-C to me is that it’s a different toy to play
 
 C# is just a fantastic language it’s RAD and Xamarin have done a fantastic job of bringing it to the iOS and Android Platforms. This screen shot shows the same request to the server as done in XCode, the difference is that this took me about 1 minute where the Objective-C version took me about 25 (although I did reuse the storyboard).
 
-![](/images/blog/image_thumb_264.png)
+![The C# version of the request being debugged in Xamarin Studio](/images/blog/image_thumb_264.png)
 
 ## You said Decision?
 

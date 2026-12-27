@@ -31,6 +31,8 @@ exports.onRenderBody = ({
   setHtmlAttributes({ lang: `en-IE`, "data-motion": `reduced` })
 
   setHeadComponents([
+    // Bing reads the language from here rather than from the lang attribute.
+    <meta key="language" httpEquiv="content-language" content="en-IE" />,
     <link key="gf-pre" rel="preconnect" href="https://fonts.googleapis.com" />,
     <link
       key="gf-static"

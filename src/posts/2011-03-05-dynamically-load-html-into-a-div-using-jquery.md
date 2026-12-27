@@ -31,7 +31,7 @@ Here’s how:
 
   * Create your webpages   
   
-![](/images/blog/image_thumb_33.png)
+![Visual Studio project with a page per CV tab and the tabs markup open in split view](/images/blog/image_thumb_33.png)
 
   * Load your content into the tab divs (I’ve just done this after the DOM is loaded with jQuery, I may lazy load other pages…)
 
@@ -46,8 +46,8 @@ Here’s how:
 </script>
 ```
 
-![](/images/blog/image_thumb_34.png)
+![ResumeTabs folder beside the Personal.htm source, which contains "yahoo this is a test"](/images/blog/image_thumb_34.png)
 
-![](/images/blog/image_thumb_35.png)
+![CV web page with Personal, Commercial, Academic and Technology tabs, showing the loaded Personal content](/images/blog/image_thumb_35.png)
 
 That’s it, pretty impressive ey… (that or I’m just easily impressed).

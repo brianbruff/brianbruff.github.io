@@ -15,4 +15,4 @@ So let’s take a common operation of reading from a stream, in .NET 4.5 we alre
 
 The task parallel library helps bridge the gap with Task.Factory.FromAsync, here I place it in an extension method for ease of use.
 
-![](/images/blog/image_thumb_146.png)
+![ReadAsync extension method wrapping BeginRead and EndRead with Task.Factory.FromAsync](/images/blog/image_thumb_146.png)
