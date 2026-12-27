@@ -56,6 +56,7 @@ function Seo({
   absolute = false,
   image,
   pathname,
+  structuredData,
   children,
 }) {
   const { site } = useStaticQuery(
@@ -94,6 +95,15 @@ function Seo({
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={metaDescription} />
       <meta name="twitter:image" content={card} />
+      {structuredData && (
+        <script
+          type="application/ld+json"
+          // A "<" in a title must not be able to close the script element.
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(structuredData).replace(/</g, "\\u003c"),
+          }}
+        />
+      )}
       {children}
     </>
   )

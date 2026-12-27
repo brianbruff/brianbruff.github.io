@@ -3,6 +3,7 @@ import { Link, graphql } from "gatsby"
 import Layout from "../components/layout"
 import Seo, { summarise } from "../components/seo"
 import { slugifyCategory } from "../utils/taxonomy"
+import { postData } from "../site/structured-data"
 import "../styles/blog-post.css"
 
 const BlogPostTemplate = ({ data }) => {
@@ -80,6 +81,7 @@ export const query = graphql`
       frontmatter {
         title
         date(formatString: "DD MMMM YYYY")
+        published: date(formatString: "YYYY-MM-DD")
         description
         category
         tags
@@ -93,16 +95,28 @@ export const query = graphql`
    back to the site card. The blurb is the post's own description when it has
    one, and otherwise the opening prose — see summarise() for why that comes
    from the HTML excerpt rather than the plain one. */
-export const Head = ({ data, location }) => (
-  <Seo
-    pathname={location.pathname}
-    title={data.markdownRemark.frontmatter.title}
-    description={
-      data.markdownRemark.frontmatter.description ||
-      summarise(data.markdownRemark.excerpt)
-    }
-    image={data.markdownRemark.frontmatter.image}
-  />
-)
+export const Head = ({ data, location }) => {
+  const { excerpt, frontmatter } = data.markdownRemark
+  const { title, published, category, tags, image } = frontmatter
+  const description = frontmatter.description || summarise(excerpt)
+
+  return (
+    <Seo
+      pathname={location.pathname}
+      title={title}
+      description={description}
+      image={image}
+      structuredData={postData({
+        title,
+        description,
+        published,
+        category,
+        tags,
+        image,
+        pathname: location.pathname,
+      })}
+    />
+  )
+}
 
 export default BlogPostTemplate

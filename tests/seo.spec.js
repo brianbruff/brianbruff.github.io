@@ -35,3 +35,42 @@ test("the 404 page claims no canonical address", async ({ page }) => {
   await expect(page).toHaveTitle(/Page not found/)
   await expect(page.locator('link[rel="canonical"]')).toHaveCount(0)
 })
+
+const structuredData = async page =>
+  JSON.parse(
+    await page.locator('script[type="application/ld+json"]').textContent()
+  )
+
+test("the homepage says who the site belongs to", async ({ page }) => {
+  await page.goto("/")
+  const { "@graph": graph } = await structuredData(page)
+  expect(graph.map(node => node["@type"])).toEqual(["Person", "WebSite"])
+})
+
+test("a post's structured data matches what the page shows", async ({
+  page,
+}) => {
+  await page.goto("/blog/2009-11-01-windows-workflow-4-0/")
+  const post = await structuredData(page)
+  expect(post["@type"]).toBe("BlogPosting")
+  expect(post.headline).toBe(await page.locator("h1").textContent())
+  expect(post.datePublished).toBe("2009-11-01")
+  expect(post.author.name).toBe("Brian Keating")
+})
+
+/* One post that used to carry extra h1s, and one that is mostly screenshots. */
+for (const slug of [
+  "2011-09-19-silverlight-fluid-motion",
+  "2016-03-20-cloud-costs-shut-those-vm-s-down",
+]) {
+  test(`${slug} has one main heading and no undescribed image`, async ({
+    page,
+  }) => {
+    await page.goto(`/blog/${slug}/`)
+    await expect(page.locator("h1")).toHaveCount(1)
+    expect(await page.locator("article img").count()).toBeGreaterThan(0)
+    await expect(
+      page.locator('article img:not([alt]), article img[alt=""]')
+    ).toHaveCount(0)
+  })
+}
