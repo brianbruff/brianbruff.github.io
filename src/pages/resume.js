@@ -14,9 +14,9 @@ const skills = [
   },
   {
     title: "Programming languages",
-    body: ".NET (C#), Python, TypeScript, Java, VC++ (MFC, ATL, WTL COM+), Objective-C",
+    body: ".NET (C#), Python, TypeScript, Java",
   },
-  { title: "Web development", body: "Angular, NGRX, RxJS, NestJS, Ionic2" },
+  { title: "Web development", body: "Angular, NGRX, RxJS, NestJS" },
   {
     title: "Backend development",
     body: "ASP.net, FastAPI, Spring Boot, Drools, Camel, Node",
@@ -40,6 +40,26 @@ const skills = [
   {
     title: "Business domains",
     body: "Workforce management, real-time data platforms, trading & risk, power & renewables",
+  },
+]
+
+const rusty = [
+  { title: "Native Windows", body: "VC++, MFC, ATL, WTL, COM+" },
+  {
+    title: "Rich desktop & XAML",
+    body: "WPF, Silverlight, Expression Blend, MVVM",
+  },
+  {
+    title: "Microsoft services stack",
+    body: "WCF, RIA Services, Windows Workflow",
+  },
+  {
+    title: "Early web",
+    body: "ASP.NET MVC, jQuery, Knockout, Kendo UI, AngularJS",
+  },
+  {
+    title: "Mobile",
+    body: "Objective-C / iOS, Xamarin, Windows Phone 7, Ionic 2",
   },
 ]
 
@@ -145,6 +165,21 @@ const ResumePage = () => {
                   <span className="skills__index">
                     {String(i + 1).padStart(2, "0")}
                   </span>
+                  <h3 className="skills__title">{skill.title}</h3>
+                  <p className="skills__body">{skill.body}</p>
+                </article>
+              ))}
+            </div>
+          </Section>
+
+          <Section title="Proud but rusty" count={`${rusty.length} areas`}>
+            <p className="resume__note">
+              Things I was once seriously good at. I’d need a weekend and a
+              strong coffee to get back up to speed.
+            </p>
+            <div className="skills skills--rusty">
+              {rusty.map(skill => (
+                <article className="panel skills__item" key={skill.title}>
                   <h3 className="skills__title">{skill.title}</h3>
                   <p className="skills__body">{skill.body}</p>
                 </article>

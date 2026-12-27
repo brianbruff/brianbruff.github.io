@@ -99,6 +99,18 @@
   color: var(--ivory-64);
 }
 
+/* Past skills: the same plates with the lights down. Only the title dims; the
+   body is already at the quietest ivory that stays comfortable to read. */
+.skills--rusty { display: flex; flex-wrap: wrap; }
+/* Flex, so a short last row stretches instead of leaving a bare block. */
+.skills--rusty .skills__item { flex: 1 1 17rem; }
+.skills--rusty .skills__title { color: var(--ivory-64); }
+.resume__note {
+  margin: 0 0 clamp(1.25rem, 2.4vw, 1.75rem);
+  font-style: italic;
+  color: var(--ivory-64);
+}
+
 /* --- Mark lists ----------------------------------------------------------
    A copper tick that extends on hover — the same gesture as the homepage
    timeline, so the two pages share a vocabulary. */
