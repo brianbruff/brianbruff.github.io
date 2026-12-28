@@ -83,6 +83,28 @@ test.describe("Résumé portrait greeting", () => {
       await page.goto("/resume/")
     })
 
+    test("the sunset holds still", async ({ page }) => {
+      const embers = page.locator(".resume__scene canvas")
+      const picture = () => embers.evaluate(c => c.toDataURL())
+      const blank = await embers.evaluate(c => {
+        const empty = document.createElement("canvas")
+        empty.width = c.width
+        empty.height = c.height
+        return empty.toDataURL()
+      })
+      await expect.poll(picture).not.toBe(blank)
+
+      const before = await picture()
+      await page.waitForTimeout(400)
+      expect(await picture()).toBe(before)
+      for (const part of ["sun", "mist", "dawn"]) {
+        await expect(page.locator(`.resume__${part}`)).toHaveCSS(
+          "animation-name",
+          "none"
+        )
+      }
+    })
+
     test("shows the portrait and never mounts the clip", async ({ page }) => {
       await expect(page.locator("html")).toHaveAttribute(
         "data-motion",

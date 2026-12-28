@@ -1,9 +1,9 @@
 /* ==========================================================================
-   Résumé — a specification sheet, not a brochure.
+   Résumé — sunset over a specification sheet.
 
-   The old page leaned on emoji icons; those read as decoration and fight the
-   tungsten palette. Numbered plates and copper marks carry the same structure
-   and belong to the same room as the rest of the site.
+   Cream and umber bands take turns down the page. The light comes from the
+   scene at the top, is picked up once by the AI card, and rises again behind
+   the closing line.
    ========================================================================== */
 
 /* The scene is one picture: the summit at sunset, with a framed portrait
@@ -17,8 +17,43 @@
   right: 0;
   bottom: 0;
   aspect-ratio: 1002 / 482;
+  overflow: hidden;
+  /* Starts from nothing. A hard edge that lands on a fraction of a pixel
+     shows a sliver of light past the shade. */
+  mask-image: linear-gradient(90deg, transparent, #000 3rem);
 }
 .resume__summit { width: 100%; height: 100%; object-fit: cover; }
+/* Centred on the sun in the picture. */
+.resume__sun {
+  position: absolute;
+  left: 86.4%;
+  top: 42%;
+  width: 34%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  opacity: 0.6;
+  mix-blend-mode: screen;
+  background: radial-gradient(circle,
+    rgb(255 226 150 / 0.95) 0%, rgb(255 160 50 / 0.5) 16%,
+    rgb(255 120 20 / 0.18) 42%, transparent 68%);
+}
+.resume__mist {
+  position: absolute;
+  inset: auto -10% 0;
+  height: 52%;
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(38% 26% at 24% 74%, rgb(255 190 120 / 0.34), transparent),
+    radial-gradient(26% 18% at 52% 52%, rgb(255 170 90 / 0.28), transparent),
+    radial-gradient(30% 22% at 88% 58%, rgb(255 205 140 / 0.36), transparent);
+}
+.resume__embers {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
 .resume__scene::after {
   content: "";
   position: absolute;
@@ -35,12 +70,12 @@
   height: 84.6%;
   border: 5px solid #fbf6ee;
 }
-.resume__identity { max-width: 35rem; }
-.resume__identity .masthead__title { white-space: nowrap; }
+.resume__identity { max-width: 30rem; }
+.resume__identity .masthead__title { font-size: 5.7rem; white-space: nowrap; }
 .resume__masthead {
   display: grid;
   align-content: center;
-  min-height: min(33vw, 50rem);
+  min-height: calc(max(38rem, min(33vw, 50rem)) + var(--header-h));
 }
 
 /* Still underneath, clip over it. Both fill the plate, so whichever one the
@@ -62,132 +97,238 @@
 .resume__role {
   margin: 0.6rem 0 0;
   font-family: var(--font-mono);
-  font-size: clamp(0.85rem, 1.4vw, 1.25rem);
+  font-size: clamp(0.85rem, 1.4vw, 1.1rem);
   font-weight: 500;
-  letter-spacing: 0.26em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   color: var(--type);
 }
 
+/* --- Bands --------------------------------------------------------------- */
+.resume__masthead ~ .band { padding-block: clamp(3.5rem, 7vw, 6rem); }
+.resume__masthead ~ .ground--umber { background: var(--ground); }
+.ground--umber.resume__night { --ground: #0f0805; --hairline: #5a3520; }
+
 .resume__masthead ~ .band .section-head {
-  padding-bottom: 0.75rem;
-  border-bottom-color: var(--flame);
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-bottom: 1.75rem;
+  padding-bottom: 0;
+  border-bottom: 0;
 }
-.resume__masthead ~ .band .section-head__title { font-size: clamp(2rem, 3vw, 2.6rem); }
+.resume__masthead ~ .band .section-head__title {
+  font-size: clamp(2.6rem, 5.4vw, 4.4rem);
+  font-weight: 800;
+}
 .resume__masthead ~ .band .section-head__count {
-  line-height: 1;
-  font-size: 1.05rem;
+  font-size: 1rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0;
+}
+
+/* Small mono numerals, shared by the skill cards and the achievements. */
+.resume__index {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent);
 }
 
 /* --- Skills -------------------------------------------------------------- */
 .skills {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
+  gap: 1rem;
 }
 .skills__item {
-  padding: 1.35rem 1.5rem;
+  position: relative;
+  padding: 1.5rem 1.6rem 2.1rem;
   background: var(--surface);
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--hairline-soft);
+  transition: transform 350ms var(--ease-out), box-shadow 350ms var(--ease-out);
 }
-.skills__index {
-  display: block;
-  margin-bottom: 0.5rem;
-  font-family: var(--font-display);
-  font-size: 1.6rem;
-  font-weight: 700;
-  line-height: 1;
-  color: var(--mark);
+.skills__item:hover {
+  transform: translateY(-5px);
+  box-shadow: inset 0 4px var(--flame), 0 14px 30px rgb(60 30 10 / 0.13);
 }
 .skills__title {
-  font-size: 1.85rem;
-  font-weight: 600;
+  margin: 0.6rem 0 0.5rem;
+  font-size: 2rem;
   line-height: 1;
   text-transform: uppercase;
 }
-.skills__body {
-  margin: 0.5rem 0 0;
-  font-size: 1.1rem;
-  line-height: 1.5;
-  color: var(--type-90);
+.skills__body { color: var(--type-90); line-height: 1.5; }
+
+/* The one card that is lit. */
+.skills__item--lit {
+  background: var(--ground);
+  border-color: var(--ground);
+  overflow: hidden;
+}
+.skills__item--lit > :not(.resume__embers) { position: relative; }
+.skills__item--lit .skills__title {
+  margin-top: 0.1rem;
+  font-size: 4.75rem;
+  font-weight: 800;
+  line-height: 0.9;
+  color: var(--flame);
 }
 /* Nine areas, so three columns or one: anything else leaves a hole. */
 @media (max-width: 860px) {
-  .skills { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
+  .skills { grid-template-columns: minmax(0, 1fr); }
 }
 
-/* Flex, so a short last row stretches instead of leaving a bare block. */
-.skills--rusty { display: flex; flex-wrap: wrap; }
-.skills--rusty .skills__item { flex: 1 1 13rem; }
-.skills--rusty .skills__title { font-size: 1.6rem; }
+/* --- Proud but rusty ----------------------------------------------------- */
 .resume__note {
-  margin: 0 0 1.5rem;
+  margin: -0.9rem 0 2.1rem;
   max-width: none;
-  font-size: 1.25rem;
+  font-size: 1.375rem;
   font-style: italic;
 }
-.resume__owners { display: flex; flex-wrap: wrap; }
-.resume__owned { flex: 1 1 22rem; font-size: 1.2rem; line-height: 1.45; }
+.rusty {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+  gap: 2rem 1.6rem;
+}
+.rusty__item {
+  padding-top: 1.25rem;
+  border-top: 2px solid var(--copper);
+  line-height: 1.5;
+  transition: border-color 500ms;
+}
+.rusty__title {
+  margin-bottom: 0.6rem;
+  font-size: 1.75rem;
+  line-height: 1;
+  text-transform: uppercase;
+  color: #dc9a6a;
+  transition: color 500ms;
+}
+/* A little polish brings it back. */
+.rusty__item:hover { border-color: var(--tungsten); }
+.rusty__item:hover .rusty__title { color: var(--tungsten); }
 
+/* --- Strengths and achievements ------------------------------------------ */
 .resume__pair {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 3rem 4.5rem;
+  gap: 4rem 4.75rem;
 }
+.resume__pair .section-head .section-head__title { font-size: clamp(2.6rem, 5vw, 4rem); }
 
-/* --- Mark lists ----------------------------------------------------------
-   A copper tick that extends on hover — the same gesture as the homepage
-   timeline, so the two pages share a vocabulary. */
-.marks {
-  display: grid;
-  gap: 0.15rem;
-}
+.strengths { font-size: clamp(1.3rem, 2vw, 1.56rem); line-height: 1.32; }
+.strengths__item { padding: 1.25rem 0; border-top: 1px solid var(--hairline); }
 
-.marks__item {
+.achievements { font-size: 1.16rem; line-height: 1.42; }
+.achievements__item {
   display: flex;
   align-items: baseline;
-  gap: 1.1rem;
-  padding: 0.85rem 0.25rem;
-  border-bottom: 1px solid var(--hairline-soft);
-  font-size: 1.15rem;
-  line-height: 1.45;
-  color: var(--type-90);
+  gap: 1.25rem;
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--hairline);
 }
-.marks__item::before {
-  content: "";
-  flex: none;
-  width: 1rem;
-  height: 1px;
-  background: var(--mark-dim);
-  transform: translateY(-0.35em);
-  transition: width 320ms var(--ease-out), background 320ms var(--ease-out);
-}
-.marks__item:hover::before { width: 2rem; background: var(--accent); }
 
-/* --- Close --------------------------------------------------------------- */
-.resume__ctaHeading {
-  font-size: clamp(1.9rem, 4.5vw, 3.25rem);
+/* --- Product ownership --------------------------------------------------- */
+.owned__heading {
+  margin-bottom: 1.9rem;
+  font-family: var(--font-mono);
+  font-size: 1.06rem;
+  letter-spacing: 0.06em;
+  color: var(--accent-bright);
+}
+.owned {
+  font-family: var(--font-display);
+  font-size: clamp(1.8rem, 3.7vw, 3rem);
   font-weight: 600;
+  line-height: 1.05;
   text-transform: uppercase;
   color: var(--type);
 }
-
-@media (max-width: 720px) {
-  .marks__item { font-size: 1.05rem; }
+.owned__item {
+  padding-block: 1.25rem;
+  border-top: 1px solid var(--hairline);
+  transition: padding-left 350ms var(--ease-out), color 250ms;
 }
+.owned__item:last-child { border-bottom: 1px solid var(--hairline); }
+.owned__item:hover { padding-left: 1.75rem; color: var(--flame); }
+
+/* --- Close --------------------------------------------------------------- */
+.resume__close {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  border-block: 1px solid var(--hairline);
+}
+.resume__dawn {
+  position: absolute;
+  z-index: -1;
+  top: 0;
+  right: -8%;
+  width: 47.5rem;
+  aspect-ratio: 1;
+  background: radial-gradient(circle,
+    rgb(255 190 90 / 0.75) 0%, rgb(255 140 15 / 0.42) 22%,
+    rgb(178 90 30 / 0.16) 46%, transparent 68%);
+}
+.resume__ctaHeading {
+  margin-bottom: 2.5rem;
+  max-width: 11em;
+  font-size: clamp(3.4rem, 9.4vw, 7.6rem);
+  font-weight: 800;
+  line-height: 0.88;
+  text-transform: uppercase;
+}
+.resume__close .link { color: var(--type); }
+
+/* --- Motion --------------------------------------------------------------
+   Everything rests where the rules above put it until the visitor is known
+   to be happy with movement. */
+@keyframes resume-sun {
+  0%, 100% { opacity: 0.35; transform: translate(-50%, -50%) scale(0.9); }
+  50% { opacity: 0.95; transform: translate(-50%, -50%) scale(1.15); }
+}
+@keyframes resume-mist {
+  from { transform: translateX(-7%); }
+  to { transform: translateX(9%); }
+}
+@keyframes resume-rise {
+  from { opacity: 0; transform: translateY(38px); }
+}
+@keyframes resume-dawn {
+  from { transform: translateY(75%); }
+}
+:root[data-motion="full"] .resume__sun { animation: resume-sun 7s ease-in-out infinite; }
+:root[data-motion="full"] .resume__mist { animation: resume-mist 26s ease-in-out infinite alternate; }
+@supports (animation-timeline: view()) {
+  :root[data-motion="full"] .resume__rise {
+    animation: resume-rise linear;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
+  }
+  :root[data-motion="full"] .resume__dawn {
+    animation: resume-dawn linear;
+    animation-timeline: view();
+    animation-range: entry 0% entry 100%;
+  }
+}
+:root[data-motion="reduced"] .skills__item,
+:root[data-motion="reduced"] .rusty__item,
+:root[data-motion="reduced"] .rusty__title,
+:root[data-motion="reduced"] .owned__item { transition: none; }
+:root[data-motion="reduced"] .skills__item:hover { transform: none; }
 
 /* Too narrow for the whole scene beside the words: pin the portrait just past
    the text instead, and let the summit run off the right edge. */
 @media (max-width: 1290px) {
-  .resume__identity { max-width: 30rem; }
-  .resume__identity .masthead__title { font-size: 5.7rem; }
-  .resume__masthead { min-height: calc(38rem + var(--header-h)); }
   .resume__scene {
     right: auto;
     left: calc(var(--edge) + 32rem);
     transform: translateX(-41%);
+  }
+  /* The words reach the bright part of the sky here, so the shade does too. */
+  .resume__scene::after {
+    background: linear-gradient(90deg,
+      var(--umber) 0%, rgb(20 10 5 / 0.8) 18%, rgb(20 10 5 / 0.62) 38%, rgb(20 10 5 / 0) 52%);
   }
 }
 /* And below that, the scene goes on top at full width. */
@@ -198,6 +339,7 @@
     top: auto;
     left: auto;
     transform: none;
+    mask-image: none;
     width: 100vw;
     margin: 0 calc(-1 * var(--edge)) 2rem;
   }
