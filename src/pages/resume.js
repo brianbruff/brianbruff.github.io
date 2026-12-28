@@ -70,7 +70,7 @@ const strengths = [
   "End-to-end product lifecycle: scoping → architecture → delivery",
   "Technical leadership with Agile/SCRUM, TDD, BDD, SecDevOps",
   "Scalable CI/CD automation and containerised deployment",
-  "AI-first design thinking and innovation leveraging LangGraph & LLMs",
+  "AI-first design thinking and innovation leveraging custom harness frameworks & LLMs",
 ]
 
 const achievements = [
