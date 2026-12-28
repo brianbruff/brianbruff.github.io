@@ -22,7 +22,14 @@
 }
 
 /* --- Media --------------------------------------------------------------- */
-.stage__media { position: absolute; inset: 0; z-index: 0; background: var(--ink); }
+/* Starts under the top bar, which is solid: anything behind it is lost, and
+   the first thing behind it would be the hair. */
+.stage__media {
+  position: absolute;
+  inset: var(--header-h) 0 0;
+  z-index: 0;
+  background: var(--ink);
+}
 
 .stage__video,
 .stage__poster {
@@ -45,9 +52,12 @@
    is no surplus and it changes nothing, which is why narrower screens were
    never wrong and must not move now.
 
+   The query starts a little before 16:9 because the bar takes its height off
+   the frame first, so the frame is always wider in shape than the window.
+
    Plates are left out. They carry their own aspect-ratio, matched to their
    source, so they never see the viewport's shape at all. */
-@media (min-aspect-ratio: 16 / 9) {
+@media (min-aspect-ratio: 8 / 5) {
   /* Measured against the clips: the hair starts 50px down the intro frame and
      48px down the walk frame, of 900. At 21:9 a 12% bias spends 27 of those,
      which leaves the heads clear with room to spare. */

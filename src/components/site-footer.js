@@ -3,8 +3,8 @@ import { Link } from "gatsby"
 import { links } from "../site/links"
 import OutboundLink from "./outbound-link"
 
-const SiteFooter = () => (
-  <footer className="footer">
+const SiteFooter = ({ variant = "site" }) => (
+  <footer className={`footer footer--${variant}`}>
     <div>
       <p className="footer__name">Brian Keating</p>
       <p className="meta footer__role">AI Systems Architect</p>

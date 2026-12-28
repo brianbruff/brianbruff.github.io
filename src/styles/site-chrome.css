@@ -3,7 +3,7 @@
    ========================================================================== */
 
 /* --- Header --------------------------------------------------------------
-   Quiet by default, warm-black and slightly solid once you have scrolled. */
+   One solid bar, the same on every page. */
 .header {
   position: fixed;
   inset: 0 0 auto 0;
@@ -13,16 +13,9 @@
   grid-template-columns: auto 1fr auto;
   align-items: center;
   gap: 1rem;
-  padding: 0 var(--gutter) 0 calc(var(--rail-w) + 0.25rem);
-  background: transparent;
-  border-bottom: 1px solid transparent;
-  transition: background 320ms var(--ease-out), border-color 320ms var(--ease-out),
-              backdrop-filter 320ms var(--ease-out);
-}
-.header.is-scrolled {
-  background: rgb(10 7 5 / 0.82);
-  backdrop-filter: blur(14px) saturate(1.1);
-  border-bottom-color: var(--hairline-soft);
+  padding-inline: var(--edge);
+  background: #1a0d06;
+  border-bottom: 1px solid var(--hairline);
 }
 
 .header__mark {
@@ -32,10 +25,10 @@
   letter-spacing: 0.06em;
   line-height: 1;
   text-decoration: none;
-  color: var(--ivory);
+  color: var(--type);
   transition: color 200ms var(--ease-out);
 }
-.header__mark:hover { color: var(--tungsten); }
+.header__mark:hover { color: var(--accent-bright); }
 
 .header__nav { justify-self: center; }
 .header__list {
@@ -44,21 +37,6 @@
   gap: clamp(1.25rem, 3vw, 2.75rem);
 }
 
-/* The homepage carries its chapters after the three links every page has.
-   A hairline diamond marks where the site ends and the story begins, so the
-   longer row still reads as two groups rather than six equal destinations.
-   Selected off the first chapter that follows a non-chapter, which is the
-   join wherever it falls. */
-li:not(.header__item--chapter) + .header__item--chapter::before {
-  content: "";
-  display: inline-block;
-  width: 3px;
-  height: 3px;
-  margin-right: clamp(1.25rem, 3vw, 2.75rem);
-  background: var(--copper-dim);
-  transform: rotate(45deg);
-  vertical-align: middle;
-}
 .header__link {
   position: relative;
   display: inline-block;
@@ -69,25 +47,23 @@ li:not(.header__item--chapter) + .header__item--chapter::before {
   letter-spacing: 0.2em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--ivory-64);
+  color: var(--type);
   transition: color 200ms var(--ease-out);
 }
 .header__link::after {
   content: "";
   position: absolute;
   left: 0; bottom: 0;
-  width: 100%; height: 1px;
-  background: var(--copper);
+  width: 100%; height: 2px;
+  background: var(--mark);
   transform: scaleX(0);
   transform-origin: left;
   transition: transform 260ms var(--ease-out);
 }
-.header__link:hover { color: var(--ivory); }
+.header__link:hover { color: var(--accent-bright); }
 .header__link:hover::after,
-.header__link.is-current::after,
-.header__link[aria-current="true"]::after { transform: scaleX(1); }
-.header__link.is-current,
-.header__link[aria-current="true"] { color: var(--tungsten); }
+.header__link.is-current::after { transform: scaleX(1); }
+.header__link.is-current { color: var(--accent); }
 
 .header__cta {
   font-family: var(--font-mono);
@@ -96,42 +72,33 @@ li:not(.header__item--chapter) + .header__item--chapter::before {
   letter-spacing: 0.2em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--ivory);
+  color: var(--type);
   padding: 0.7rem 1.1rem;
-  border: 1px solid var(--hairline);
+  border: 1px solid var(--type);
   white-space: nowrap;
   transition: border-color 220ms var(--ease-out), color 220ms var(--ease-out),
               background 220ms var(--ease-out);
 }
 .header__cta:hover {
-  color: var(--tungsten);
-  border-color: var(--copper);
-  background: rgb(178 106 60 / 0.1);
+  color: var(--accent-bright);
+  border-color: var(--mark);
+  background: var(--tint);
 }
 
 @media (max-width: 860px) {
-  .header { grid-template-columns: auto 1fr; padding-left: var(--gutter); }
+  .header { grid-template-columns: auto 1fr; }
 
-  /* On the story the chapters are reached by scrolling and the rail shows
-     position, so the bar keeps the call to action. Every other page needs
-     real navigation more than it needs a second contact button — there is
-     one in the contact band and another in the footer. */
-  .header--story .header__nav { display: none; }
-  .header--story .header__cta {
-    justify-self: end;
-    padding: 0.55rem 0.8rem;
-    font-size: 0.62rem;
-  }
-
-  .header--site .header__nav { justify-self: end; }
-  .header--site .header__cta { display: none; }
-  .header--site .header__list { gap: 1.1rem; }
-  .header--site .header__link { font-size: 0.64rem; letter-spacing: 0.16em; }
+  /* No room for both, and a page needs real navigation more than it needs a
+     second contact button. */
+  .header__nav { justify-self: end; }
+  .header__cta { display: none; }
+  .header__list { gap: 1.1rem; }
+  .header__link { font-size: 0.64rem; letter-spacing: 0.16em; }
 }
 
 @media (max-width: 380px) {
-  .header--site .header__list { gap: 0.8rem; }
-  .header--site .header__link { font-size: 0.6rem; letter-spacing: 0.1em; }
+  .header__list { gap: 0.8rem; }
+  .header__link { font-size: 0.6rem; letter-spacing: 0.1em; }
 }
 
 /* --- Signal rail ---------------------------------------------------------
@@ -167,7 +134,7 @@ li:not(.header__item--chapter) + .header__item--chapter::before {
   top: calc(12vh + (76vh * var(--rail-progress, 0)));
   width: 9px; height: 9px;
   margin: -4px 0 0 -4px;
-  background: var(--amber);
+  background: var(--accent);
   box-shadow: 0 0 0.85rem rgb(227 155 74 / 0.75);
   transform: rotate(45deg);
 }
@@ -185,7 +152,7 @@ li:not(.header__item--chapter) + .header__item--chapter::before {
   place-items: center;
   width: 1.9rem; height: 1.9rem;
   text-decoration: none;
-  color: var(--ivory-44);
+  color: var(--type-44);
   font-family: var(--font-mono);
   font-size: 0.58rem;
   letter-spacing: 0.04em;
@@ -195,8 +162,8 @@ li:not(.header__item--chapter) + .header__item--chapter::before {
   content: "";
   position: absolute;
   width: 5px; height: 5px;
-  border: 1px solid var(--copper-dim);
-  background: var(--ink);
+  border: 1px solid var(--mark-dim);
+  background: var(--ground);
   transform: rotate(45deg);
   transition: background 240ms var(--ease-out), border-color 240ms var(--ease-out),
               transform 320ms var(--ease-out);
@@ -207,16 +174,16 @@ li:not(.header__item--chapter) + .header__item--chapter::before {
   transform: translateX(0.4rem);
   transition: opacity 240ms var(--ease-out), transform 240ms var(--ease-out);
 }
-.rail__tick:hover, .rail__tick:focus-visible { color: var(--tungsten); }
-.rail__tick:hover::before { border-color: var(--amber); }
+.rail__tick:hover, .rail__tick:focus-visible { color: var(--accent-bright); }
+.rail__tick:hover::before { border-color: var(--accent); }
 .rail__tick[aria-current="true"]::before {
-  background: var(--amber);
-  border-color: var(--amber);
+  background: var(--accent);
+  border-color: var(--accent);
   transform: rotate(45deg) scale(1.35);
 }
 .rail__tick[aria-current="true"] span,
 .rail__tick:hover span { opacity: 1; transform: translateX(0); }
-.rail__tick[aria-current="true"] { color: var(--tungsten); }
+.rail__tick[aria-current="true"] { color: var(--accent-bright); }
 
 .rail__status {
   position: absolute;
@@ -241,7 +208,7 @@ li:not(.header__item--chapter) + .header__item--chapter::before {
   font-family: var(--font-mono);
   font-size: 0.56rem;
   letter-spacing: 0.14em;
-  color: var(--ivory-44);
+  color: var(--type-44);
   writing-mode: vertical-rl;
 }
 
@@ -264,7 +231,7 @@ li:not(.header__item--chapter) + .header__item--chapter::before {
     height: 2px;
     margin: 0;
     transform: none;
-    background: var(--amber);
+    background: var(--accent);
     box-shadow: none;
   }
   .rail__ticks, .rail__status { display: none; }
@@ -274,21 +241,26 @@ li:not(.header__item--chapter) + .header__item--chapter::before {
 .footer {
   padding: clamp(2.5rem, 5vw, 3.5rem) var(--gutter) clamp(2.5rem, 5vw, 3.5rem)
            calc(var(--rail-w) + var(--gutter));
+  color: var(--type-90);
   border-top: 1px solid var(--hairline-soft);
-  background: var(--ink);
+  background: var(--ground);
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
   justify-content: space-between;
   gap: 2rem;
 }
+/* Off the story there is no rail to clear, so it lines up with the bands. */
+.footer--site { padding-inline: var(--edge); }
+.footer--site .meta { color: var(--type-64); }
+
 .footer__name {
   font-family: var(--font-display);
   font-size: 1.75rem;
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--ivory);
+  color: var(--type);
   line-height: 1;
 }
 .footer__role { margin-top: 0.5rem; }

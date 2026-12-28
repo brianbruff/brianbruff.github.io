@@ -2,8 +2,9 @@
    Writing index — an archive, not a card grid.
 
    With 280 posts spanning seventeen years, the date is the most useful thing
-   on each row, so it leads. Rows are separated by copper hairlines rather than
-   boxed into cards: a long list should read like a contents page.
+   on each row, so it leads. The archive is cut into three eras, cream and
+   umber by turns, each showing its newest few until it is opened. The latest
+   post stands on its own card above the controls.
 
    The controls above the list are ranked, not levelled. Search is the widest
    net and sits at the top in its own frame; category chips are the boxed
@@ -12,7 +13,62 @@
    made rather than four equal decisions to take at once.
    ========================================================================== */
 
-.filters { margin-bottom: clamp(1.75rem, 4vw, 2.75rem); }
+.masthead--writing .masthead__title { max-width: 13ch; }
+.masthead--writing .masthead__intro { max-width: 25em; }
+.masthead--writing .masthead__plate {
+  position: absolute;
+  z-index: -2;
+  top: 0;
+  right: 0;
+  width: 68%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 88% 70%;  /* keeps the lampshade out of the title */
+  filter: brightness(1.3);
+}
+.masthead--writing::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg,
+    var(--umber) 34%, rgb(20 10 5 / 0.55) 62%, rgb(20 10 5 / 0) 100%);
+}
+@media (max-width: 900px) {
+  .masthead--writing .masthead__plate { width: 100%; opacity: 0.35; }
+}
+
+/* --- The latest post ------------------------------------------------------ */
+.latest {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 1.5rem 4rem;
+  align-items: end;
+  margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  padding: clamp(1.5rem, 3.4vw, 3rem);
+  background: var(--surface);
+  border: 1px solid var(--hairline-soft);
+  border-top: 4px solid var(--flame);
+}
+.latest__meta {
+  margin-bottom: 1.1rem;
+  font-family: var(--font-mono);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.latest__title {
+  font-size: clamp(2.2rem, 4.2vw, 3.8rem);
+  font-weight: 700;
+  line-height: 0.98;
+  text-transform: uppercase;
+}
+.latest__summary { margin-bottom: 1.4rem; font-size: 1.25rem; line-height: 1.5; }
+.latest .btn { font-weight: 600; letter-spacing: 0.1em; }
+
+.archive-head { padding-bottom: 0; }
+
+.archive-head .section-head { border-bottom: 0; padding-bottom: 0; margin-top: 2rem; }
 
 /* --- Search ---------------------------------------------------------------
    The highest-value control on the page. For most of these seventeen years
@@ -23,16 +79,16 @@
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  padding: 0.7rem 0.9rem;
-  background: rgb(16 11 8 / 0.72);
-  border: 1px solid var(--hairline);
+  padding: 0.95rem 1.25rem;
+  background: var(--surface);
+  border: 1px solid var(--mark);
   transition: border-color 200ms var(--ease-out);
 }
 /* The frame takes the focus ring for the field inside it, so the ring lands
    on the whole instrument plate rather than on a borderless input. */
 .search:focus-within {
-  border-color: var(--copper);
-  outline: 2px solid var(--amber);
+  border-color: var(--mark);
+  outline: 2px solid var(--accent);
   outline-offset: 3px;
 }
 
@@ -41,7 +97,7 @@
   font-size: var(--t-label);
   letter-spacing: 0.2em;
   text-transform: uppercase;
-  color: var(--amber);
+  color: var(--accent);
   white-space: nowrap;
 }
 
@@ -55,9 +111,9 @@
   border: 0;
   font-family: var(--font-mono);
   font-size: 0.86rem;
-  color: var(--ivory);
+  color: var(--type);
 }
-.search__input::placeholder { color: var(--ivory-44); }
+.search__input::placeholder { color: var(--type-44); }
 .search__input:focus-visible { outline: none; }
 /* We ship our own clear control, in the right typeface. */
 .search__input::-webkit-search-cancel-button { display: none; }
@@ -70,12 +126,12 @@
   font-size: 0.64rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ivory-44);
+  color: var(--type-44);
   white-space: nowrap;
   cursor: pointer;
   transition: color 200ms var(--ease-out);
 }
-.search__clear:hover { color: var(--tungsten); }
+.search__clear:hover { color: var(--accent-bright); }
 
 /* --- Category chips: the primary row -------------------------------------- */
 .tags {
@@ -89,44 +145,43 @@
   display: inline-flex;
   align-items: baseline;
   gap: 0.5rem;
-  padding: 0.45rem 0.8rem;
-  background: transparent;
+  padding: 0.6rem 0.9rem;
+  background: var(--surface);
   border: 1px solid var(--hairline-soft);
   border-radius: 0;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ivory-64);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--type-90);
   cursor: pointer;
   transition: color 200ms var(--ease-out), border-color 200ms var(--ease-out),
               background 200ms var(--ease-out);
 }
 .tag:hover {
-  color: var(--tungsten);
-  border-color: var(--copper);
-  background: rgb(178 106 60 / 0.1);
+  color: var(--accent-bright);
+  border-color: var(--mark);
+  background: var(--tint);
 }
 .tag.is-active {
-  color: var(--ink);
-  background: var(--tungsten);
-  border-color: var(--tungsten);
+  color: var(--btn-fg);
+  background: var(--btn-bg);
+  border-color: var(--btn-bg);
 }
-.tag__count { font-size: 0.62rem; opacity: 0.66; }
+.tag__count { font-size: 0.78rem; }
 
 /* A chip the current search has emptied. It stays in the row — the row's
    order is fixed, and a chip vanishing mid-keystroke is worse than one
    greying out — but it reads as spent and does not answer to the cursor. */
 .tag.is-empty,
 .chip.is-empty {
-  color: var(--ivory-44);
+  color: var(--type-44);
   border-color: var(--hairline-soft);
   opacity: 0.4;
   cursor: not-allowed;
 }
 .tag.is-empty:hover,
 .chip.is-empty:hover {
-  color: var(--ivory-44);
+  color: var(--type-44);
   border-color: var(--hairline-soft);
   background: transparent;
 }
@@ -148,7 +203,7 @@
   font-size: 0.6rem;
   letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--ivory-44);
+  color: var(--type-44);
 }
 
 .chip {
@@ -164,23 +219,23 @@
   font-size: 0.64rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--ivory-64);
+  color: var(--type-64);
   cursor: pointer;
   transition: color 200ms var(--ease-out), border-color 200ms var(--ease-out),
               background 200ms var(--ease-out);
 }
 .chip:hover {
-  color: var(--tungsten);
-  border-bottom-color: var(--copper);
-  background: rgb(178 106 60 / 0.1);
+  color: var(--accent-bright);
+  border-bottom-color: var(--mark);
+  background: var(--tint);
 }
 .chip.is-active {
-  color: var(--tungsten);
-  border-color: var(--copper);
+  color: var(--accent-bright);
+  border-color: var(--mark);
   background: rgb(178 106 60 / 0.18);
 }
-.chip__count { font-size: 0.58rem; opacity: 0.6; }
-.chip--more { border-bottom-style: dashed; color: var(--ivory-44); }
+.chip__count { font-size: 0.58rem; opacity: 0.85; }
+.chip--more { border-bottom-style: dashed; color: var(--type-44); }
 
 /* --- The result summary ---------------------------------------------------
    The count in the section head is the only number on the page computed
@@ -208,31 +263,47 @@
   letter-spacing: 0.14em;
   text-transform: uppercase;
   overflow-wrap: anywhere;
-  color: var(--ivory-44);
+  color: var(--type-44);
 }
 
 .filters__reset {
   padding: 0;
   background: none;
   border: 0;
-  border-bottom: 1px solid var(--copper-dim);
+  border-bottom: 1px solid var(--mark-dim);
   font: inherit;
-  color: var(--copper);
+  color: var(--mark);
   cursor: pointer;
   transition: color 200ms var(--ease-out), border-color 200ms var(--ease-out);
 }
-.filters__reset:hover { color: var(--amber); border-bottom-color: var(--amber); }
+.filters__reset:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
-/* --- The list ------------------------------------------------------------
-   No top rule: the section head's own hairline is the top edge of the list.
-   Two hairlines a gap apart would read as an empty first row. */
+/* --- The eras ------------------------------------------------------------- */
+.era__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 1.5rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 2px solid var(--flame);
+}
+.era__title { font-size: clamp(2.4rem, 4vw, 3.25rem); text-transform: uppercase; }
+.era__count {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+.era__more { margin-top: 2.25rem; border-color: var(--mark); cursor: pointer; }
+
 .posts {
   /* Shared measurements. The date sits in the lede column and the tag strip
      has to line up under the body, not under the date, so both need the
      same numbers. */
-  --row-lede: 8.5rem;
-  --row-gap: clamp(1rem, 3vw, 2.5rem);
-  --row-pad: clamp(1.25rem, 2.5vw, 1.9rem);
+  --row-lede: 9rem;
+  --row-gap: clamp(1rem, 2.5vw, 2rem);
+  --row-pad: clamp(1.2rem, 2vw, 1.7rem);
 }
 .posts__item { border-bottom: 1px solid var(--hairline-soft); }
 
@@ -245,11 +316,11 @@
   padding: 0 0.5rem;
   transition: background 220ms var(--ease-out);
 }
-.post-row:hover { background: rgb(178 106 60 / 0.07); }
+.post-row:hover { background: var(--tint); }
 
 .post-row__lead {
   display: grid;
-  grid-template-columns: var(--row-lede) minmax(0, 1fr) 2rem;
+  grid-template-columns: var(--row-lede) minmax(0, 1fr) 13rem;
   gap: var(--row-gap);
   align-items: baseline;
   padding: var(--row-pad) 0 0.7rem;
@@ -263,34 +334,32 @@
 
 .post-row__date {
   font-family: var(--font-mono);
-  font-size: var(--t-label);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--ivory-44);
+  font-size: 0.92rem;
+  color: var(--type-44);
   white-space: nowrap;
   transition: color 220ms var(--ease-out);
 }
-.post-row:hover .post-row__date { color: var(--amber); }
+.post-row:hover .post-row__date { color: var(--accent); }
 
 .post-row__title {
   overflow-wrap: anywhere;
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
-  font-weight: 600;
+  font-size: clamp(1.6rem, 2.4vw, 2.05rem);
+  font-weight: 700;
   line-height: 1.05;
   text-transform: uppercase;
-  color: var(--ivory);
+  color: var(--type);
   transition: color 220ms var(--ease-out);
 }
-.post-row:hover .post-row__title { color: var(--tungsten); }
+.post-row:hover .post-row__title { color: var(--accent-bright); }
 
 .post-row__excerpt {
   overflow-wrap: anywhere;
   margin: 0.5rem 0 0;
   max-width: 68ch;
-  font-size: 0.98rem;
-  line-height: 1.55;
-  color: var(--ivory-64);
+  font-size: 1.15rem;
+  line-height: 1.5;
+  color: var(--type-90);
 }
 
 .post-row__tags {
@@ -303,13 +372,13 @@
   font-size: 0.66rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--copper);
+  color: var(--mark);
 }
 .post-row__tags li { display: flex; align-items: center; gap: 1rem; }
 .post-row__tags li + li::before {
   content: "";
   width: 3px; height: 3px;
-  background: var(--copper-dim);
+  background: var(--mark-dim);
   transform: rotate(45deg);
 }
 
@@ -326,44 +395,36 @@
   cursor: pointer;
   transition: color 200ms var(--ease-out);
 }
-.post-row__tag:hover { color: var(--amber); }
-.post-row__tag.is-active { color: var(--tungsten); }
+.post-row__tag:hover { color: var(--accent); }
+.post-row__tag.is-active { color: var(--accent-bright); }
 
-.post-row__cue {
-  justify-self: end;
+.post-row__category {
   font-family: var(--font-mono);
-  color: var(--copper-dim);
-  opacity: 0;
-  transform: translateX(-0.35rem);
-  transition: opacity 220ms var(--ease-out), transform 220ms var(--ease-out),
-              color 220ms var(--ease-out);
-}
-.post-row:hover .post-row__cue,
-.post-row__lead:focus-visible .post-row__cue {
-  opacity: 1;
-  transform: translateX(0);
-  color: var(--amber);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--accent);
 }
 
 .posts__empty {
   padding: 3rem 0;
   max-width: 52ch;
-  color: var(--ivory-44);
+  color: var(--type-44);
   font-style: italic;
 }
 .posts__empty-reset {
   padding: 0;
   background: none;
   border: 0;
-  border-bottom: 1px solid var(--copper-dim);
+  border-bottom: 1px solid var(--mark-dim);
   font: inherit;
-  color: var(--copper);
+  color: var(--mark);
   cursor: pointer;
   transition: color 200ms var(--ease-out), border-color 200ms var(--ease-out);
 }
-.posts__empty-reset:hover { color: var(--amber); border-bottom-color: var(--amber); }
+.posts__empty-reset:hover { color: var(--accent); border-bottom-color: var(--accent); }
 
 @media (max-width: 720px) {
+  .latest { grid-template-columns: minmax(0, 1fr); }
   .post-row { padding-inline: 0; }
   .post-row__lead {
     /* minmax(0,…) rather than 1fr: a bare 1fr floors at min-content, and one
@@ -371,7 +432,6 @@
     grid-template-columns: minmax(0, 1fr);
     gap: 0.4rem;
   }
-  .post-row__cue { display: none; }
-  .post-row__excerpt { font-size: 0.94rem; }
+  .post-row__excerpt { font-size: 1.05rem; }
   .post-row__tags { margin-left: 0; }
 }

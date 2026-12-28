@@ -4,7 +4,9 @@ import { test, expect } from "@playwright/test"
 test.describe("Homepage scroll story", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/")
-    await page.addStyleTag({ content: "html { scroll-behavior: auto !important }" })
+    await page.addStyleTag({
+      content: "html { scroll-behavior: auto !important }",
+    })
   })
 
   test("mounts all five chapters", async ({ page }) => {
@@ -17,7 +19,8 @@ test.describe("Homepage scroll story", () => {
   }) => {
     const time = () => page.locator("#hero video").evaluate(v => v.currentTime)
 
-    await expect.poll(() => page.locator("#hero video").evaluate(v => v.readyState))
+    await expect
+      .poll(() => page.locator("#hero video").evaluate(v => v.readyState))
       .toBeGreaterThan(1)
 
     await page.evaluate(() => window.scrollTo(0, window.innerHeight * 1.2))
@@ -41,10 +44,15 @@ test.describe("Homepage scroll story", () => {
   test("the topology lights up as the chapter plays", async ({ page }) => {
     await page.evaluate(() => {
       const work = document.getElementById("work")
-      window.scrollTo(0, work.offsetTop + (work.offsetHeight - window.innerHeight) * 0.9)
+      window.scrollTo(
+        0,
+        work.offsetTop + (work.offsetHeight - window.innerHeight) * 0.9
+      )
     })
     await expect
-      .poll(() => page.locator(".topology__group.is-live").count(), { timeout: 8000 })
+      .poll(() => page.locator(".topology__group.is-live").count(), {
+        timeout: 8000,
+      })
       .toBe(5)
   })
 
@@ -76,9 +84,8 @@ test.describe("Homepage scroll story", () => {
               const scale = box.width / img.naturalWidth
               const overflow = img.naturalHeight * scale - box.height
               const bias =
-                parseFloat(
-                  getComputedStyle(img).objectPosition.split(" ")[1]
-                ) / 100
+                parseFloat(getComputedStyle(img).objectPosition.split(" ")[1]) /
+                100
               return (overflow * bias) / scale
             })
 
@@ -131,8 +138,9 @@ test.describe("Homepage scroll story", () => {
           const img = document.querySelector("#work .stage__poster")
           const scale = img.getBoundingClientRect().width / img.naturalWidth
           return {
-            panelRight: document.querySelector(".topology").getBoundingClientRect()
-              .right,
+            panelRight: document
+              .querySelector(".topology")
+              .getBoundingClientRect().right,
             /* Where he starts in the 1600px-wide source frame. */
             subjectLeft: 1050 * scale,
           }
@@ -172,7 +180,8 @@ test.describe("Homepage scroll story", () => {
     test("crops nothing at 16:9, where there is no surplus", async ({
       page,
     }) => {
-      await page.setViewportSize({ width: 1920, height: 1080 })
+      /* A 16:9 frame, plus the 68px the top bar takes before the clip starts. */
+      await page.setViewportSize({ width: 1920, height: 1080 + 68 })
       await page.goto("/")
 
       const cropped = await page
@@ -207,8 +216,13 @@ test.describe("Homepage scroll story", () => {
       await page.goto("/")
     })
 
-    test("renders every chapter as a readable static document", async ({ page }) => {
-      await expect(page.locator("html")).toHaveAttribute("data-motion", "reduced")
+    test("renders every chapter as a readable static document", async ({
+      page,
+    }) => {
+      await expect(page.locator("html")).toHaveAttribute(
+        "data-motion",
+        "reduced"
+      )
 
       // Nothing is left hidden behind a scrub that never runs.
       for (const item of await page.locator(".journey__item").all()) {
@@ -272,7 +286,8 @@ test.describe("Homepage scroll story", () => {
           const overlay = document.querySelector(".work__overlay")
           const style = getComputedStyle(overlay)
           const limit =
-            overlay.getBoundingClientRect().right - parseFloat(style.paddingRight)
+            overlay.getBoundingClientRect().right -
+            parseFloat(style.paddingRight)
           return [...overlay.querySelectorAll("*")]
             .filter(el => el.getBoundingClientRect().right > limit + 1)
             .map(el => `${el.className.baseVal ?? el.className}`)
@@ -284,15 +299,14 @@ test.describe("Homepage scroll story", () => {
 })
 
 /**
- * The header used to carry one set of links on the homepage and a different
- * set everywhere else: no Home and no Résumé while you were on the story, no
- * chapters once you left it. Moving between pages rearranged the menu under
- * you. The core three are now fixed in place; the homepage appends its
- * chapters to them rather than replacing them.
+ * The header used to change between the homepage and everywhere else, so the
+ * menu rearranged itself as you moved around the site. It is now one bar, the
+ * same on every page.
  */
 test.describe("Site navigation", () => {
   const CORE = ["Home", "Writing", "Résumé"]
-  const A_POST = "/blog/2011-03-05-dynamically-load-html-into-a-div-using-jquery/"
+  const A_POST =
+    "/blog/2011-03-05-dynamically-load-html-into-a-div-using-jquery/"
 
   /* Wait for the header to exist before reading it: these navigations land on
      a fresh document each time, and an empty list is hydration, not a menu. */
@@ -304,52 +318,83 @@ test.describe("Site navigation", () => {
   }
 
   for (const path of ["/", "/blog/", "/resume/", A_POST]) {
-    test(`the same three links lead the header on ${path}`, async ({ page }) => {
+    test(`the header is the same three links on ${path}`, async ({ page }) => {
       await page.goto(path)
-      expect((await links(page)).slice(0, 3)).toEqual(CORE)
+      expect(await links(page)).toEqual(CORE)
     })
   }
 
-  /* Chapters are in-page anchors: they mean something on the story and
-     nothing anywhere else, which is why they do not travel. */
-  test("the homepage adds its chapters after the core, and only there", async ({
-    page,
-  }) => {
-    await page.goto("/")
-    expect(await links(page)).toEqual([
-      ...CORE,
-      "Journey",
-      "Work",
-      "Open source",
-      "Analyst",
-    ])
-
-    await page.goto("/blog/")
-    expect(await links(page)).toEqual(CORE)
+  test("the bar looks and sits the same on every page", async ({ page }) => {
+    const bar = async path => {
+      await page.goto(path)
+      await links(page)
+      await page.evaluate(() => document.fonts.ready)
+      return page
+        .locator(".header, .header__mark, .header__link, .header__cta")
+        .evaluateAll(els =>
+          els.map(el => {
+            const { x, y, width, height } = el.getBoundingClientRect()
+            /* Colour of the bar itself only: the lit link is meant to move. */
+            const { backgroundColor } = getComputedStyle(el)
+            return [x, y, width, height, backgroundColor].join()
+          })
+        )
+    }
+    const home = await bar("/")
+    for (const path of ["/blog/", "/resume/", A_POST]) {
+      expect(await bar(path)).toEqual(home)
+    }
   })
 
-  /* Every chapter below the hero needs a way in from the header. Commodity
-     was the one that did not have one, so the newest piece of work was also
-     the hardest to reach. The hero is excluded because Home already goes
-     there — so the count is the rail's chapters, less that one. */
-  test("every chapter below the hero is reachable from the header", async ({
-    page,
-  }) => {
+  /* The rail is the only way to jump between chapters, so every tick has to
+     land on a section that exists. */
+  test("every chapter is reachable from the rail", async ({ page }) => {
     await page.goto("/")
     const targets = await page
-      .locator(".header__item--chapter .header__link")
-      .evaluateAll(as => as.map(a => a.getAttribute("href")))
-
-    const railTargets = await page
       .locator(".rail__tick")
       .evaluateAll(as => as.map(a => a.getAttribute("href")))
 
-    expect(targets).toEqual(railTargets.filter(href => href !== "#hero"))
-
+    expect(targets).toHaveLength(5)
     for (const href of targets) {
       await expect(page.locator(href)).toHaveCount(1)
     }
   })
+
+  /* Changing page used to carry the scroll position across. Back is the
+     exception: it should return you to where you were. */
+  for (const [from, label, to] of [
+    ["/blog/", "Home", "/"],
+    ["/resume/", "Writing", "/blog/"],
+    ["/", "Résumé", "/resume/"],
+  ]) {
+    test(`${label} opens at the top when you leave ${from} scrolled`, async ({
+      page,
+    }) => {
+      const y = () => page.evaluate(() => Math.round(window.scrollY))
+      await page.goto(from)
+      await links(page)
+      await page.waitForLoadState("networkidle")
+      await page.evaluate(() =>
+        window.scrollTo({ top: 1200, behavior: "instant" })
+      )
+      await expect.poll(y).toBe(1200)
+      /* Gatsby files the position on the next frame. */
+      await page.waitForTimeout(200)
+
+      await page.locator(".header__link", { hasText: label }).click()
+      await expect(page).toHaveURL(to)
+      await expect(page.locator(".header__link.is-current")).toHaveText(label)
+      await expect.poll(y, { timeout: 1000 }).toBe(0)
+      await page.waitForTimeout(600)
+      expect(await y()).toBe(0)
+
+      await page.goBack()
+      /* To within a line: the homepage's pinning can shift it by a pixel or two. */
+      await expect
+        .poll(async () => Math.abs((await y()) - 1200))
+        .toBeLessThan(10)
+    })
+  }
 
   /* Whichever page you are on should be the one lit in the menu — including
      a post, which lives under Writing rather than at it. */
