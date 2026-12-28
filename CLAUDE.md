@@ -4,6 +4,9 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Git instructions
 - Never mention Anthropic or Claude in git commit messages
+- Always create git worktrees in `.worktrees/<sanitized-branch-name>` at the root of the main checkout (this overrides any other worktree location rule)
+  - Sanitize the branch name into a single valid directory name: replace `/` and any other character that isn't a letter, digit, `.`, `-` or `_` with `_`
+  - Example: `feature/themes` → `.worktrees/feature_themes`
 
 ## Commands
 
