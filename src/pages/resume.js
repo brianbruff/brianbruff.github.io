@@ -5,6 +5,7 @@ import Seo from "../components/seo"
 import OutboundLink from "../components/outbound-link"
 import { links } from "../site/links"
 import { mountPortraitGreeting } from "../site/portrait-greeting"
+import { mountEmbers } from "../site/embers"
 import "../styles/resume.css"
 
 const skills = [
@@ -23,6 +24,7 @@ const skills = [
   },
   {
     title: "AI",
+    lit: true,
     body: "Agentic coding, AI agent development, Claude Agent SDK, agent harnesses, AWS Strands, Amazon Bedrock, Amazon Bedrock AgentCore, LangGraph",
   },
   {
@@ -97,25 +99,11 @@ const SectionHead = ({ title, count }) => (
   </div>
 )
 
-const Section = ({ title, count, children }) => (
-  <section className="band ground ground--umber">
-    <SectionHead title={title} count={count} />
-    {children}
-  </section>
-)
-
-const Marks = ({ items }) => (
-  <ul className="marks">
-    {items.map(item => (
-      <li className="marks__item" key={item}>
-        {item}
-      </li>
-    ))}
-  </ul>
-)
+const pad = n => String(n).padStart(2, "0")
 
 const ResumePage = () => {
   React.useEffect(() => mountPortraitGreeting(), [])
+  React.useEffect(() => mountEmbers(), [])
 
   return (
     <Layout>
@@ -129,6 +117,14 @@ const ResumePage = () => {
             height="482"
             loading="eager"
             decoding="async"
+          />
+          <div className="resume__sun" aria-hidden="true" />
+          <div className="resume__mist" aria-hidden="true" />
+          <canvas
+            className="resume__embers"
+            data-embers="70"
+            data-embers-from="0.55"
+            aria-hidden="true"
           />
           {/* The still is the clip's final frame, so the plate reads the
                 same whether the greeting plays, is refused, or never runs. */}
@@ -174,61 +170,96 @@ const ResumePage = () => {
         </div>
       </header>
 
-      <Section title="Technical skills" count={`${skills.length} areas`}>
+      <section className="band ground ground--cream">
+        <SectionHead
+          title="Technical skills"
+          count={`${skills.length} areas`}
+        />
         <div className="skills">
           {skills.map((skill, i) => (
-            <article className="skills__item" key={skill.title}>
-              <span className="skills__index">
-                {String(i + 1).padStart(2, "0")}
-              </span>
+            <article
+              className={`skills__item resume__rise${
+                skill.lit ? " skills__item--lit ground--umber" : ""
+              }`}
+              key={skill.title}
+            >
+              {skill.lit && (
+                <canvas
+                  className="resume__embers"
+                  data-embers="26"
+                  data-embers-from="0.35"
+                  aria-hidden="true"
+                />
+              )}
+              <span className="resume__index">{pad(i + 1)}</span>
               <h3 className="skills__title">{skill.title}</h3>
               <p className="skills__body">{skill.body}</p>
             </article>
           ))}
         </div>
-      </Section>
+      </section>
 
-      <Section title="Proud but rusty" count={`${rusty.length} areas`}>
+      <section className="band ground ground--umber">
+        <SectionHead title="Proud but rusty" count={`${rusty.length} areas`} />
         <p className="resume__note">
           Things I was once seriously good at. I’d need a weekend and a strong
           coffee to get back up to speed.
         </p>
-        <div className="skills skills--rusty">
+        <div className="rusty">
           {rusty.map(skill => (
-            <article className="skills__item" key={skill.title}>
-              <h3 className="skills__title">{skill.title}</h3>
-              <p className="skills__body">{skill.body}</p>
+            <article className="rusty__item resume__rise" key={skill.title}>
+              <h3 className="rusty__title">{skill.title}</h3>
+              <p>{skill.body}</p>
             </article>
           ))}
         </div>
-      </Section>
+      </section>
 
-      <div className="band resume__pair ground ground--umber">
+      <div className="band resume__pair ground ground--cream">
         <section>
           <SectionHead title="Professional strengths" />
-          <Marks items={strengths} />
+          <ul className="strengths">
+            {strengths.map(item => (
+              <li className="strengths__item resume__rise" key={item}>
+                {item}
+              </li>
+            ))}
+          </ul>
         </section>
         <section>
           <SectionHead
             title="Achievements"
             count={`${achievements.length} logged`}
           />
-          <Marks items={achievements} />
+          <ol className="achievements">
+            {achievements.map((item, i) => (
+              <li className="achievements__item resume__rise" key={item}>
+                <span className="resume__index" aria-hidden="true">
+                  {pad(i + 1)}
+                </span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ol>
         </section>
       </div>
 
-      <Section title="Product ownership">
-        <ul className="skills resume__owners">
+      <section className="band ground ground--umber resume__night">
+        <h2 className="owned__heading">Product ownership</h2>
+        <ul className="owned">
           {ownership.map(item => (
-            <li className="skills__item resume__owned" key={item}>
+            <li className="owned__item" key={item}>
               {item}
             </li>
           ))}
         </ul>
-      </Section>
+      </section>
 
-      <section className="band ground ground--umber">
-        <h2 className="resume__ctaHeading">Want the long version?</h2>
+      <section className="band ground ground--umber resume__night resume__close">
+        <div className="resume__dawn" aria-hidden="true" />
+        <h2 className="resume__ctaHeading">
+          Want the <span className="masthead__lit">long version?</span>
+        </h2>
         <div className="actions">
           <OutboundLink className="btn" href={links.email}>
             Start a conversation&nbsp;↗
