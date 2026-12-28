@@ -1,26 +1,27 @@
 /* ==========================================================================
    Reading view.
 
-   One column, one measure, no cards. Everything here serves the line length
-   and the vertical rhythm; the studio palette shows up only in the rules,
-   links and code blocks.
+   One column, one measure, no cards: an umber title band, then cream.
+   Everything here serves the line length and the vertical rhythm. Code and
+   diagrams are dark plates set into the page.
    ========================================================================== */
 
-.post {
-  max-width: 46rem;
-  margin: 0 auto;
-}
+.post__header,
+.post__sheet { padding-inline: max(var(--gutter), calc((100vw - 46rem) / 2)); }
 
 .post__header {
-  padding-bottom: clamp(1.75rem, 4vw, 2.5rem);
-  margin-bottom: clamp(2rem, 5vw, 3rem);
-  border-bottom: 1px solid var(--hairline);
+  background: radial-gradient(60% 120% at 78% 0, #6b3208, transparent) no-repeat
+              var(--ground);
+  border-bottom: 1px solid var(--flame);
+  padding-top: calc(var(--header-h) + clamp(2.75rem, 7vw, 5rem));
+  padding-bottom: clamp(2.25rem, 5vw, 3.5rem);
 }
+.post__sheet { padding-block: clamp(2.25rem, 5vw, 3.5rem) clamp(4rem, 9vw, 6.5rem); }
 
 .post__title {
-  font-size: clamp(2.25rem, 6vw, 4rem);
-  font-weight: 600;
-  line-height: 0.95;
+  font-size: clamp(2.4rem, 6vw, 4.25rem);
+  font-weight: 800;
+  line-height: 0.92;
   text-transform: uppercase;
   text-wrap: balance;
 }
@@ -33,14 +34,14 @@
   text-decoration: none;
   color: inherit;
   padding-bottom: 0.25rem;
-  background-image: linear-gradient(var(--copper), var(--copper));
+  background-image: linear-gradient(var(--mark), var(--mark));
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 0 1px;
   transition: color 200ms var(--ease-out), background-size 260ms var(--ease-out);
 }
 .post__category:hover {
-  color: var(--tungsten);
+  color: var(--accent-bright);
   background-size: 100% 1px;
 }
 
@@ -55,7 +56,7 @@
 .post__meta > * + *::before {
   content: "";
   width: 3px; height: 3px;
-  background: var(--copper-dim);
+  background: var(--mark-dim);
   transform: rotate(45deg);
 }
 
@@ -78,21 +79,21 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   text-decoration: none;
-  color: var(--copper);
+  color: var(--mark);
   transition: color 200ms var(--ease-out), border-color 200ms var(--ease-out),
               background-color 200ms var(--ease-out);
 }
 .post__tags a:hover {
-  color: var(--amber);
-  border-color: var(--copper);
-  background-color: rgb(178 106 60 / 0.12);
+  color: var(--accent);
+  border-color: var(--mark);
+  background-color: var(--tint);
 }
 
 /* --- Body ---------------------------------------------------------------- */
 .post__body {
   font-size: 1.09rem;
   line-height: 1.72;
-  color: var(--ivory-90);
+  color: var(--type-90);
 }
 .post__body > * { max-width: 100%; }
 
@@ -101,16 +102,16 @@
 .post__body h4 {
   margin: 2.6em 0 0.7em;
   text-transform: uppercase;
-  color: var(--ivory);
+  color: var(--type);
 }
 .post__body h2 { font-size: clamp(1.7rem, 3.4vw, 2.35rem); }
-.post__body h3 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); color: var(--tungsten); }
+.post__body h3 { font-size: clamp(1.35rem, 2.6vw, 1.75rem); color: var(--accent-bright); }
 .post__body h4 {
   font-size: 1.1rem;
   font-family: var(--font-mono);
   font-weight: 500;
   letter-spacing: 0.16em;
-  color: var(--amber);
+  color: var(--accent);
 }
 .post__body > h2:first-child,
 .post__body > h3:first-child { margin-top: 0; }
@@ -118,15 +119,15 @@
 .post__body p { margin: 0 0 1.35em; }
 
 .post__body a {
-  color: var(--tungsten);
+  color: var(--accent-bright);
   text-decoration: none;
-  background-image: linear-gradient(var(--copper), var(--copper));
+  background-image: linear-gradient(var(--mark), var(--mark));
   background-repeat: no-repeat;
   background-position: 0 100%;
   background-size: 100% 1px;
   transition: background-size 200ms var(--ease-out), color 200ms var(--ease-out);
 }
-.post__body a:hover { color: var(--amber); background-size: 100% 2px; }
+.post__body a:hover { color: var(--accent); background-size: 100% 2px; }
 
 .post__body ul,
 .post__body ol { margin: 0 0 1.6em; padding-left: 1.5rem; }
@@ -143,23 +144,23 @@
   top: 0.75em;
   width: 0.7rem;
   height: 1px;
-  background: var(--copper);
+  background: var(--mark);
 }
 .post__body ol { list-style: decimal; }
 .post__body ol li { margin-bottom: 0.55em; padding-left: 0.35rem; }
 .post__body ol li::marker {
   font-family: var(--font-mono);
   font-size: 0.8em;
-  color: var(--copper);
+  color: var(--mark);
 }
 
 .post__body blockquote {
   margin: 2em 0;
   padding: 0.35rem 0 0.35rem 1.5rem;
-  border-left: 2px solid var(--copper);
+  border-left: 2px solid var(--mark);
   font-size: 1.15rem;
   font-style: italic;
-  color: var(--ivory-64);
+  color: var(--type-64);
 }
 .post__body blockquote p:last-child { margin-bottom: 0; }
 
@@ -217,7 +218,7 @@
   font-size: var(--t-label);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--amber);
+  color: var(--accent);
   border-bottom-color: var(--hairline);
 }
 
@@ -266,7 +267,7 @@
 }
 
 .post__body .duel__side {
-  background: var(--ink-lift);
+  background: var(--surface);
   padding: 1.1rem 1.2rem 0.4rem;
   min-width: 0;                   /* let a wide <pre> scroll, not stretch */
 }
@@ -280,7 +281,7 @@
   font-size: var(--t-label);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--amber);
+  color: var(--accent);
 }
 
 /* The LED. On the breach side it is lit and breathing; on the defence side it
@@ -291,7 +292,7 @@
   height: 7px;
   border-radius: 50%;
   flex: none;
-  background: var(--copper-dim);
+  background: var(--mark-dim);
 }
 
 .post__body .duel__side--bypass .duel__label { color: var(--status); }
@@ -318,7 +319,7 @@
 .post__body .duel__side p {
   margin: 0 0 0.9rem;
   font-size: 0.96rem;
-  color: var(--ivory-64);
+  color: var(--type-64);
 }
 .post__body .duel__side p code { font-size: 0.85em; }
 
@@ -337,8 +338,8 @@
 .post__body .reveal {
   margin: 2em 0;
   border: 1px solid var(--hairline-soft);
-  border-left: 2px solid var(--copper);
-  background: var(--ink-lift);
+  border-left: 2px solid var(--mark);
+  background: var(--surface);
 }
 
 .post__body .reveal > summary {
@@ -348,7 +349,7 @@
   font-family: var(--font-mono);
   font-size: 0.82rem;
   letter-spacing: 0.06em;
-  color: var(--amber);
+  color: var(--accent);
 }
 .post__body .reveal > summary::-webkit-details-marker { display: none; }
 
@@ -356,11 +357,11 @@
   content: "▸";
   display: inline-block;
   margin-right: 0.6rem;
-  color: var(--copper);
+  color: var(--mark);
   transition: transform 160ms ease;
 }
 .post__body .reveal[open] > summary::before { transform: rotate(90deg); }
-.post__body .reveal > summary:hover { color: var(--tungsten); }
+.post__body .reveal > summary:hover { color: var(--accent-bright); }
 
 .post__body .reveal__body { padding: 0 1.2rem 0.3rem; }
 .post__body .reveal__body > :first-child { margin-top: 0; }
@@ -376,6 +377,8 @@
   max-width: none;                /* opt out of the .post__body > * cap */
   margin-left: 50%;
   transform: translateX(-50%);
+  padding: clamp(0.9rem, 2.6vw, 1.75rem);
+  background: var(--ground);
 }
 .post__body .figure svg { display: block; width: 100%; height: auto; }
 .post__body .figure figcaption {
@@ -383,7 +386,7 @@
   font-family: var(--font-mono);
   font-size: 0.78rem;
   line-height: 1.6;
-  color: var(--ivory-44);
+  color: var(--type-64);
 }
 
 /* Figure typography. Set here rather than on each element so the two diagrams
@@ -393,20 +396,20 @@
   font-size: 11px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  fill: var(--ivory-44);
+  fill: var(--type-64);
 }
 .post__body .figure .f-node {
   font-family: var(--font-mono);
   font-size: 13px;
-  fill: var(--ivory-90);
+  fill: var(--type-90);
 }
 .post__body .figure .f-note {
   font-family: var(--font-mono);
   font-size: 11px;
-  fill: var(--ivory-44);
+  fill: var(--type-64);
 }
 .post__body .figure .f-hot { fill: var(--status); }
-.post__body .figure .f-warm { fill: var(--amber); }
+.post__body .figure .f-warm { fill: var(--accent); }
 
 /* The three routes converge on one object, and the dashes moving along them
    are the point: they all arrive. */

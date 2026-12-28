@@ -12,50 +12,50 @@ const BlogPostTemplate = ({ data }) => {
 
   return (
     <Layout>
-      <div className="page">
-        <article className="post">
-          <header className="post__header">
-            {/* The eyebrow used to read "Writing", which told the reader
+      <article className="post">
+        <header className="post__header ground ground--umber">
+          {/* The eyebrow used to read "Writing", which told the reader
                 nothing they could not already see. The category says what
                 this post is about and doubles as the way back to its
                 shelf on the index. Older posts predating the taxonomy
                 keep the generic label rather than an empty rule. */}
-            <p className="eyebrow">
-              {category ? (
-                <Link
-                  className="post__category"
-                  to={`/blog/?category=${slugifyCategory(category)}`}
-                >
-                  {category}
-                </Link>
-              ) : (
-                "Writing"
-              )}
-            </p>
-            <h1 className="post__title">{title}</h1>
-            <div className="post__meta">
-              <time className="meta">{date}</time>
-              {post.timeToRead && (
-                <span className="meta">{post.timeToRead} min read</span>
-              )}
-            </div>
-            {/* Tags were decoration until the index learned to filter on
+          <p className="eyebrow">
+            {category ? (
+              <Link
+                className="post__category"
+                to={`/blog/?category=${slugifyCategory(category)}`}
+              >
+                {category}
+              </Link>
+            ) : (
+              "Writing"
+            )}
+          </p>
+          <h1 className="post__title">{title}</h1>
+          <div className="post__meta">
+            <time className="meta">{date}</time>
+            {post.timeToRead && (
+              <span className="meta">{post.timeToRead} min read</span>
+            )}
+          </div>
+          {/* Tags were decoration until the index learned to filter on
                 them. Each one now carries the reader to every other post
                 that shares it. Tags are free text, so the value is encoded
                 rather than trusted to be URL-safe the way a slug is. */}
-            {tags?.length > 0 && (
-              <ul className="post__tags">
-                {tags.map(tag => (
-                  <li key={tag}>
-                    <Link to={`/blog/?tag=${encodeURIComponent(tag)}`}>
-                      {tag}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            )}
-          </header>
+          {tags?.length > 0 && (
+            <ul className="post__tags">
+              {tags.map(tag => (
+                <li key={tag}>
+                  <Link to={`/blog/?tag=${encodeURIComponent(tag)}`}>
+                    {tag}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
+        </header>
 
+        <div className="post__sheet ground ground--cream">
           <div
             className="post__body"
             dangerouslySetInnerHTML={{ __html: post.html }}
@@ -66,8 +66,8 @@ const BlogPostTemplate = ({ data }) => {
               ← All writing
             </Link>
           </footer>
-        </article>
-      </div>
+        </div>
+      </article>
     </Layout>
   )
 }

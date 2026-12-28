@@ -7,6 +7,9 @@ import "../styles/blog.css"
 
 const EMPTY = { q: "", category: "", tag: "", era: "" }
 
+/* How many posts an era shows before it is opened. */
+const ERA_ROWS = 6
+
 const CATEGORY_SLUGS = new Set(CATEGORY_ORDER.map(slugifyCategory))
 
 const eraFor = year => ERAS.find(e => year >= e.from && year <= e.to)?.id || ""
@@ -45,6 +48,7 @@ const BlogPage = ({ data, location }) => {
   const [filters, setFilters] = React.useState(EMPTY)
   const [urlRead, setUrlRead] = React.useState(false)
   const [showAllTags, setShowAllTags] = React.useState(false)
+  const [openEras, setOpenEras] = React.useState([])
 
   const update = patch => setFilters(prev => ({ ...prev, ...patch }))
   const clearAll = () => setFilters(EMPTY)
@@ -58,9 +62,17 @@ const BlogPage = ({ data, location }) => {
      be applied after mount — reading them during render would hand React
      markup that disagrees with the HTML it is hydrating. One effect in, one
      effect out, and the flag between them stops the write from erasing the
-     read on the very first frame. */
+     read on the very first frame.
+
+     The search field is usable before any of this has loaded, so the first
+     read also keeps whatever has been typed into it by then. */
+  const searchInput = React.useRef(null)
+  const started = React.useRef(false)
   React.useEffect(() => {
-    setFilters(readFilters(search))
+    const typedEarly = started.current ? "" : searchInput.current?.value
+    started.current = true
+    const incoming = readFilters(search)
+    setFilters(typedEarly ? { ...incoming, q: typedEarly } : incoming)
     setUrlRead(true)
   }, [search])
 
@@ -68,9 +80,11 @@ const BlogPage = ({ data, location }) => {
     if (!urlRead || typeof window === "undefined") return
     /* replaceState, not push: nobody wants twelve history entries because
        they tried four categories before finding the post they wanted. The
-       effect above is what keeps a shared link working regardless. */
+       effect above is what keeps a shared link working regardless. The
+       existing state is passed back because Gatsby keeps the key it files
+       this visit's scroll position under in there. */
     window.history.replaceState(
-      null,
+      window.history.state,
       "",
       writeFilters(window.location.pathname, filters)
     )
@@ -181,7 +195,8 @@ const BlogPage = ({ data, location }) => {
   const eraCounts = React.useMemo(() => {
     const counts = new Map(ERAS.map(era => [era.id, 0]))
     eraBase.forEach(entry => {
-      if (counts.has(entry.era)) counts.set(entry.era, counts.get(entry.era) + 1)
+      if (counts.has(entry.era))
+        counts.set(entry.era, counts.get(entry.era) + 1)
     })
     return counts
   }, [eraBase])
@@ -223,6 +238,23 @@ const BlogPage = ({ data, location }) => {
   if (eraLabel) activeBits.push(eraLabel)
   if (needle) activeBits.push(`“${filters.q.trim()}”`)
 
+  const filtering = activeBits.length > 0
+
+  /* The newest post has the card above the controls. The card never moves, so
+     the search field does not jump while someone types in it; the list only
+     repeats the post once a filter is asking about all of them. */
+  const latest = entries[0]
+  const groups = [...ERAS]
+    .reverse()
+    .map(era => ({
+      ...era,
+      count: visible.filter(entry => entry.era === era.id).length,
+      entries: visible.filter(
+        entry => entry.era === era.id && (filtering || entry !== latest)
+      ),
+    }))
+    .filter(group => group.entries.length > 0)
+
   const headline =
     categoryLabel || (needle ? "Search results" : eraLabel || "All posts")
 
@@ -233,253 +265,313 @@ const BlogPage = ({ data, location }) => {
 
   return (
     <Layout>
-      <div className="page">
-        <div className="page__inner">
-          <header className="masthead">
-            <img
-              className="masthead__plate"
-              src="/images/writing-hero.jpg"
-              alt="Lamplit wooden desk with notebooks, loose pages and a pen"
-              loading="eager"
-              decoding="async"
-            />
-            <p className="eyebrow">Writing / Archive</p>
-            <h1 className="masthead__title">Notes from close to the system.</h1>
-            <p className="masthead__intro">
-              Seventeen years of working notes on architecture, distributed
-              systems, and now AI — written while building, not after.
-            </p>
-          </header>
+      <header className="masthead masthead--writing ground ground--umber">
+        <img
+          className="masthead__plate"
+          src="/images/writing-hero.jpg"
+          alt="Lamplit wooden desk with notebooks, loose pages and a pen"
+          loading="eager"
+          decoding="async"
+        />
+        <p className="eyebrow">Writing / Archive</p>
+        <h1 className="masthead__title">
+          Notes from close to the <span className="masthead__lit">system.</span>
+        </h1>
+        <p className="masthead__intro">
+          Seventeen years of working notes on architecture, distributed systems,
+          and now AI — written while building, not after.
+        </p>
+      </header>
 
-          <section className="filters" aria-label="Filter the archive">
-            <div className="search">
-              <label className="search__label" htmlFor="archive-search">
-                Search
-              </label>
-              <input
-                id="archive-search"
-                className="search__input"
-                type="search"
-                autoComplete="off"
-                placeholder="Title, tag, category or summary"
-                value={filters.q}
-                onChange={event => update({ q: event.target.value })}
-              />
-              {filters.q && (
-                <button
-                  type="button"
-                  className="search__clear"
-                  onClick={() => update({ q: "" })}
-                >
-                  Clear
-                  <span className="visually-hidden"> the search</span>
-                </button>
-              )}
+      <div className="band archive-head ground ground--cream">
+        {latest && (
+          <article className="latest">
+            <div>
+              <p className="latest__meta">
+                Latest · {latest.post.frontmatter.date} ·{" "}
+                {latest.post.timeToRead} min read
+              </p>
+              <h2 className="latest__title">{latest.post.frontmatter.title}</h2>
             </div>
+            <div>
+              <p className="latest__summary">{latest.summary}</p>
+              <Link className="btn" to={latest.post.fields?.slug || "#"}>
+                Read the post&nbsp;→
+              </Link>
+            </div>
+          </article>
+        )}
 
-            <div className="tags" role="group" aria-label="Category">
+        <section className="filters" aria-label="Filter the archive">
+          <div className="search">
+            <label className="search__label" htmlFor="archive-search">
+              Search
+            </label>
+            <input
+              id="archive-search"
+              ref={searchInput}
+              className="search__input"
+              type="search"
+              autoComplete="off"
+              placeholder="Title, tag, category or summary"
+              value={filters.q}
+              onChange={event => update({ q: event.target.value })}
+            />
+            {filters.q && (
               <button
                 type="button"
-                className={`tag${!filters.category ? " is-active" : ""}`}
-                onClick={() => update({ category: "", tag: "" })}
-                aria-pressed={!filters.category}
+                className="search__clear"
+                onClick={() => update({ q: "" })}
               >
-                All
-                <span className="tag__count">{categoryBase.length}</span>
+                Clear
+                <span className="visually-hidden"> the search</span>
               </button>
-              {categories.map(category => (
-                <button
-                  type="button"
-                  key={category.slug}
-                  /* A chip counting zero is a dead end — the search has
+            )}
+          </div>
+
+          <div className="tags" role="group" aria-label="Category">
+            <button
+              type="button"
+              className={`tag${!filters.category ? " is-active" : ""}`}
+              onClick={() => update({ category: "", tag: "" })}
+              aria-pressed={!filters.category}
+            >
+              All
+              <span className="tag__count">{categoryBase.length}</span>
+            </button>
+            {categories.map(category => (
+              <button
+                type="button"
+                key={category.slug}
+                /* A chip counting zero is a dead end — the search has
                      already emptied it. Say so and refuse the click rather
                      than letting someone land on a blank list and wonder
                      which of the two filters broke. */
-                  disabled={
-                    category.count === 0 && filters.category !== category.slug
-                  }
-                  className={`tag${
-                    filters.category === category.slug ? " is-active" : ""
-                  }${category.count === 0 ? " is-empty" : ""}`}
-                  /* Switching category drops the tag with it: a tag borrowed
+                disabled={
+                  category.count === 0 && filters.category !== category.slug
+                }
+                className={`tag${
+                  filters.category === category.slug ? " is-active" : ""
+                }${category.count === 0 ? " is-empty" : ""}`}
+                /* Switching category drops the tag with it: a tag borrowed
                      from the category you just left almost always lands on
                      nothing, and an empty result reads as a broken filter. */
-                  onClick={() =>
-                    update({
-                      category:
-                        filters.category === category.slug ? "" : category.slug,
-                      tag: "",
-                    })
-                  }
-                  aria-pressed={filters.category === category.slug}
-                >
-                  {category.label}
-                  <span className="tag__count">{category.count}</span>
-                </button>
-              ))}
-            </div>
+                onClick={() =>
+                  update({
+                    category:
+                      filters.category === category.slug ? "" : category.slug,
+                    tag: "",
+                  })
+                }
+                aria-pressed={filters.category === category.slug}
+              >
+                {category.label}
+                <span className="tag__count">{category.count}</span>
+              </button>
+            ))}
+          </div>
 
-            <div className="chips" role="group" aria-label="Era">
+          <div className="chips" role="group" aria-label="Era">
+            <span className="chips__label" aria-hidden="true">
+              Era
+            </span>
+            {ERAS.map(era => (
+              <button
+                type="button"
+                key={era.id}
+                disabled={eraCounts.get(era.id) === 0 && filters.era !== era.id}
+                className={`chip${filters.era === era.id ? " is-active" : ""}${
+                  eraCounts.get(era.id) === 0 ? " is-empty" : ""
+                }`}
+                onClick={() =>
+                  update({ era: filters.era === era.id ? "" : era.id })
+                }
+                aria-pressed={filters.era === era.id}
+              >
+                {era.label}
+                <span className="chip__count">{eraCounts.get(era.id)}</span>
+              </button>
+            ))}
+          </div>
+
+          {showRefine && refineTags.length > 0 && (
+            <div className="chips" role="group" aria-label="Tag">
               <span className="chips__label" aria-hidden="true">
-                Era
+                Tags here
               </span>
-              {ERAS.map(era => (
+              {shownTags.map(tag => (
                 <button
                   type="button"
-                  key={era.id}
-                  disabled={
-                    eraCounts.get(era.id) === 0 && filters.era !== era.id
-                  }
-                  className={`chip${filters.era === era.id ? " is-active" : ""}${
-                    eraCounts.get(era.id) === 0 ? " is-empty" : ""
+                  key={tag.key}
+                  className={`chip${
+                    filters.tag === tag.key ? " is-active" : ""
                   }`}
                   onClick={() =>
-                    update({ era: filters.era === era.id ? "" : era.id })
+                    update({ tag: filters.tag === tag.key ? "" : tag.key })
                   }
-                  aria-pressed={filters.era === era.id}
+                  aria-pressed={filters.tag === tag.key}
                 >
-                  {era.label}
-                  <span className="chip__count">{eraCounts.get(era.id)}</span>
+                  {tag.label}
+                  <span className="chip__count">{tag.count}</span>
                 </button>
               ))}
+              {hiddenTagCount > 0 && (
+                <button
+                  type="button"
+                  className="chip chip--more"
+                  onClick={() => setShowAllTags(true)}
+                >
+                  {hiddenTagCount} more
+                </button>
+              )}
+              {showAllTags && refineTags.length > TAG_ROW && (
+                <button
+                  type="button"
+                  className="chip chip--more"
+                  onClick={() => setShowAllTags(false)}
+                >
+                  Fewer
+                </button>
+              )}
             </div>
+          )}
+        </section>
 
-            {showRefine && refineTags.length > 0 && (
-              <div className="chips" role="group" aria-label="Tag">
-                <span className="chips__label" aria-hidden="true">
-                  Tags here
-                </span>
-                {shownTags.map(tag => (
-                  <button
-                    type="button"
-                    key={tag.key}
-                    className={`chip${
-                      filters.tag === tag.key ? " is-active" : ""
-                    }`}
-                    onClick={() =>
-                      update({ tag: filters.tag === tag.key ? "" : tag.key })
-                    }
-                    aria-pressed={filters.tag === tag.key}
-                  >
-                    {tag.label}
-                    <span className="chip__count">{tag.count}</span>
-                  </button>
-                ))}
-                {hiddenTagCount > 0 && (
-                  <button
-                    type="button"
-                    className="chip chip--more"
-                    onClick={() => setShowAllTags(true)}
-                  >
-                    {hiddenTagCount} more
-                  </button>
-                )}
-                {showAllTags && refineTags.length > TAG_ROW && (
-                  <button
-                    type="button"
-                    className="chip chip--more"
-                    onClick={() => setShowAllTags(false)}
-                  >
-                    Fewer
-                  </button>
-                )}
-              </div>
-            )}
-          </section>
-
+        {filtering && (
           <div className="section-head">
             <h2 className="section-head__title">{headline}</h2>
             <span className="section-head__count">
               {visible.length} {visible.length === 1 ? "post" : "posts"}
             </span>
-            {activeBits.length > 0 && (
-              <p className="filters__summary">
-                <span>Filtered by {activeBits.join(" · ")}</span>
-                <button
-                  type="button"
-                  className="filters__reset"
-                  onClick={clearAll}
-                >
-                  Clear all
-                </button>
-              </p>
-            )}
+            <p className="filters__summary">
+              <span>Filtered by {activeBits.join(" · ")}</span>
+              <button
+                type="button"
+                className="filters__reset"
+                onClick={clearAll}
+              >
+                Clear all
+              </button>
+            </p>
           </div>
+        )}
 
-          <ol className="posts">
-            {visible.map(entry => (
-              <li key={entry.post.id} className="posts__item">
-                {/* The row's link stops at the excerpt so the tags below it
+        {visible.length === 0 && (
+          <p className="posts__empty">
+            Nothing in the archive matches{" "}
+            {activeBits.length > 0 ? activeBits.join(" · ") : "that"}.{" "}
+            <button
+              type="button"
+              className="posts__empty-reset"
+              onClick={clearAll}
+            >
+              Clear the filters
+            </button>{" "}
+            to see all {entries.length} posts.
+          </p>
+        )}
+      </div>
+
+      {groups.map((group, i) => {
+        const whole = filtering || openEras.includes(group.id)
+        /* Only the present day earns its summaries at rest; a decade-old
+           title says enough until someone goes looking. */
+        const brief = !filtering && group !== groups[0]
+        const hiding = !whole && group.entries.length > ERA_ROWS
+
+        return (
+          <section
+            key={group.id}
+            className={`band era ground ${
+              i % 2 ? "ground--umber" : "ground--cream"
+            }`}
+            aria-labelledby={`era-${group.id}`}
+          >
+            <div className="era__head">
+              <h2 className="era__title" id={`era-${group.id}`}>
+                {group.label}
+              </h2>
+              <span className="era__count">
+                {group.count} {group.count === 1 ? "post" : "posts"}
+              </span>
+            </div>
+            <ol className="posts">
+              {group.entries.map((entry, row) => (
+                /* Held-back rows stay in the document, hidden, so every post
+                 is still linked from here for anything that crawls it. */
+                <li
+                  key={entry.post.id}
+                  className="posts__item"
+                  hidden={!whole && row >= ERA_ROWS}
+                >
+                  {/* The row's link stops at the excerpt so the tags below it
                     can be real buttons. An anchor stretched over the whole
                     row would swallow them, and nesting them inside it would
                     be invalid — so the two live side by side and the row
                     itself carries the hover. */}
-                <div className="post-row">
-                  <Link
-                    className="post-row__lead"
-                    to={entry.post.fields?.slug || "#"}
-                  >
-                    <time className="post-row__date">
-                      {entry.post.frontmatter.date}
-                    </time>
-                    <div className="post-row__body">
-                      <h3 className="post-row__title">
-                        {entry.post.frontmatter.title}
-                      </h3>
-                      <p className="post-row__excerpt">{entry.summary}</p>
-                    </div>
-                    <span className="post-row__cue" aria-hidden="true">
-                      →
-                    </span>
-                  </Link>
-                  {entry.tags.length > 0 && (
-                    <ul className="post-row__tags">
-                      {entry.tags.map(tag => (
-                        <li key={tag}>
-                          <button
-                            type="button"
-                            className={`post-row__tag${
-                              filters.tag === tag.toLowerCase()
-                                ? " is-active"
-                                : ""
-                            }`}
-                            onClick={() =>
-                              update({
-                                tag:
-                                  filters.tag === tag.toLowerCase()
-                                    ? ""
-                                    : tag.toLowerCase(),
-                              })
-                            }
-                            aria-pressed={filters.tag === tag.toLowerCase()}
-                          >
-                            {tag}
-                          </button>
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </li>
-            ))}
-          </ol>
-
-          {visible.length === 0 && (
-            <p className="posts__empty">
-              Nothing in the archive matches{" "}
-              {activeBits.length > 0 ? activeBits.join(" · ") : "that"}.{" "}
+                  <div className="post-row">
+                    <Link
+                      className="post-row__lead"
+                      to={entry.post.fields?.slug || "#"}
+                    >
+                      <time className="post-row__date">
+                        {entry.post.frontmatter.date}
+                      </time>
+                      <div className="post-row__body">
+                        <h3 className="post-row__title">
+                          {entry.post.frontmatter.title}
+                        </h3>
+                        {!brief && (
+                          <p className="post-row__excerpt">{entry.summary}</p>
+                        )}
+                      </div>
+                      <span className="post-row__category">
+                        {entry.category}
+                      </span>
+                    </Link>
+                    {entry.tags.length > 0 && (
+                      <ul className="post-row__tags">
+                        {entry.tags.map(tag => (
+                          <li key={tag}>
+                            <button
+                              type="button"
+                              className={`post-row__tag${
+                                filters.tag === tag.toLowerCase()
+                                  ? " is-active"
+                                  : ""
+                              }`}
+                              onClick={() =>
+                                update({
+                                  tag:
+                                    filters.tag === tag.toLowerCase()
+                                      ? ""
+                                      : tag.toLowerCase(),
+                                })
+                              }
+                              aria-pressed={filters.tag === tag.toLowerCase()}
+                            >
+                              {tag}
+                            </button>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </li>
+              ))}
+            </ol>
+            {hiding && (
               <button
                 type="button"
-                className="posts__empty-reset"
-                onClick={clearAll}
+                className="btn btn--ghost era__more"
+                onClick={() => setOpenEras(open => [...open, group.id])}
               >
-                Clear the filters
-              </button>{" "}
-              to see all {entries.length} posts.
-            </p>
-          )}
-        </div>
-      </div>
+                All {group.count} posts
+              </button>
+            )}
+          </section>
+        )
+      })}
     </Layout>
   )
 }
@@ -490,6 +582,7 @@ export const query = graphql`
       nodes {
         id
         excerpt(pruneLength: 500, format: HTML)
+        timeToRead
         fields {
           slug
         }

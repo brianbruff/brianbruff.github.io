@@ -6,28 +6,41 @@
    and belong to the same room as the rest of the site.
    ========================================================================== */
 
-.resume__masthead { padding-bottom: clamp(2rem, 4vw, 2.75rem); }
-
-.resume__identity {
-  display: flex;
-  align-items: center;
-  gap: clamp(1.25rem, 3vw, 2rem);
+/* The scene is one picture: the summit at sunset, with a framed portrait
+   already standing in it. The live portrait sits exactly over that frame, so
+   the scene keeps its own proportions at every size and the percentages below
+   are the frame's position within it. */
+.resume__scene {
+  position: absolute;
+  z-index: -1;
+  top: var(--header-h);
+  right: 0;
+  bottom: 0;
+  aspect-ratio: 1002 / 482;
 }
-
-/* The frame takes the photograph's native ratio rather than the photograph
-   being cropped to fit a frame — the same approach as the homepage plates,
-   so nothing is cut and the two pages share a vocabulary.
-
-   The plate carries a greeting clip now, so it is sized to be legible as
-   motion rather than as a stamp: much below 11rem the nod reads as a flicker
-   and is not worth the bytes. */
+.resume__summit { width: 100%; height: 100%; object-fit: cover; }
+.resume__scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg,
+    var(--umber) 0%, rgb(20 10 5 / 0.72) 18%, rgb(20 10 5 / 0) 40%);
+}
 .resume__portrait {
-  position: relative;
-  flex: none;
-  width: clamp(11rem, 17vw, 15rem);
-  aspect-ratio: 620 / 846;
-  border: 1px solid var(--hairline);
-  filter: saturate(0.85) sepia(0.12);
+  position: absolute;
+  z-index: 1;
+  left: 41.2%;
+  top: 8.6%;
+  width: 28.8%;
+  height: 84.6%;
+  border: 5px solid #fbf6ee;
+}
+.resume__identity { max-width: 35rem; }
+.resume__identity .masthead__title { white-space: nowrap; }
+.resume__masthead {
+  display: grid;
+  align-content: center;
+  min-height: min(33vw, 50rem);
 }
 
 /* Still underneath, clip over it. Both fill the plate, so whichever one the
@@ -46,69 +59,82 @@
    say it here or a clip that failed to load would sit over the still. */
 .resume__portrait-clip[hidden] { display: none; }
 
-/* The intro runs the full width of the plate instead of hugging its left edge.
-   Scoped to this masthead — the writing index still wants its 56ch column. */
-.resume__masthead .masthead__intro { max-width: none; }
-
 .resume__role {
   margin: 0.6rem 0 0;
   font-family: var(--font-mono);
-  font-size: clamp(0.72rem, 1.1vw, 0.9rem);
+  font-size: clamp(0.85rem, 1.4vw, 1.25rem);
   font-weight: 500;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: var(--tungsten);
+  color: var(--type);
 }
 
-.resume__section { margin-bottom: clamp(3rem, 7vw, 5rem); }
+.resume__masthead ~ .band .section-head {
+  padding-bottom: 0.75rem;
+  border-bottom-color: var(--flame);
+}
+.resume__masthead ~ .band .section-head__title { font-size: clamp(2rem, 3vw, 2.6rem); }
+.resume__masthead ~ .band .section-head__count {
+  line-height: 1;
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+}
 
 /* --- Skills -------------------------------------------------------------- */
 .skills {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-  gap: 1px;
-  background: var(--hairline-soft);
-  border: 1px solid var(--hairline-soft);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.25rem;
 }
 .skills__item {
-  position: relative;
-  border: 0;
-  padding: clamp(1.25rem, 2.4vw, 1.75rem);
+  padding: 1.35rem 1.5rem;
+  background: var(--surface);
+  border: 1px solid var(--hairline);
 }
 .skills__index {
   display: block;
-  margin-bottom: 0.75rem;
-  font-family: var(--font-mono);
-  font-size: var(--t-label);
-  letter-spacing: 0.2em;
-  color: var(--copper);
-}
-.skills__item:hover .skills__index { color: var(--amber); }
-.skills__title {
+  margin-bottom: 0.5rem;
   font-family: var(--font-display);
-  font-size: 1.5rem;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--mark);
+}
+.skills__title {
+  font-size: 1.85rem;
   font-weight: 600;
   line-height: 1;
   text-transform: uppercase;
-  color: var(--ivory);
 }
 .skills__body {
-  margin: 0.6rem 0 0;
-  font-size: 0.94rem;
-  line-height: 1.55;
-  color: var(--ivory-64);
+  margin: 0.5rem 0 0;
+  font-size: 1.1rem;
+  line-height: 1.5;
+  color: var(--type-90);
+}
+/* Nine areas, so three columns or one: anything else leaves a hole. */
+@media (max-width: 860px) {
+  .skills { grid-template-columns: minmax(0, 1fr); gap: 0.9rem; }
 }
 
-/* Past skills: the same plates with the lights down. Only the title dims; the
-   body is already at the quietest ivory that stays comfortable to read. */
-.skills--rusty { display: flex; flex-wrap: wrap; }
 /* Flex, so a short last row stretches instead of leaving a bare block. */
-.skills--rusty .skills__item { flex: 1 1 17rem; }
-.skills--rusty .skills__title { color: var(--ivory-64); }
+.skills--rusty { display: flex; flex-wrap: wrap; }
+.skills--rusty .skills__item { flex: 1 1 13rem; }
+.skills--rusty .skills__title { font-size: 1.6rem; }
 .resume__note {
-  margin: 0 0 clamp(1.25rem, 2.4vw, 1.75rem);
+  margin: 0 0 1.5rem;
+  max-width: none;
+  font-size: 1.25rem;
   font-style: italic;
-  color: var(--ivory-64);
+}
+.resume__owners { display: flex; flex-wrap: wrap; }
+.resume__owned { flex: 1 1 22rem; font-size: 1.2rem; line-height: 1.45; }
+
+.resume__pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem 4.5rem;
 }
 
 /* --- Mark lists ----------------------------------------------------------
@@ -118,7 +144,6 @@
   display: grid;
   gap: 0.15rem;
 }
-.marks--two { grid-template-columns: repeat(auto-fit, minmax(24rem, 1fr)); gap: 0.15rem 2.5rem; }
 
 .marks__item {
   display: flex;
@@ -126,38 +151,61 @@
   gap: 1.1rem;
   padding: 0.85rem 0.25rem;
   border-bottom: 1px solid var(--hairline-soft);
-  font-size: 1rem;
-  line-height: 1.5;
-  color: var(--ivory-90);
+  font-size: 1.15rem;
+  line-height: 1.45;
+  color: var(--type-90);
 }
 .marks__item::before {
   content: "";
   flex: none;
   width: 1rem;
   height: 1px;
-  background: var(--copper-dim);
+  background: var(--mark-dim);
   transform: translateY(-0.35em);
   transition: width 320ms var(--ease-out), background 320ms var(--ease-out);
 }
-.marks__item:hover::before { width: 2rem; background: var(--amber); }
+.marks__item:hover::before { width: 2rem; background: var(--accent); }
 
 /* --- Close --------------------------------------------------------------- */
-.resume__cta {
-  margin-top: clamp(3rem, 7vw, 5rem);
-  padding-top: clamp(2rem, 4vw, 3rem);
-  border-top: 1px solid var(--hairline);
-}
 .resume__ctaHeading {
   font-size: clamp(1.9rem, 4.5vw, 3.25rem);
   font-weight: 600;
   text-transform: uppercase;
-  color: var(--ivory);
+  color: var(--type);
 }
 
 @media (max-width: 720px) {
-  .resume__identity { flex-direction: column; align-items: flex-start; }
-  .marks--two { grid-template-columns: 1fr; }
-  .marks__item { font-size: 0.96rem; }
+  .marks__item { font-size: 1.05rem; }
+}
+
+/* Too narrow for the whole scene beside the words: pin the portrait just past
+   the text instead, and let the summit run off the right edge. */
+@media (max-width: 1290px) {
+  .resume__identity { max-width: 30rem; }
+  .resume__identity .masthead__title { font-size: 5.7rem; }
+  .resume__masthead { min-height: calc(38rem + var(--header-h)); }
+  .resume__scene {
+    right: auto;
+    left: calc(var(--edge) + 32rem);
+    transform: translateX(-41%);
+  }
+}
+/* And below that, the scene goes on top at full width. */
+@media (max-width: 980px) {
+  .resume__masthead { min-height: 0; padding-top: var(--header-h); }
+  .resume__scene {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+    width: 100vw;
+    margin: 0 calc(-1 * var(--edge)) 2rem;
+  }
+  .resume__scene::after { display: none; }
+  .resume__portrait { border-width: 3px; }
+  .resume__identity { max-width: 38rem; }
+  .resume__identity .masthead__title { font-size: clamp(3.4rem, 17vw, 7rem); }
+  .resume__pair { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* Reduced motion never mounts the greeting, so the clip is dead weight in the

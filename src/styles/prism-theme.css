@@ -11,7 +11,7 @@ pre[class*="language-"] {
   font-family: var(--font-mono);
   font-size: 0.86rem;
   line-height: 1.7;
-  color: var(--ivory-90);
+  color: var(--type-90);
   direction: ltr;
   text-align: left;
   white-space: pre;
@@ -37,16 +37,16 @@ pre[class*="language-"] {
 :not(pre) > code[class*="language-"],
 .blog-post-content :not(pre) > code {
   padding: 0.15em 0.4em;
-  background: rgb(178 106 60 / 0.14);
+  background: var(--tint);
   border: 1px solid var(--hairline-soft);
-  color: var(--tungsten);
+  color: var(--accent-bright);
   white-space: normal;
 }
 
 .token.comment,
 .token.prolog,
 .token.doctype,
-.token.cdata { color: rgb(240 231 218 / 0.36); font-style: italic; }
+.token.cdata { color: rgb(240 231 218 / 0.56); font-style: italic; }
 
 .token.punctuation { color: rgb(240 231 218 / 0.5); }
 

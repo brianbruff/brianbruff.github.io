@@ -8,6 +8,32 @@ import { test, expect } from "@playwright/test"
 test.describe("Writing index", () => {
   test.beforeEach(async ({ page }) => {
     await page.goto("/blog/")
+    /* The built page is visible before React is attached to it, and a click
+       in that gap goes nowhere. */
+    await page.waitForFunction(() => {
+      const input = document.querySelector(".search__input")
+      return input && Object.keys(input).some(k => k.startsWith("__reactProps"))
+    })
+  })
+
+  /* The same gap, on purpose: the search field works before the scripts land,
+     so what is typed into it has to survive them. */
+  test("text typed before the page has loaded is kept", async ({ page }) => {
+    const html = await (await page.request.get("/blog/")).text()
+    test.skip(!html.includes("archive-search"), "only the build is prerendered")
+
+    let release
+    const held = new Promise(resolve => (release = resolve))
+    await page.route("**/*.js", async route => {
+      await held
+      await route.continue()
+    })
+    await page.goto("/blog/", { waitUntil: "commit" })
+    await page.locator(".search__input").fill("silverlight")
+    release()
+
+    await expect(page).toHaveURL(/\?q=silverlight$/)
+    await expect(page.locator(".search__input")).toHaveValue("silverlight")
   })
 
   test("lists posts", async ({ page }) => {
@@ -82,10 +108,13 @@ test.describe("Writing index", () => {
      claim between them is exactly what "All" claims, or some post is being
      counted twice or not at all. */
   test("the category counts partition the search results", async ({ page }) => {
+    /* Wait for the search to bite. "More than none" is already true of the
+       unfiltered page, where the newest post is in the card, not the list. */
+    const total = await page.locator(".post-row").count()
     await page.locator(".search__input").fill("azure")
     await expect
       .poll(() => page.locator(".post-row").count())
-      .toBeGreaterThan(0)
+      .toBeLessThan(total)
 
     const counts = await page
       .locator(".tags .tag")
@@ -99,7 +128,9 @@ test.describe("Writing index", () => {
 
   /* A chip the search has emptied must not invite the click at all. Landing
      on a blank list leaves you unsure which of the two filters did it. */
-  test("a category the search has emptied is switched off", async ({ page }) => {
+  test("a category the search has emptied is switched off", async ({
+    page,
+  }) => {
     await page.locator(".search__input").fill("silverlight")
     const spent = page.locator(".tags .tag[disabled]").first()
     await expect(spent).toBeVisible()

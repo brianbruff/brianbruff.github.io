@@ -90,14 +90,28 @@ const ownership = [
   "PileupBuster.com — AI-built ham radio training platform",
 ]
 
+const SectionHead = ({ title, count }) => (
+  <div className="section-head">
+    <h2 className="section-head__title">{title}</h2>
+    {count && <span className="section-head__count">{count}</span>}
+  </div>
+)
+
 const Section = ({ title, count, children }) => (
-  <section className="resume__section">
-    <div className="section-head">
-      <h2 className="section-head__title">{title}</h2>
-      {count && <span className="section-head__count">{count}</span>}
-    </div>
+  <section className="band ground ground--umber">
+    <SectionHead title={title} count={count} />
     {children}
   </section>
+)
+
+const Marks = ({ items }) => (
+  <ul className="marks">
+    {items.map(item => (
+      <li className="marks__item" key={item}>
+        {item}
+      </li>
+    ))}
+  </ul>
 )
 
 const ResumePage = () => {
@@ -105,131 +119,125 @@ const ResumePage = () => {
 
   return (
     <Layout>
-      <div className="page">
-        <div className="page__inner">
-          <header className="masthead resume__masthead">
+      <header className="masthead resume__masthead ground ground--umber">
+        <div className="resume__scene">
+          <img
+            className="resume__summit"
+            src="/images/resume-summit.jpg"
+            alt="Cloaked figure on a mountain peak against an orange sunset"
+            width="1002"
+            height="482"
+            loading="eager"
+            decoding="async"
+          />
+          {/* The still is the clip's final frame, so the plate reads the
+                same whether the greeting plays, is refused, or never runs. */}
+          <div className="resume__portrait">
             <img
-              className="masthead__plate"
-              src="/images/resume-hero.jpg"
-              alt="Wall of technical drawings lit in amber above a wooden workbench"
+              className="resume__portrait-still"
+              src="/images/brian-portrait.jpg"
+              alt="Brian Keating"
+              width="620"
+              height="846"
               loading="eager"
               decoding="async"
             />
-            <div className="resume__identity">
-              {/* The still is the clip's final frame, so the plate reads the
-                same whether the greeting plays, is refused, or never runs. */}
-              <div className="resume__portrait">
-                <img
-                  className="resume__portrait-still"
-                  src="/images/brian-portrait.jpg"
-                  alt="Brian Keating"
-                  width="620"
-                  height="846"
-                  loading="eager"
-                  decoding="async"
-                />
-                <video
-                  className="resume__portrait-clip"
-                  data-portrait-clip=""
-                  data-src="/assets/video/greeting.mp4"
-                  data-src-mobile="/assets/video/greeting.mobile.mp4"
-                  poster="/images/brian-portrait.jpg"
-                  playsInline
-                  muted
-                  preload="none"
-                  disablePictureInPicture
-                  aria-hidden="true"
-                  tabIndex={-1}
-                />
-              </div>
-              <div>
-                <p className="eyebrow">Résumé / Practice</p>
-                <h1 className="masthead__title">Brian Keating</h1>
-                <p className="resume__role">AI Systems Architect</p>
-              </div>
-            </div>
-            <p className="masthead__intro">
-              Cloud Solutions Architect certified in Azure and AWS, specialising
-              in AI-first architectures and complex software solutions. Proven
-              experience as Product Owner, Engineering Lead, and Consultant
-              across global teams and domains. Passionate technologist with
-              hands-on expertise spanning full-stack development, microservices,
-              and distributed systems.
-            </p>
-          </header>
-
-          <Section title="Technical skills" count={`${skills.length} areas`}>
-            <div className="skills">
-              {skills.map((skill, i) => (
-                <article className="panel skills__item" key={skill.title}>
-                  <span className="skills__index">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="skills__title">{skill.title}</h3>
-                  <p className="skills__body">{skill.body}</p>
-                </article>
-              ))}
-            </div>
-          </Section>
-
-          <Section title="Proud but rusty" count={`${rusty.length} areas`}>
-            <p className="resume__note">
-              Things I was once seriously good at. I’d need a weekend and a
-              strong coffee to get back up to speed.
-            </p>
-            <div className="skills skills--rusty">
-              {rusty.map(skill => (
-                <article className="panel skills__item" key={skill.title}>
-                  <h3 className="skills__title">{skill.title}</h3>
-                  <p className="skills__body">{skill.body}</p>
-                </article>
-              ))}
-            </div>
-          </Section>
-
-          <Section title="Professional strengths">
-            <ul className="marks">
-              {strengths.map(item => (
-                <li className="marks__item" key={item}>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </Section>
-
-          <Section title="Achievements" count={`${achievements.length} logged`}>
-            <ul className="marks marks--two">
-              {achievements.map(item => (
-                <li className="marks__item" key={item}>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </Section>
-
-          <Section title="Product ownership">
-            <ul className="marks">
-              {ownership.map(item => (
-                <li className="marks__item" key={item}>
-                  {item}
-                </li>
-              ))}
-            </ul>
-          </Section>
-
-          <section className="resume__cta">
-            <h2 className="resume__ctaHeading">Want the long version?</h2>
-            <div className="actions">
-              <OutboundLink className="btn" href={links.email}>
-                Start a conversation&nbsp;↗
-              </OutboundLink>
-              <Link className="link" to="/blog/">
-                Read the writing&nbsp;→
-              </Link>
-            </div>
-          </section>
+            <video
+              className="resume__portrait-clip"
+              data-portrait-clip=""
+              data-src="/assets/video/greeting.mp4"
+              data-src-mobile="/assets/video/greeting.mobile.mp4"
+              poster="/images/brian-portrait.jpg"
+              playsInline
+              muted
+              preload="none"
+              disablePictureInPicture
+              aria-hidden="true"
+              tabIndex={-1}
+            />
+          </div>
         </div>
+        <div className="resume__identity">
+          <p className="eyebrow">Résumé / Practice</p>
+          <h1 className="masthead__title">
+            Brian <span className="masthead__lit">Keating</span>
+          </h1>
+          <p className="resume__role">AI Systems Architect</p>
+          <p className="masthead__intro">
+            Cloud Solutions Architect certified in Azure and AWS, specialising
+            in AI-first architectures and complex software solutions. Proven
+            experience as Product Owner, Engineering Lead, and Consultant across
+            global teams and domains. Passionate technologist with hands-on
+            expertise spanning full-stack development, microservices, and
+            distributed systems.
+          </p>
+        </div>
+      </header>
+
+      <Section title="Technical skills" count={`${skills.length} areas`}>
+        <div className="skills">
+          {skills.map((skill, i) => (
+            <article className="skills__item" key={skill.title}>
+              <span className="skills__index">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <h3 className="skills__title">{skill.title}</h3>
+              <p className="skills__body">{skill.body}</p>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Proud but rusty" count={`${rusty.length} areas`}>
+        <p className="resume__note">
+          Things I was once seriously good at. I’d need a weekend and a strong
+          coffee to get back up to speed.
+        </p>
+        <div className="skills skills--rusty">
+          {rusty.map(skill => (
+            <article className="skills__item" key={skill.title}>
+              <h3 className="skills__title">{skill.title}</h3>
+              <p className="skills__body">{skill.body}</p>
+            </article>
+          ))}
+        </div>
+      </Section>
+
+      <div className="band resume__pair ground ground--umber">
+        <section>
+          <SectionHead title="Professional strengths" />
+          <Marks items={strengths} />
+        </section>
+        <section>
+          <SectionHead
+            title="Achievements"
+            count={`${achievements.length} logged`}
+          />
+          <Marks items={achievements} />
+        </section>
       </div>
+
+      <Section title="Product ownership">
+        <ul className="skills resume__owners">
+          {ownership.map(item => (
+            <li className="skills__item resume__owned" key={item}>
+              {item}
+            </li>
+          ))}
+        </ul>
+      </Section>
+
+      <section className="band ground ground--umber">
+        <h2 className="resume__ctaHeading">Want the long version?</h2>
+        <div className="actions">
+          <OutboundLink className="btn" href={links.email}>
+            Start a conversation&nbsp;↗
+          </OutboundLink>
+          <Link className="link" to="/blog/">
+            Read the writing&nbsp;→
+          </Link>
+        </div>
+      </section>
     </Layout>
   )
 }
