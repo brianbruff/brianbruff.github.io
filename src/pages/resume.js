@@ -17,7 +17,10 @@ const skills = [
     title: "Programming languages",
     body: ".NET (C#), Python, TypeScript, Java",
   },
-  { title: "Web development", body: "Angular, NGRX, RxJS, NestJS" },
+  {
+    title: "Web development",
+    body: "Modern web applications with React, Angular and TypeScript, increasingly built with AI-assisted development",
+  },
   {
     title: "Backend development",
     body: "ASP.net, FastAPI, Spring Boot, Drools, Camel, Node",
