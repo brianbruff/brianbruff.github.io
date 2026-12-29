@@ -23,12 +23,12 @@ const skills = [
   },
   {
     title: "Backend development",
-    body: "ASP.net, FastAPI, Spring Boot, Drools, Camel, Node",
+    body: "ASP.NET Core, Spring Boot, FastAPI, Node, REST APIs, serverless (AWS Lambda), Drools, Camel",
   },
   {
     title: "AI",
     lit: true,
-    body: "Agentic coding, AI agent development, Claude Agent SDK, agent harnesses, AWS Strands, Amazon Bedrock, Amazon Bedrock AgentCore, LangGraph",
+    body: "Agentic coding, AI agent development, Claude Agent SDK, agent harnesses, AWS Strands, Amazon Bedrock, Amazon Bedrock AgentCore, FastMCP",
   },
   {
     title: "DevOps & infrastructure",
