@@ -58,7 +58,7 @@ A sitemap is a list of the pages you want found:
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://example.com/heating/greenhouse-heaters.html</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
 </urlset>
 ```
@@ -120,7 +120,7 @@ What helps is what helps everyone: put the answers on the page in plain words. W
 
 ## How the two sites compared
 
-On 28 December 2026, I ran 21 searches on both sites, using signed-out Google results for Ireland and leaving out map listings. Eighteen were for products and services, and three were for the shop's name.
+In December 2026, I ran 21 searches on both sites, using signed-out Google results for Ireland and leaving out map listings. Eighteen were for products and services, and three were for the shop's name.
 
 **The rebuilt site reached page one for 11 of the 18 product and service searches. The original reached it for 8.** The type of search mattered more than the totals:
 
