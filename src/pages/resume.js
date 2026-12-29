@@ -23,7 +23,7 @@ const skills = [
   },
   {
     title: "Backend development",
-    body: "ASP.net, FastAPI, Spring Boot, Drools, Camel, Node",
+    body: "ASP.NET Core, Spring Boot, FastAPI, Node, REST APIs, serverless (AWS Lambda), Drools, Camel",
   },
   {
     title: "AI",
