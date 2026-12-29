@@ -119,6 +119,28 @@ I ran 21 searches in December 2026. This is how often each site reached page one
 | Products and services (18) | 8 | **11** |
 | Business name (3) | **3** | 0 |
 
+Here is every search that put at least one of the sites on page one, with the position each reached. A dash means not on page one. The positions are real, but the product names have been changed to preserve anonymity.
+
+| Search | Original | New version |
+|---|:---:|:---:|
+| greenhouse heaters + county | 5 | **1** |
+| pond pumps + county | – | **2** |
+| garden sheds + county + brand | 6 | **3** |
+| bird feeders + county | 9 | **3** |
+| cold frames + county | – | **4** |
+| compost bins + county | – | **6** |
+| water butts + county + brand | – | **7** |
+| garden centre + town | **2** | 4 |
+| patio heaters + brand + county | **2** | 4 |
+| garden furniture + town | **3** | 7 |
+| tool repairs + town | **3** | 8 |
+| compost bin + brand + county | **9** | – |
+| business name | **1** | – |
+| business name + town | **1** | – |
+| business name + county | **1** | – |
+
+Neither site reached page one for the other six searches.
+
 The new version did best on searches for a specific product, where it now had a page to match. The original came first every time for the business name, and stayed ahead on searches that named the town. You can't add that kind of reputation with a sitemap.
 
 It's one snapshot, and I changed several things at once, so treat it as a clue and not proof. My version is offline again now.
