@@ -11,7 +11,7 @@ import "../styles/resume.css"
 const skills = [
   {
     title: "Cloud platforms",
-    body: "Azure Certified AI Engineer, AWS Certified Solutions Architect",
+    body: "Azure Certified AI Engineer, AWS Certified Solutions Architect, Amazon EKS, Step Functions, EventBridge, Glue, SQS, SNS",
   },
   {
     title: "Programming languages",
@@ -22,13 +22,13 @@ const skills = [
     body: "Modern web applications with React, Angular and TypeScript, increasingly built with AI-assisted development",
   },
   {
-    title: "Backend development",
-    body: "ASP.NET Core, Spring Boot, FastAPI, Node, REST APIs, serverless (AWS Lambda), Drools, Camel",
+    title: "Backend & databases",
+    body: "ASP.NET Core, Spring Boot, FastAPI, Node, REST APIs, serverless (AWS Lambda), Drools, Camel, MongoDB, DynamoDB",
   },
   {
     title: "AI",
     lit: true,
-    body: "Agentic coding, AI agent development, Claude Agent SDK, agent harnesses, AWS Strands, Amazon Bedrock, Amazon Bedrock AgentCore, FastMCP",
+    body: "Agentic coding, AI agent development, Claude Agent SDK, agent harnesses, AWS Strands, Amazon Bedrock, Amazon Bedrock AgentCore (Memory, Code Interpreter), FastMCP",
   },
   {
     title: "DevOps & infrastructure",
