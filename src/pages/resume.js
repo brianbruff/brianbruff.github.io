@@ -28,7 +28,7 @@ const skills = [
   {
     title: "AI",
     lit: true,
-    body: "Agentic coding, AI agent development, Claude Agent SDK, agent harnesses, AWS Strands, Amazon Bedrock, Amazon Bedrock AgentCore, LangGraph",
+    body: "Agentic coding, AI agent development, Claude Agent SDK, agent harnesses, AWS Strands, Amazon Bedrock, Amazon Bedrock AgentCore, FastMCP",
   },
   {
     title: "DevOps & infrastructure",
