@@ -11,7 +11,7 @@ import "../styles/resume.css"
 const skills = [
   {
     title: "Cloud platforms",
-    body: "Azure Certified AI Engineer, AWS Certified Solutions Architect, Amazon EKS, Step Functions, EventBridge, Glue, SQS, SNS",
+    body: "Azure Certified AI Engineer, AWS Certified Solutions Architect, AWS Step Functions, EventBridge, Glue, SQS, SNS",
   },
   {
     title: "Programming languages",
