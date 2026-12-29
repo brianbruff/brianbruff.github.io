@@ -50,6 +50,51 @@ I didn't have to do much of the SEO myself. I have an SEO agent that runs on a s
 4. reviews the pull request, and approves it automatically if it's good enough
 5. once it's approved, submits the site to Google and Bing, so I don't have to do it by hand
 
+<div class="figure">
+<figure>
+<svg viewBox="0 0 440 506" style="max-width:440px;margin:0 auto" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Flow of the SEO agent, top to bottom. It runs on a schedule, scans my GitHub for repositories with Pages on, checks each site, opens a pull request with the fixes, and reviews it. If it is good enough, the agent approves it automatically and submits the site to Google and Bing. If not, the pull request stays open. The whole flow repeats on the next scheduled run.">
+  <defs>
+    <marker id="seo-a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L8 4 L0 8 z" fill="#b26a3c"/></marker>
+  </defs>
+  <rect x="60" y="4" width="230" height="50" fill="#26180f" stroke="#b26a3c" stroke-width="1"/>
+  <text class="f-node" x="175" y="25" text-anchor="middle">Runs on a schedule</text>
+  <text class="f-note" x="175" y="43" text-anchor="middle">no one has to remember</text>
+  <line x1="175" y1="54" x2="175" y2="77" stroke="#b26a3c" stroke-width="1" marker-end="url(#seo-a)"/>
+  <rect x="60" y="78" width="230" height="50" fill="#26180f" stroke="#b26a3c" stroke-width="1"/>
+  <text class="f-node" x="175" y="99" text-anchor="middle">Scans my GitHub</text>
+  <text class="f-note" x="175" y="117" text-anchor="middle">repositories with Pages on</text>
+  <line x1="175" y1="128" x2="175" y2="151" stroke="#b26a3c" stroke-width="1" marker-end="url(#seo-a)"/>
+  <rect x="60" y="152" width="230" height="50" fill="#26180f" stroke="#b26a3c" stroke-width="1"/>
+  <text class="f-node" x="175" y="173" text-anchor="middle">Checks each site</text>
+  <text class="f-note" x="175" y="191" text-anchor="middle">sitemap, headings, links…</text>
+  <line x1="175" y1="202" x2="175" y2="225" stroke="#b26a3c" stroke-width="1" marker-end="url(#seo-a)"/>
+  <rect x="60" y="226" width="230" height="50" fill="#26180f" stroke="#b26a3c" stroke-width="1"/>
+  <text class="f-node" x="175" y="247" text-anchor="middle">Opens a pull request</text>
+  <text class="f-note" x="175" y="265" text-anchor="middle">with the fixes</text>
+  <line x1="175" y1="276" x2="175" y2="299" stroke="#b26a3c" stroke-width="1" marker-end="url(#seo-a)"/>
+  <rect x="60" y="300" width="230" height="50" fill="#26180f" stroke="#e39b4a" stroke-width="1"/>
+  <text class="f-node" x="175" y="321" text-anchor="middle">Reviews it</text>
+  <text class="f-note" x="175" y="339" text-anchor="middle">is it good enough?</text>
+  <line x1="175" y1="350" x2="175" y2="373" stroke="#b26a3c" stroke-width="1" marker-end="url(#seo-a)"/>
+  <rect x="60" y="374" width="230" height="50" fill="#26180f" stroke="#b26a3c" stroke-width="1"/>
+  <text class="f-node" x="175" y="395" text-anchor="middle">Approves it</text>
+  <text class="f-note" x="175" y="413" text-anchor="middle">automatically</text>
+  <line x1="175" y1="424" x2="175" y2="447" stroke="#b26a3c" stroke-width="1" marker-end="url(#seo-a)"/>
+  <rect x="60" y="448" width="230" height="50" fill="#26180f" stroke="#b26a3c" stroke-width="1"/>
+  <text class="f-node" x="175" y="469" text-anchor="middle">Submits the site</text>
+  <text class="f-note" x="175" y="487" text-anchor="middle">to Google and Bing</text>
+  <text class="f-note f-warm" x="185" y="366">yes</text>
+  <line x1="290" y1="325" x2="337" y2="325" stroke="#b26a3c" stroke-width="1" marker-end="url(#seo-a)"/>
+  <text class="f-note f-warm" x="306" y="318">no</text>
+  <text class="f-note" x="344" y="322">pull request</text>
+  <text class="f-note" x="344" y="337">stays open</text>
+  <path d="M60 473 H24 V29 H59" fill="none" stroke="#b26a3c" stroke-width="1" stroke-dasharray="4 4" marker-end="url(#seo-a)"/>
+  <text class="f-note" x="15" y="251" text-anchor="middle" transform="rotate(-90 15 251)">next scheduled run</text>
+</svg>
+<figcaption>The SEO agent, from schedule to submission.</figcaption>
+</figure>
+</div>
+
 Checklist work suits an agent well. It's easy to forget and easy to verify, and it needs doing again every time a site changes.
 
 ## The results
