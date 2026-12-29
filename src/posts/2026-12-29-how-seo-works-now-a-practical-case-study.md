@@ -1,14 +1,14 @@
 ---
-title: "How SEO Works Now: Lessons From Rebuilding One Small Shop's Site"
+title: "How SEO Works Now: A Practical Case Study"
 date: "2026-12-29"
 category: "Web & APIs"
 tags: ["seo", "aeo", "structured data", "sitemaps", "web design"]
-description: "A practical guide to SEO today: page structure, canonical links, sitemaps, structured data and AI search. Then a case study: 21 Google searches comparing a small shop's own site with a rebuilt version, including the ones the rebuild lost."
+description: "A practical guide to SEO today: page structure, canonical links, sitemaps, structured data and AI search. Then a case study: 21 Google searches comparing two versions of the same website, and what each did well."
 ---
 
-I recently built a new version of a small shop's website as an exercise, to learn what makes a difference in search today. The shop already had a perfectly good site. For a few days both were online, so I could run the same Google searches against each and compare.
+I recently ran an experiment to learn what makes a difference in search today. I took a well-made, established website and built a second version of it, structured around current SEO advice. For a few days both were online, so I could run the same Google searches against each and compare.
 
-I'm not naming the shop, and I've left out details that would identify it. The code samples use a made-up garden centre. The numbers are real.
+Which website it was doesn't matter, so I've kept this generic. The code samples use a made-up garden centre. The numbers are real.
 
 First, how SEO works and what I did. Then the results, including the searches where the original site won.
 
@@ -26,7 +26,7 @@ You have a lot of control over the first two. The third also depends on things y
 
 Google ranks pages, so if you want to be found for something, it helps to have a page about it.
 
-Many small sites list a whole department on one page, with a section for each product type. It's a sensible layout, and it's easy to maintain. But someone searching for "greenhouse heaters" is then competing for attention with everything else on that page.
+Many sites list a whole department on one page, with a section for each product type. It's a sensible layout, and it's easy to maintain. But someone searching for "greenhouse heaters" is then competing for attention with everything else on that page.
 
 In my version, every product type got its own page with:
 
@@ -45,7 +45,7 @@ The same page can often be reached at several addresses. Filters, tracking codes
 <link rel="canonical" href="https://example.com/heating/greenhouse-heaters.html">
 ```
 
-I got this wrong at first. Links that preselected a brand had created 70 extra addresses for pages that already existed, and I had no canonical links. The shop's own site did.
+I got this wrong at first. Links that preselected a brand had created 70 extra addresses for pages that already existed, and I had no canonical links. The original site did.
 
 Google treats the tag as a strong signal, not an order, and may still [choose a different address](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls).
 
@@ -120,7 +120,7 @@ What helps is what helps everyone: put the answers on the page in plain words. W
 
 ## How the two sites compared
 
-In December 2026, I ran 21 searches on both sites, using signed-out Google results for Ireland and leaving out map listings. Eighteen were for products and services, and three were for the shop's name.
+In December 2026, I ran 21 searches on both sites, using signed-out Google results for Ireland and leaving out map listings. Eighteen were for products and services, and three were for the business name.
 
 **The rebuilt site reached page one for 11 of the 18 product and service searches. The original reached it for 8.** The type of search mattered more than the totals:
 
@@ -129,15 +129,15 @@ In December 2026, I ran 21 searches on both sites, using signed-out Google resul
 | Product + county | 9 | 2 | 5 | Rebuild in all 5 |
 | Brand + product + county | 5 | 3 | 3 | 2 each |
 | Product or service + town | 4 | 3 | 3 | Original in all 3 |
-| The shop's name | 3 | 3 | 0 | Original in all 3 |
+| The business name | 3 | 3 | 0 | Original in all 3 |
 
 Neither site reached page one for the other six.
 
 **Where the rebuild did well.** Searches for a specific type of product were its best group. For one product it was first where the original was fifth, and for another it was third where the original was ninth. These were the searches where it had a page on exactly that subject.
 
-**Where the original did well.** It came first every time for the shop's name, and it was ahead on every search that named the town, when either site appeared. In the seven product and service searches where both reached page one, it placed higher in four. People know that site, and so does Google. My changes didn't alter that.
+**Where the original did well.** It came first every time for the business name, and it was ahead on every search that named the town, when either site appeared. In the seven product and service searches where both reached page one, it placed higher in four. People know that site, and so does Google. My changes didn't alter that.
 
-**Where neither did well.** Most of the six misses were everyday products that plenty of bigger retailers sell. I suspect no amount of tagging fixes that.
+**Where neither did well.** Most of the six misses were everyday products that plenty of other websites sell. I suspect no amount of tagging fixes that.
 
 ### What this doesn't prove
 
