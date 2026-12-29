@@ -47,7 +47,7 @@ I didn't have to do much of the SEO myself. I have an SEO agent that runs on a s
 1. scans my GitHub for repositories with Pages enabled
 2. checks each site for SEO problems
 3. opens a pull request with the fixes
-4. approves it automatically if no issues are found
+4. reviews the pull request, and approves it automatically if it's good enough
 
 Checklist work suits an agent well. It's easy to forget and easy to verify, and it needs doing again every time a site changes.
 
