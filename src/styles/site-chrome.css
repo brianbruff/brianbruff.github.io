@@ -3,7 +3,8 @@
    ========================================================================== */
 
 /* --- Header --------------------------------------------------------------
-   One solid bar, the same on every page. */
+   One solid bar, the same on every page. Near-black with red and green almost
+   level: a redder brown this dark reads as plum on screen. */
 .header {
   position: fixed;
   inset: 0 0 auto 0;
@@ -14,7 +15,7 @@
   align-items: center;
   gap: 1rem;
   padding-inline: var(--edge);
-  background: #1a0d06;
+  background: #0e0c09;
   border-bottom: 1px solid var(--hairline);
 }
 
