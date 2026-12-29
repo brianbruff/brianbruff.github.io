@@ -38,7 +38,20 @@ I think this mattered more than anything else I changed.
 - **One clear heading per page**, and a real 404 for pages that don't exist.
 - **A lighter home page:** 0.7 MB, down from 2.5 MB.
 
-For AI search, [Google's advice](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) is much the same. It needs no special files or markup.
+## Answering the AI assistants
+
+People now ask assistants like ChatGPT as well as searching Google. Getting your site used in those answers is called AEO, or answer engine optimisation.
+
+For the new version, I added a short list of questions and answers in plain words:
+
+- Where are you, and when are you open?
+- What do you sell, and which brands?
+- Do you service what you sell?
+- How do I get a price?
+
+An assistant can lift a clear answer straight from the page, and customers find it useful too. You don't need special files or markup for Google's AI features, [according to its own guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
+
+I also tried it out with a few different AI agents, and the new version gave good results every time. That was an informal check, separate from the Google searches below.
 
 ## An agent did most of it
 
