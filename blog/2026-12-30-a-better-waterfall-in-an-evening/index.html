@@ -19,7 +19,7 @@
 <p>You can see the last one here, with shading turned on. The pale shape is where the signal on the left was a moment ago:</p>
 <p><img src="/images/rust-waterfall-3-peaks.jpg" alt="Close-up of a voice signal, with a shaded area above the live trace where the peaks are slowly dropping"></p>
 <h2>How it's put together</h2>
-<p>In the Zeus post, I said that if I started again I'd write the engine as a Rust library with no interface in it. That's what this does:</p>
+<p>In <a href="/blog/2026-12-24-building-zeus-again-in-rust/">the Zeus post</a>, I said that if I started again I'd write the engine as a Rust library with no interface in it. That's what this does:</p>
 <div class="gatsby-highlight" data-language="text"><pre style="counter-reset: linenumber NaN" class="language-text line-numbers"><code class="language-text">engine/        samples in, decibels out
 src/           the desktop app
   app.rs       connects the engine, the window and the user
