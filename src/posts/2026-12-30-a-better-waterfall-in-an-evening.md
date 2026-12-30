@@ -19,7 +19,7 @@ It's a proof of concept, not a radio. The signals are simulated, there's no audi
 
 ## How it was built
 
-Claude Opus 5.6 wrote all the code. I wrote short prompts and gave opinions. The first was a single line asking for a sample Rust app that shows an SDR waterfall. The app pictured above came together in under three hours, including tidying up the code.
+Claude Opus 5.6 wrote all the code. I wrote short prompts and gave opinions. The first was a single line asking for a sample Rust app that shows an SDR waterfall. The app pictured above came together in just over an hour and ten minutes.
 
 This is where it was before I asked for something prettier:
 
