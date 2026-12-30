@@ -40,7 +40,7 @@ You can see the last one here, with shading turned on. The pale shape is where t
 
 ## How it's put together
 
-In the Zeus post, I said that if I started again I'd write the engine as a Rust library with no interface in it. That's what this does:
+In [the Zeus post](/blog/2026-12-24-building-zeus-again-in-rust/), I said that if I started again I'd write the engine as a Rust library with no interface in it. That's what this does:
 
 ```text
 engine/        samples in, decibels out
